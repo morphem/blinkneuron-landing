@@ -6,7 +6,7 @@
 <!-- Applied before the first paint, so a stored theme never flashes the other one. -->
 <script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Ulam — polityka prywatności · BlinkNeuron</title>
-<meta name="description" content="Polityka prywatności aplikacji Ulam (eu.blinkneuron.ulam). Aplikacja nie zbiera żadnych danych o użytkowniku.">
+<meta name="description" content="Polityka prywatności aplikacji Ulam (eu.blinkneuron.ulam). Publiczna wersja działa offline i nie wysyła danych z urządzenia.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfbfd">
 <link rel="canonical" href="https://blinkneuron.eu/ulam/privacy/">
@@ -41,27 +41,28 @@
 <main class="wrap doc">
 
 <h1>Polityka prywatności — Ulam</h1>
-<p class="sub mono">Obowiązuje od 25 sierpnia 2026. Aplikacja: <code>eu.blinkneuron.ulam</code></p>
+<p class="sub mono">Obowiązuje od 22 listopada 2026. Aplikacja: <code>eu.blinkneuron.ulam</code></p>
 
-<p><strong>Ulam nie zbiera żadnych danych o użytkowniku.</strong> Aplikacja nie zakłada konta,
-nie prosi o imię, adres e-mail ani numer telefonu, i nie wysyła niczego do internetu.</p>
+<p><strong>Publiczna wersja Ulama w Google Play działa offline i nie wysyła danych z urządzenia.</strong>
+Aplikacja nie wymaga konta, adresu e-mail ani numeru telefonu.</p>
 
 <h2>Jakie dane powstają i gdzie zostają</h2>
-<p>Podczas ćwiczenia aplikacja zapisuje przebieg nauki: które zadanie się pojawiło, jaka padła
-odpowiedź, czy była poprawna i ile czasu zajęła. Te zapisy służą wyłącznie do pokazania postępu,
-statystyk i kolekcji w samej aplikacji.</p>
+<p>Rodzic może utworzyć osobny profil dla każdego dziecka na tym samym urządzeniu. W profilu wpisuje
+imię lub pseudonim i podaje klasę. Podczas ćwiczeń Ulam zapisuje zadania, odpowiedzi, ich poprawność
+i czas rozwiązania. Historia ćwiczeń służy do pokazania postępu, statystyk i kolekcji w aplikacji.
+Ulam zapisuje także konstrukcje, które dziecko zachowa w Pracowni.</p>
 <ul>
-  <li>Zapis zostaje <strong>w pamięci urządzenia</strong>.</li>
-  <li>Nie jest wysyłany na żaden serwer.</li>
-  <li>Nie zawiera imienia, nazwiska ani żadnej informacji pozwalającej rozpoznać osobę.</li>
-  <li>Znika w całości po odinstalowaniu aplikacji lub wyczyszczeniu jej danych.</li>
+  <li>Ulam przechowuje profile, historię ćwiczeń i konstrukcje <strong>wyłącznie w pamięci urządzenia</strong>.</li>
+  <li>Ulam nie wysyła tych danych poza urządzenie i nie synchronizuje ich z serwerem.</li>
+  <li>Odinstalowanie aplikacji lub wyczyszczenie jej danych usuwa lokalny zapis.</li>
+  <li>Android może objąć te dane kopią zapasową lub przenieść je na inne urządzenie, zależnie od ustawień systemu.</li>
 </ul>
 
 <h2>Czego aplikacja nie robi</h2>
 <ul>
   <li>Nie wyświetla reklam.</li>
   <li>Nie zawiera zakupów w aplikacji.</li>
-  <li>Nie korzysta z narzędzi analitycznych ani zewnętrznych bibliotek śledzących.</li>
+  <li>Nie śledzi aktywności i nie używa zewnętrznych bibliotek reklamowych ani analitycznych.</li>
   <li>Nie prosi o dostęp do lokalizacji, kontaktów, aparatu, mikrofonu ani plików.</li>
   <li>Nie udostępnia i nie sprzedaje żadnych danych.</li>
   <li>Nie ma komunikacji między użytkownikami.</li>
@@ -71,13 +72,16 @@ statystyk i kolekcji w samej aplikacji.</p>
 <p>Aplikacja nie deklaruje żadnych uprawnień Androida wymagających zgody. Działa w całości offline.</p>
 
 <h2>Dzieci</h2>
-<p>Ulam jest przeznaczony dla dzieci i tworzony z myślą o nich. Ponieważ nie zbiera żadnych danych,
-nie zbiera ich również od dzieci. Aplikacja jest zgodna z zasadami Google Play dla rodzin.</p>
+<p>Ulam jest przeznaczony dla dzieci. Aplikacja nie przesyła danych dzieci poza urządzenie.
+Ulam jest zgodny z zasadami Google Play dla rodzin.</p>
 
-<h2>Ewentualna synchronizacja w przyszłości</h2>
-<p>Wersja opisana tu działa wyłącznie na urządzeniu. Gdyby w przyszłej wersji pojawiła się
-synchronizacja postępu między urządzeniami, ta polityka zostanie zaktualizowana <em>zanim</em>
-taka wersja trafi do sklepu, a synchronizacja będzie wymagać świadomego włączenia.</p>
+<h2>Możliwe funkcje w przyszłości</h2>
+<p>Jeśli pojawi się opcja wsparcia Ulama lub zakupu Wczesnego dostępu, będzie dostępna tylko
+dla rodzica po przejściu blokady rodzicielskiej. Płatności obsłuży Google Play Billing.
+Nadal nie będzie reklam, śledzenia ani zewnętrznych bibliotek reklamowych lub analitycznych.
+Każda taka funkcja musi być zgodna z zasadami Google Play dla rodzin.</p>
+<p>Jeśli w przyszłości pojawi się synchronizacja postępu, będzie wymagała świadomego włączenia.
+Zaktualizuję tę politykę <em>zanim</em> wersja z synchronizacją lub płatnościami trafi do sklepu.</p>
 
 <h2>Kontakt</h2>
 <p>Pytania: <strong>krzysztof <span class="at">[małpa]</span> blinkneuron.eu</strong>
@@ -86,14 +90,19 @@ zbierały go automaty.</p>
 
 <hr>
 
-<h2 id="en">English summary</h2>
-<p><strong>Ulam collects no user data.</strong> There is no account, no analytics, no advertising,
-no in-app purchases and no third-party SDKs. The app declares no Android permissions and works
-entirely offline.</p>
-<p>Practice history — which task appeared, what was answered, whether it was correct and how long it
-took — is written to the device only. It never leaves the device, contains nothing that identifies a
-person, and is deleted with the app.</p>
-<p>The app is made for children and complies with the Google Play Families policy. Contact:
+<h2 id="en" lang="en">English summary</h2>
+<p lang="en"><strong>The public Google Play version of Ulam (eu.blinkneuron.ulam) works offline and sends no
+data off the device.</strong> It has no accounts, ads, tracking, in-app purchases or third-party ad
+or analytics SDKs. It does not request Android permissions that require user approval.</p>
+<p lang="en">A parent can enter a nickname or first name and school grade for each child’s profile.
+Ulam keeps profiles, practice history and saved workshop constructions only in device storage.
+Ulam does not transmit or sync them. Clearing app data or uninstalling Ulam removes the local copy.
+Android may back up this data or transfer it to another device, depending on system settings.</p>
+<p lang="en">If Ulam adds optional support or Early Access purchases, only parents can make payments.
+Parents must pass a parental gate first. Google Play Billing will process the payments. Ulam will still
+have no ads, tracking or third-party ad or analytics SDKs. Ulam is for children and follows the Google
+Play Families policy.</p>
+<p lang="en">Contact:
 <strong>krzysztof <span class="at">[at]</span> blinkneuron.eu</strong> — swap <code>[at]</code> for
 <code>@</code>. The address is written this way to keep harvesters off it.</p>
 
