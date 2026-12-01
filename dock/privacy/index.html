@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Applied before the first paint, so a stored theme never flashes the other one. -->
+<script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>BlinkNeuron Dock — polityka prywatności · BlinkNeuron</title>
+<meta name="description" content="Polityka prywatności aplikacji BlinkNeuron Dock (eu.blinkneuron.dock). Mikrofon tylko po naciśnięciu przycisku, dane tylko do serwera właściciela, bez reklam i analityki.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="canonical" href="https://blinkneuron.eu/dock/privacy/">
+<link rel="icon" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <div>
+      <a class="wordmark" href="/" aria-label="BlinkNeuron"><span>blink</span><b>neuron</b></a>
+      <p class="byline mono">Krzysztof Prawdzik · BlinkNeuron</p>
+    </div>
+    <div class="controls" hidden>
+      <button type="button" class="theme-btn" id="theme" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+          <path fill="currentColor" d="M20.7 14.2A8.6 8.6 0 0 1 9.8 3.3a.8.8 0 0 0-1.1-.9 9.9 9.9 0 1 0 12.9 12.9.8.8 0 0 0-.9-1.1Z"/>
+        </svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap doc">
+
+<h1>Polityka prywatności — BlinkNeuron Dock</h1>
+<p class="sub mono">Obowiązuje od 1 grudnia 2026. Aplikacja: <code>eu.blinkneuron.dock</code></p>
+
+<p><strong>BlinkNeuron Dock to osobisty pulpit dla trybu Android Desktop Mode i okularów XReal.</strong>
+Aplikacja nie wymaga konta, nie wyświetla reklam i nie używa zewnętrznych bibliotek reklamowych ani analitycznych.</p>
+
+<h2>Mikrofon</h2>
+<ul>
+  <li>Aplikacja prosi o uprawnienie <code>RECORD_AUDIO</code>, żeby obsłużyć polecenia głosowe.</li>
+  <li>Nagrywa dźwięk <strong>tylko wtedy, gdy użytkownik naciśnie przycisk mikrofonu</strong>. Nie słucha w tle.</li>
+  <li>Dźwięk trafia wyłącznie do serwera rozpoznawania mowy, który użytkownik sam wskaże (domyślnie prywatny serwer właściciela aplikacji). Aplikacja nie wysyła dźwięku do innych firm.</li>
+  <li>Aplikacja nie zapisuje nagrań w pamięci urządzenia.</li>
+</ul>
+
+<h2>Sieć i dane na urządzeniu</h2>
+<ul>
+  <li>Aplikacja pobiera dane o stanie serwerów i usług (tylko do odczytu) z serwera, który użytkownik sam skonfiguruje.</li>
+  <li>Ostatni pobrany stan i układ pulpitu zostają w pamięci urządzenia, żeby pulpit działał bez sieci.</li>
+  <li>Odinstalowanie aplikacji lub wyczyszczenie jej danych usuwa lokalny zapis.</li>
+</ul>
+
+<h2>Czego aplikacja nie robi</h2>
+<ul>
+  <li>Nie wyświetla reklam i nie zawiera zakupów w aplikacji.</li>
+  <li>Nie śledzi aktywności i nie używa zewnętrznych bibliotek reklamowych ani analitycznych.</li>
+  <li>Nie prosi o dostęp do lokalizacji, kontaktów, aparatu ani plików.</li>
+  <li>Nie udostępnia i nie sprzedaje żadnych danych.</li>
+</ul>
+
+<p>Zaktualizuję tę politykę <em>zanim</em> wersja, która zmienia te zasady, trafi do sklepu.</p>
+
+<h2>Kontakt</h2>
+<p>Pytania: <strong>krzysztof <span class="at">[małpa]</span> blinkneuron.eu</strong>
+ — zamień <code>[małpa]</code> na <code>@</code>. Adres jest zapisany w ten sposób, żeby nie
+zbierały go automaty.</p>
+
+<hr>
+
+<h2 id="en" lang="en">English summary</h2>
+<p lang="en"><strong>BlinkNeuron Dock (eu.blinkneuron.dock) is a personal dashboard for Android Desktop
+Mode and XReal glasses.</strong> It has no accounts, ads, tracking, in-app purchases or third-party ad or
+analytics SDKs.</p>
+<p lang="en">The app requests the microphone permission for voice commands. It records audio only while
+the user presses the microphone button, and sends it only to the speech server the user configures
+(by default the owner's private server). It does not store recordings. The app reads read-only status data
+from a server the user configures and keeps the last snapshot and the dashboard layout in device storage
+for offline use. Clearing app data or uninstalling removes it.</p>
+<p lang="en">Contact:
+<strong>krzysztof <span class="at">[at]</span> blinkneuron.eu</strong> — swap <code>[at]</code> for
+<code>@</code>. The address is written this way to keep harvesters off it.</p>
+
+<p><a class="back" href="/">← blinkneuron.eu</a></p>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-mark">
+    <span class="wordmark small"><span>blink</span><b>neuron</b></span>
+    <span class="mono">Krzysztof Prawdzik · blinkneuron.eu</span>
+  </div>
+</footer>
+
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

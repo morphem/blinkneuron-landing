@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Guard the one thing that must never break: every published link resolves.
 
-The Google Play listing for Ulam points at https://blinkneuron.eu/ulam/privacy/.
+The Google Play listings for Ulam and BlinkNeuron Dock point at
+https://blinkneuron.eu/ulam/privacy/ and https://blinkneuron.eu/dock/privacy/.
 A store listing with a dead privacy-policy URL is a policy violation, so this
 check runs before every deploy.
 
@@ -13,7 +14,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "blinkneuron.eu"
-PRIVACY = ROOT / "ulam" / "privacy" / "index.html"
+PRIVACY = {
+    "ulam": "eu.blinkneuron.ulam",
+    "dock": "eu.blinkneuron.dock",
+}
 
 LINK = re.compile(r'(?:href|src)="([^"]+)"')
 EXTERNAL = ("http://", "https://", "mailto:", "tel:", "data:", "#")
@@ -47,14 +51,15 @@ def check_domain() -> None:
 
 
 def check_privacy() -> None:
-    if not PRIVACY.exists():
-        errors.append("ulam/privacy/index.html is missing — the Play listing points at it")
-        return
-    text = PRIVACY.read_text(encoding="utf-8")
-    for needle in ("eu.blinkneuron.ulam", "krzysztof"):
-        if needle not in text:
-            errors.append(f"the privacy policy no longer names {needle}")
-
+    for app, package in PRIVACY.items():
+        page = ROOT / app / "privacy" / "index.html"
+        if not page.exists():
+            errors.append(f"{app}/privacy/index.html is missing — the Play listing points at it")
+            continue
+        text = page.read_text(encoding="utf-8")
+        for needle in (package, "krzysztof"):
+            if needle not in text:
+                errors.append(f"the {app} privacy policy no longer names {needle}")
 
 check_links()
 check_domain()
