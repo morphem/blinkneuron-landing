@@ -6,7 +6,7 @@
 <!-- Applied before the first paint, so a stored theme never flashes the other one. -->
 <script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Ulam — polityka prywatności · BlinkNeuron</title>
-<meta name="description" content="Polityka prywatności aplikacji Ulam (eu.blinkneuron.ulam). Publiczna wersja działa offline i nie wysyła danych z urządzenia.">
+<meta name="description" content="Polityka prywatności aplikacji Ulam (eu.blinkneuron.ulam). Publiczna wersja działa offline i nie wysyła danych z urządzenia. Wersje testowe mogą wysyłać dane o grze po zgodzie rodzica.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfbfd">
 <link rel="canonical" href="https://blinkneuron.eu/ulam/privacy/">
@@ -41,9 +41,10 @@
 <main class="wrap doc">
 
 <h1>Polityka prywatności — Ulam</h1>
-<p class="sub mono">Obowiązuje od 22 listopada 2026. Aplikacja: <code>eu.blinkneuron.ulam</code></p>
+<p class="sub mono">Obowiązuje od 2 grudnia 2026. Aplikacja: <code>eu.blinkneuron.ulam</code></p>
 
 <p><strong>Publiczna wersja Ulama w Google Play działa offline i nie wysyła danych z urządzenia.</strong>
+Wersje testowe działają inaczej — zobacz <a href="#testy">Wersje testowe: dane o grze</a>.
 Aplikacja nie wymaga konta, adresu e-mail ani numeru telefonu.</p>
 
 <h2>Jakie dane powstają i gdzie zostają</h2>
@@ -53,7 +54,7 @@ i czas rozwiązania. Historia ćwiczeń służy do pokazania postępu, statystyk
 Ulam zapisuje także konstrukcje, które dziecko zachowa w Pracowni.</p>
 <ul>
   <li>Ulam przechowuje profile, historię ćwiczeń i konstrukcje <strong>wyłącznie w pamięci urządzenia</strong>.</li>
-  <li>Ulam nie wysyła tych danych poza urządzenie i nie synchronizuje ich z serwerem.</li>
+  <li>Wersja publiczna nie wysyła tych danych poza urządzenie i nie synchronizuje ich z serwerem. Wersje testowe: zobacz <a href="#testy">Wersje testowe: dane o grze</a>.</li>
   <li>Odinstalowanie aplikacji lub wyczyszczenie jej danych usuwa lokalny zapis.</li>
   <li>Android może objąć te dane kopią zapasową lub przenieść je na inne urządzenie, zależnie od ustawień systemu.</li>
 </ul>
@@ -69,10 +70,10 @@ Ulam zapisuje także konstrukcje, które dziecko zachowa w Pracowni.</p>
 </ul>
 
 <h2>Uprawnienia</h2>
-<p>Aplikacja nie deklaruje żadnych uprawnień Androida wymagających zgody. Działa w całości offline.</p>
+<p>Aplikacja nie deklaruje żadnych uprawnień Androida wymagających zgody. Wersja publiczna działa w całości offline.</p>
 
 <h2>Dzieci</h2>
-<p>Ulam jest przeznaczony dla dzieci. Aplikacja nie przesyła danych dzieci poza urządzenie.
+<p>Ulam jest przeznaczony dla dzieci. Wersja publiczna nie przesyła danych dzieci poza urządzenie (wersje testowe: zobacz <a href="#testy">Wersje testowe: dane o grze</a>).
 Ulam jest zgodny z zasadami Google Play dla rodzin.</p>
 
 <h2>Możliwe funkcje w przyszłości</h2>
@@ -83,6 +84,33 @@ Każda taka funkcja musi być zgodna z zasadami Google Play dla rodzin.</p>
 <p>Jeśli w przyszłości pojawi się synchronizacja postępu, będzie wymagała świadomego włączenia.
 Zaktualizuję tę politykę <em>zanim</em> wersja z synchronizacją lub płatnościami trafi do sklepu.</p>
 
+<h2 id="testy">Wersje testowe: dane o grze</h2>
+<p>Wersje testowe Ulama (testy wewnętrzne i zamknięte w Google Play) mogą wysyłać dane o grze
+na serwer twórcy aplikacji. Wersja publiczna nie ma tej funkcji.</p>
+<p><strong>Zgoda.</strong> Aplikacja wysyła dane tylko po zgodzie rodzica, wyrażonej przyciskiem
+„Zgadzam się i gramy”. Bez zgody nic nie jest wysyłane. Zgodę można wycofać w każdej
+chwili w strefie rodzica („Wyłącz wysyłanie i usuń dane”). Wtedy serwer usuwa wszystkie
+dane tego urządzenia.</p>
+<p><strong>Co jest wysyłane:</strong> odpowiedzi na zadania, czas odpowiedzi, odwiedzane ekrany, czas
+korzystania z aplikacji, klasa dziecka, wersja aplikacji i system. Dane dotyczą wszystkich
+profili na urządzeniu, także gier sprzed zgody. Rodzic może podać pseudonim (nieobowiązkowy).</p>
+<p><strong>Co nie jest wysyłane:</strong> imiona, komentarze, zgłoszenia błędów, zrzuty ekranu, konto
+Google, identyfikator reklamowy, lokalizacja.</p>
+<p><strong>Identyfikatory.</strong> Każde urządzenie i każdy profil mają losowy identyfikator, utworzony
+przy zgodzie. Nie łączymy go z kontem Google ani z imieniem. Aby potwierdzić, że dane
+pochodzą z prawdziwej kopii aplikacji z Google Play, aplikacja używa usługi Google Play
+Integrity. Google przetwarza wtedy dane urządzenia zgodnie ze swoimi zasadami; serwer
+twórcy dostaje tylko ocenę (np. „aplikacja rozpoznana przez Google Play”).</p>
+<p><strong>Cel i podstawa.</strong> Rozwój i poprawa aplikacji na wczesnym etapie. Podstawa: zgoda
+(art. 6 ust. 1 lit. a RODO), w imieniu dziecka udzielona przez rodzica (art. 8 RODO).</p>
+<p><strong>Przechowywanie.</strong> Serwer w Polsce, w domowej infrastrukturze twórcy, dostęp ma tylko
+twórca. Dane nie są sprzedawane ani udostępniane innym. Przechowujemy je do wycofania
+zgody, a poza tym do końca testów, najdłużej 12 miesięcy. Kopie
+zapasowe są usuwane po 14 dniach, więc po wycofaniu zgody dane znikają także z kopii
+najpóźniej po 14 dniach.</p>
+<p><strong>Prawa.</strong> Dostęp, sprostowanie, usunięcie, ograniczenie, przeniesienie, wycofanie zgody,
+skarga do Prezesa UODO. Kontakt: adres w stopce strony.</p>
+
 <h2>Kontakt</h2>
 <p>Pytania: <strong>krzysztof <span class="at">[małpa]</span> blinkneuron.eu</strong>
  — zamień <code>[małpa]</code> na <code>@</code>. Adres jest zapisany w ten sposób, żeby nie
@@ -92,16 +120,40 @@ zbierały go automaty.</p>
 
 <h2 id="en" lang="en">English summary</h2>
 <p lang="en"><strong>The public Google Play version of Ulam (eu.blinkneuron.ulam) works offline and sends no
-data off the device.</strong> It has no accounts, ads, tracking, in-app purchases or third-party ad
+data off the device.</strong> Test builds differ; see <a href="#en-tests">Test builds: gameplay data</a>. It has no accounts, ads, tracking, in-app purchases or third-party ad
 or analytics SDKs. It does not request Android permissions that require user approval.</p>
 <p lang="en">A parent can enter a nickname or first name and school grade for each child’s profile.
 Ulam keeps profiles, practice history and saved workshop constructions only in device storage.
-Ulam does not transmit or sync them. Clearing app data or uninstalling Ulam removes the local copy.
+The public version does not transmit or sync them (test builds: see <a href="#en-tests">Test builds: gameplay data</a>). Clearing app data or uninstalling Ulam removes the local copy.
 Android may back up this data or transfer it to another device, depending on system settings.</p>
 <p lang="en">If Ulam adds optional support or Early Access purchases, only parents can make payments.
 Parents must pass a parental gate first. Google Play Billing will process the payments. Ulam will still
 have no ads, tracking or third-party ad or analytics SDKs. Ulam is for children and follows the Google
 Play Families policy.</p>
+<h3 id="en-tests" lang="en">Test builds: gameplay data</h3>
+<p lang="en">Test builds of Ulam (Google Play internal and closed testing) can send gameplay data to
+the developer’s server. The public release does not contain this feature.</p>
+<p lang="en"><strong>Consent.</strong> The app sends data only after a parent agrees with the button „Zgadzam się i
+gramy”. Without consent nothing is sent. A parent can withdraw at any time in the parent
+zone („Wyłącz wysyłanie i usuń dane”); the server then deletes all data of that device.</p>
+<p lang="en"><strong>What is sent:</strong> answers to questions, answer times, screens visited, when the app is
+used, the child’s school year, the app version and platform. It covers every profile on
+the device, including play from before consent. A parent may add an optional pseudonym.</p>
+<p lang="en"><strong>What is not sent:</strong> names, comments, problem reports, screenshots, the Google account,
+the advertising ID, location.</p>
+<p lang="en"><strong>Identifiers.</strong> Each device and each profile gets a random identifier at consent. It is
+not linked to a Google account or a name. To confirm that data comes from a genuine copy
+of the app from Google Play, the app uses Google Play Integrity. Google processes device
+data for that under its own terms; the developer’s server receives only the verdict.</p>
+<p lang="en"><strong>Purpose and legal basis.</strong> Developing and improving the app at an early stage. Basis:
+consent (GDPR Art. 6(1)(a)), given for the child by a parent (Art. 8).</p>
+<p lang="en"><strong>Retention.</strong> A server in Poland, in the developer’s home infrastructure; only the
+developer has access. Not sold or shared. Kept until consent is withdrawn, otherwise until
+the end of testing, at most 12 months. Backups are deleted after 14 days,
+so after a withdrawal the data leaves the backups within 14 days as well.</p>
+<p lang="en"><strong>Rights.</strong> Access, rectification, erasure, restriction, portability, withdrawal of
+consent, complaint to the supervisory authority (UODO). Contact: the address in the footer.</p>
+
 <p lang="en">Contact:
 <strong>krzysztof <span class="at">[at]</span> blinkneuron.eu</strong> — swap <code>[at]</code> for
 <code>@</code>. The address is written this way to keep harvesters off it.</p>
