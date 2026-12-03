@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Applied before the first paint, so a stored theme never flashes the other one. -->
-<script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>BlinkNeuron — Krzysztof Prawdzik</title>
-<meta name="description" content="I got my education for free, so I pay it forward. Calm, honest STEM apps and labs for curious kids — Ulam (maths & physics on Google Play), Kvasir, Bifrost, Minerals, Harpa, DadQuest.">
 <meta name="color-scheme" content="light dark">
+<!-- Applied before the first paint, so a stored theme never flashes the other one. -->
+<script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t;}}catch(e){}</script>
+<title>BlinkNeuron — Krzysztof Prawdzik &amp; Anna Jaglińska-Prawdzik</title>
+<meta name="description" content="Hands-on AI engineering, strategy and client discovery, production homelab operations, free STEM labs paid forward (Ulam on Google Play), and public AI tooling (Kvasir, Bifrost).">
 <meta name="theme-color" content="#fbfbfd">
 <link rel="canonical" href="https://blinkneuron.eu/">
-<link rel="icon" href="/assets/icon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://blinkneuron.eu/">
-<meta property="og:title" content="BlinkNeuron — Krzysztof Prawdzik">
-<meta property="og:description" content="I got my education for free. Now I build open STEM tools so kids can experiment, take things apart, and explore without fear of failing.">
+<meta property="og:title" content="BlinkNeuron — AI Engineering, Strategy &amp; STEM Labs">
+<meta property="og:description" content="Hands-on AI engineering, free STEM labs paid forward (Ulam), public AI tooling (Kvasir, Bifrost), production homelab, and complementary Gallup strengths.">
 <meta property="og:image" content="https://blinkneuron.eu/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=20261203">
+<link rel="stylesheet" href="assets/style.css?v=20261203e">
 </head>
 <body>
 
@@ -26,7 +26,7 @@
 
 <header class="site-head">
   <div class="wrap head-row">
-    <div>
+    <div class="brand-cluster">
       <!-- Sibling bar: a static copy of the table in xreal/brand-blinkneuron.md, "Sibling bar".
            tools/check_siblings.py compares the two. Never fetch this list at run time. -->
       <nav class="siblings" aria-label="BlinkNeuron services">
@@ -39,9 +39,15 @@
       <p class="byline mono">Krzysztof Prawdzik · BlinkNeuron</p>
     </div>
 
+    <nav class="site-nav" aria-label="Site sections" data-pl-label="Nawigacja strony">
+      <a href="./" aria-current="page" data-pl="Start">Overview</a>
+      <a href="workshop/" data-pl="Warsztat AI">Workshop</a>
+      <a href="team/" data-pl="Zespół">Team</a>
+    </nav>
+
     <!-- Both controls need JavaScript, so they stay hidden until it runs. -->
     <div class="controls" hidden>
-      <div class="lang" role="group" aria-label="Language">
+      <div class="lang" role="group" aria-label="Language" data-pl-label="Język">
         <button type="button" class="lang-btn mono" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" class="lang-btn mono" data-lang="pl" aria-pressed="false">PL</button>
       </div>
@@ -63,195 +69,270 @@
 <main id="main">
 
   <!-- ─────────────────────────────  HERO  ───────────────────────────── -->
-  <section class="wrap hero">
+  <section class="wrap hero" id="top">
     <div class="hero-copy">
-      <p class="eyebrow" data-pl="Edukacja oddana dalej">Free education, paid forward</p>
-      <h1 data-pl="Edukację dostałem za darmo. Teraz oddaję ją dalej.">I got my education for free. Now I pay it forward.</h1>
-      <p class="lede" data-pl="Umiejętności inżynierskie, które zdobyłem dzięki darmowej edukacji, to najlepsza rzecz, jaką mogę dziś przekazać dzieciakom. Buduję spokojne, uczciwe narzędzia i laboratoria STEM, w których można coś rozkręcić, przetestować, zrobić eksperyment i pomylić się bez strachu — żeby każde dziecko mogło być odkrywcą na swój sposób. Każdy projekt tutaj ma prawdziwych użytkowników, począwszy od moich dzieci, więc żaden nie ma prawa <b>prawie</b> działać.">The engineering skills I gained through free education are the easiest thing I have to share. I build calm, honest STEM labs and apps where kids can take things apart, run experiments, test ideas, and fail safely — so every child can become an explorer in their own way. Every project here has real users, starting with my own children, so none of them is allowed to <b>almost</b> work.</p>
+      <p class="eyebrow" data-pl="Inżynieria AI · Strategia · Homelab · Edukacja STEM">AI engineering · Strategy · Production homelab · Free STEM</p>
+      <h1 data-pl="Łączymy strategię, agentów AI i rygor inżynierski w systemy, które działają.">We connect strategy, AI agents, and engineering discipline into software that ships.</h1>
+      <p class="lede" data-pl="Płyniemy na fali AI w praktyce — nie na slajdach: od wyczucia realnej potrzeby klienta, przez mówiony prompt i lokalne CI na X1-255, po podpisane wydania w Google Play i stałe usługi na własnej produkcji. Edukację dostałem za darmo, więc oddaję ją dalej w otwartych narzędziach AI i darmowym STEM dla dzieci.">We ride the AI wave in working systems rather than on slides: from sensing what a client actually needs, through spoken prompts and local X1-255 CI, to signed Google Play releases and always-on services on our own production hardware. I got my education for free, so I pay it forward in public AI tools and free STEM labs for kids.</p>
+
+      <dl class="proof-strip" aria-label="Verified metrics" data-pl-label="Zweryfikowane liczby">
+        <div>
+          <dt class="mono" data-pl="Ulam 4.4.1 · Google Play">Ulam 4.4.1 · Google Play</dt>
+          <dd><strong class="c-cyan">143</strong> <span data-pl="generatorów × 400 ziaren">seeded generators × 400 seeds</span></dd>
+        </div>
+        <div>
+          <dt class="mono" data-pl="Publiczne narzędzia AI">Public AI tooling</dt>
+          <dd><strong class="c-sky">19</strong> <span data-pl="paneli w Bifrost · live Kvasir">control planes · live Kvasir</span></dd>
+        </div>
+        <div>
+          <dt class="mono" data-pl="Zespół · 4 domeny Gallupa">Team · 4 Gallup domains</dt>
+          <dd><strong class="c-violet">6·5·5·4</strong> <span data-pl="pełne dopełnienie Top 10">full Top-10 mirror balance</span></dd>
+        </div>
+      </dl>
+
       <p class="cta-row">
-        <a class="btn" href="#ulam" data-pl="Poznaj Ulama">Explore Ulam</a>
-        <a class="btn ghost" href="#projects" data-pl="Reszta warsztatu">Rest of the workshop</a>
+        <a class="btn" href="workshop/" data-pl="Warsztat i Pipeline AI →">AI Workshop &amp; Pipeline →</a>
+        <a class="btn ghost" href="team/" data-pl="Zespół i Gallup × AI →">Team &amp; Gallup × AI →</a>
+        <a class="btn ghost accent-sky" href="#collaborate" data-pl="Porozmawiajmy">Work with us</a>
       </p>
     </div>
 
-    <figure class="hero-figure">
-      <canvas id="spiral" width="420" height="420" role="img"
-              aria-label="The Ulam spiral: primes lit on a grid, falling onto diagonal lines"
-              data-pl-label="Spirala Ulama: liczby pierwsze zapalone na siatce, układające się w ukośne linie"></canvas>
-      <figcaption class="mono" data-pl="Spirala Ulama. Jedno pole na liczbę, pierwsze zapalone. Nikt do końca nie wie, dlaczego układają się w ukośne linie — a dziecko odkrywa to samo, rozwiązując zadania w Ulamie.">The Ulam spiral. One cell per number, primes lit. Nobody fully knows why they fall onto diagonals — and a child rediscovers that alone, by solving tasks in Ulam.</figcaption>
+    <figure class="hero-lab">
+      <div class="lab-chrome">
+        <span class="mono" data-pl="Spirala Ulama · 1681 liczb">Ulam spiral · 1,681 integers</span>
+        <div class="lab-actions" hidden>
+          <button type="button" class="mini-btn mono" id="spiral-diagonals" aria-pressed="true" data-pl="Przekątne">Diagonals</button>
+          <button type="button" class="mini-btn mono" id="spiral-motion" aria-pressed="true" data-pl="Pauza">Pause</button>
+        </div>
+      </div>
+      <canvas id="spiral" width="450" height="450" role="img"
+              aria-label="Interactive Ulam spiral: primes lit in cyan along diagonal lines on a 41 by 41 grid"
+              data-pl-label="Interaktywna spirala Ulama: liczby pierwsze zapalone na cyjanowo na siatce 41 na 41"></canvas>
+      <figcaption class="lab-readout">
+        <span class="mono readout-live" id="spiral-readout" data-pl="Najedź na punkt, aby zbadać liczbę pierwszą · f(n) = 4n² − 2n + 41">Hover any point to inspect a prime · f(n) = 4n² − 2n + 41</span>
+      </figcaption>
     </figure>
   </section>
 
-  <!-- ────────────────────────  FEATURED: ULAM  ──────────────────────── -->
-  <section class="wrap" id="ulam">
-    <article class="feature">
-      <div class="feature-copy">
-        <p class="eyebrow" data-pl="Flagowa platforma STEM · Google Play">Flagship STEM platform · Google Play</p>
-        <h2 data-pl="Ulam 4.0 — laboratorium odkrywców zamiast drylu">Ulam 4.0 — an explorers’ lab instead of drills</h2>
-        <p data-pl="Dwie ścieżki pod jednym dachem, z darmowym rdzeniem nauki na zawsze. Ogród liczb to obrazkowe zagadki dla przedszkolaków (4–6 lat). Spirala Ulama i Pracownia są dla klas 1–5: dziecko rozwiązuje zagadki, obraca bryły 3D, bada szanse w Laboratorium losu, kręci korbą Maszyny liczb i robi doświadczenia z fizyki w module Młody Inżynier — bez strachu przed pomyłką, bo błąd jest tu początkiem eksperymentu.">Two paths under one roof, with core learning free forever. Ogród liczb offers picture puzzles for preschoolers (ages 4–6). Spirala Ulama and Pracownia are for primary school (grades 1–5): kids solve puzzles, rotate 3D solids, test odds in the probability lab, crank the number machine, and run physics experiments in Młody Inżynier — without fear of mistakes, because a wrong guess is where an experiment begins.</p>
+  <!-- ───────────────────────  SHOWCASE CAROUSEL  ────────────────────── -->
+  <section class="wrap" id="showcase">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-pl="Cztery obszary, w których działamy">Four areas where we build</p>
+        <h2 data-pl="STEM, narzędzia AI, własna kuźnia i produkcyjny homelab">STEM, public AI tooling, an AI forge, and production ops</h2>
+      </div>
+      <div class="carousel-head-controls" hidden>
+        <button type="button" class="icon-btn" data-carousel-dir="previous" aria-label="Previous slide" data-pl-label="Poprzedni slajd">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-carousel-dir="next" aria-label="Next slide" data-pl-label="Następny slajd">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
 
-        <ul class="facts mono">
-          <li data-pl="140+ deterministycznych generatorów zadań w 7 krainach matematyki oraz interaktywne pracownie 2D i 3D, także z doświadczeniami z fizyki">140+ seeded question generators across 7 lands of mathematics, plus interactive 2D and 3D labs, including physics experiments</li>
-          <li data-pl="Osobne lokalne profile dla dzieci na jednym tablecie. Każde zadanie można odtworzyć z (id, seed).">Separate local profiles for multiple children on one tablet. Replay any task from (id, seed).</li>
-          <li data-pl="535+ automatycznych testów (400 ziaren na generator) i pełne testy ekranów na telefonie i tablecie">535+ automated tests (400 seeds per generator) and full screen checks on phone and tablet</li>
-          <li data-pl="Wersja z Google Play działa offline. Bez reklam, kont i śledzenia.">Offline-first on Google Play. No ads, no accounts, no tracking.</li>
-        </ul>
+    <div class="carousel" id="pillars-carousel" role="region" aria-roledescription="carousel" aria-label="Ecosystem pillars" data-pl-label="Filary ekosystemu">
+      <div class="carousel-track" tabindex="0" role="group" aria-label="Slides" data-pl-label="Slajdy">
 
-        <p class="status-note" data-pl="<b>Status:</b> trwają testy wewnętrzne w Google Play. Przygotowuję zamkniętą betę z rodzinami."><b>Status:</b> in internal testing on Google Play. I’m preparing a closed beta with families.</p>
+        <!-- SLIDE 1: ULAM & FREE STEM -->
+        <article class="slide" role="group" aria-roledescription="slide"
+                 aria-label="1 of 4: Ulam 4.4.1 and free STEM"
+                 data-pl-label="1 z 4: Ulam 4.4.1 i darmowe STEM"
+                 data-marker-en="Ulam &amp; STEM" data-marker-pl="Ulam i STEM">
+          <div class="slide-copy">
+            <p class="status wip mono"><i class="dot"></i><span data-pl="Flagowy STEM · Google Play testy wewnętrzne (v4.4.1 · build 56)">Flagship STEM · Google Play internal testing (v4.4.1 · build 56)</span></p>
+            <h3 data-pl="Ulam 4.4.1 — darmowa edukacja oddana dalej">Ulam 4.4.1 — free education, paid forward</h3>
+            <p class="slide-lede" data-pl="Dwie ścieżki pod jednym dachem, z darmowym rdzeniem nauki na zawsze: <b>Ogród liczb</b> (4–6 lat) oraz <b>Spirala Ulama i Pracownia</b> (klasy 1–5). Bryły 3D, Maszyna liczb i 5 doświadczeń fizycznych w module Młody Inżynier — bez reklam, kont i śledzenia.">Two paths under one roof, with core learning free forever: <b>Ogród liczb</b> (ages 4–6) and <b>Spirala Ulama &amp; Pracownia</b> (grades 1–5). 3D solids, the number machine, and 5 physics experiments in Młody Inżynier — no ads, no accounts, no tracking.</p>
 
-        <p class="cta-row">
-          <a class="btn small" href="/ulam/privacy/" data-pl="Polityka prywatności">Privacy policy</a>
-          <span class="btn small disabled mono" aria-disabled="true" data-pl="Google Play — testy wewnętrzne">Google Play — internal testing</span>
-        </p>
+            <ul class="facts mono">
+              <li data-pl="143 deterministyczne generatory zadań (400 ziaren testowych każdy) w 7 krainach matematyki, po analizie 2088 zadań konkursowych">143 seeded question generators (400 test seeds each) across 7 maths lands, informed by 2,088 contest tasks</li>
+              <li data-pl="6 pracowni 2D/3D i 9 gier; log zapisuje wyłącznie fakty, więc postęp jest w pełni odtwarzalny offline">6 interactive 2D/3D labs and 9 drills; event-sourced log stores facts only, fully replayable offline</li>
+              <li data-pl="Pełne CI/CD do Google Play: testy ekranów na X1-255 (2m 56s) i publikacja AAB weryfikowana SHA-256">Gated Google Play CI/CD: X1-255 screen checks (2m 56s) and SHA-256 verified AAB publish</li>
+            </ul>
+
+            <p class="cta-row">
+              <a class="btn small" href="ulam/privacy/" data-pl="Polityka prywatności Ulama">Ulam privacy policy</a>
+              <span class="btn small disabled mono" aria-disabled="true" data-pl="Google Play · testy wewnętrzne">Google Play · internal testing</span>
+            </p>
+          </div>
+
+          <div class="slide-visual ulam-visual">
+            <img class="theme-art backdrop-art"
+                 src="assets/img/stem-lab-light.webp"
+                 data-art-light="assets/img/stem-lab-light.webp"
+                 data-art-dark="assets/img/stem-lab-dark.webp"
+                 width="1280" height="720" alt="" aria-hidden="true" loading="eager" decoding="async">
+            <div class="shots" aria-hidden="true">
+              <img class="shot" src="assets/img/ulam-question.webp" width="640" height="889" alt="" loading="eager" decoding="async">
+              <img class="shot" src="assets/img/ulam-spiral.webp" width="640" height="889" alt="" loading="eager" decoding="async">
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: PUBLIC AI TOOLING & VARDE -->
+        <article class="slide" role="group" aria-roledescription="slide"
+                 aria-label="2 of 4: Kvasir, Bifrost, and BlinkNeuron Varde"
+                 data-pl-label="2 z 4: Kvasir, Bifrost i BlinkNeuron Varde"
+                 data-marker-en="AI Tooling &amp; Varde" data-marker-pl="Narzędzia AI i Varde">
+          <div class="slide-copy">
+            <p class="status live mono"><i class="dot"></i><span data-pl="Działa publicznie · Kvasir v2.19 · Bifrost v0.10.2 · Varde Play">Live public · Kvasir v2.19 · Bifrost v0.10.2 · Varde Play</span></p>
+            <h3 data-pl="Publiczne narzędzia do decyzji AI i kokpit przestrzenny Varde">Public AI decision tools and the Varde spatial cockpit</h3>
+            <p class="slide-lede" data-pl="<b>Kvasir</b> dobiera model AI z żywych benchmarków (zawsze z poziomem wysiłku). <b>Bifrost</b> porównuje 19 paneli sterowania agentami pod 7 regulaminów ToS. <b>BlinkNeuron Varde</b> to natywna aplikacja Kotlin/Compose dla trybu Android Desktop Mode i okularów XReal."><b>Kvasir</b> picks the AI model from live benchmarks (always with effort level). <b>Bifrost</b> compares 19 agent control planes against 7 ToS policies. <b>BlinkNeuron Varde</b> is a native Kotlin + Jetpack Compose Android Desktop Mode HUD for XReal glasses.</p>
+
+            <ul class="facts mono">
+              <li data-pl="Bifrost: zero śledzenia, ścisłe CSP bez unsafe-inline, 76 notatek ze źródłami i 40 grafik Nano Banana">Bifrost: zero tracking, strict zero-unsafe-inline CSP, 76 sourced field notes, and 40 Nano Banana visuals</li>
+              <li data-pl="Kvasir: FastAPI + SQLite + czyste SVG, ceny w mikrodolarach i twarde strażniki niepełnych odczytów">Kvasir: FastAPI + SQLite + inline SVG, integer micro-dollar pricing, and half-read parser guards</li>
+              <li data-pl="Varde: 7 modułowych widżetów, czarny touchpad OLED (#000000) i 3-poziomowy głos z fallbackiem 0 ms offline">Varde: 7 modular widgets, #000000 OLED blackout touchpad, and 3-tier voice routing with 0 ms offline fallback</li>
+            </ul>
+
+            <p class="cta-row">
+              <a class="btn small" href="https://kvasir.blinkneuron.eu" rel="noopener">kvasir.blinkneuron.eu →</a>
+              <a class="btn small ghost" href="https://bifrost.blinkneuron.eu" rel="noopener">bifrost.blinkneuron.eu →</a>
+              <a class="btn small ghost" href="dock/privacy/" data-pl="Polityka Varde">Varde privacy</a>
+            </p>
+          </div>
+
+          <div class="slide-visual frame-visual">
+            <img class="theme-art"
+                 src="assets/img/ai-cockpit-light.webp"
+                 data-art-light="assets/img/ai-cockpit-light.webp"
+                 data-art-dark="assets/img/ai-cockpit-dark.webp"
+                 width="1280" height="720"
+                 alt="Optical studio macro representing AI model routing and control plane bridges"
+                 data-pl-label="Makro optyczne symbolizujące routing modeli AI i mosty sterowania agentami"
+                 loading="eager" decoding="async">
+          </div>
+        </article>
+
+        <!-- SLIDE 3: HOME LAB, BROKKR FORGE & VOICE-TO-PLAY -->
+        <article class="slide" role="group" aria-roledescription="slide"
+                 aria-label="3 of 4: Home lab, Brokkr image forge, and AI CI/CD"
+                 data-pl-label="3 z 4: Domowy lab, kuźnia Brokkr i CI/CD AI"
+                 data-marker-en="Lab &amp; AI Forge" data-marker-pl="Lab i kuźnia AI">
+          <div class="slide-copy">
+            <p class="status private mono"><i class="dot"></i><span data-pl="Wewnętrzny warsztat · Node304 + X1-255 + Tailnet">Internal workshop · Node304 + X1-255 + Tailnet</span></p>
+            <h3 data-pl="Od mówionego promptu do działającej aplikacji — własna kuźnia AI">From one spoken prompt to a shipped app — a home-built AI forge</h3>
+            <p class="slide-lede" data-pl="<b>Huginn</b> zamienia mowę z ADHD w ustrukturyzowany brief, <b>Paseo</b> orkiestruje agentów z telefonu, <b>Brokkr</b> kuje grafiki na Vertex AI pod atomowym limitem groszowym, <b>Andvari</b> pilnuje realnych kosztów tokenów, a <b>X1-255</b> przepuszcza ciężkie testy w 3,5 minuty."><b>Huginn</b> turns spoken ADHD thoughts into a structured brief, <b>Paseo</b> orchestrates agents from a phone, <b>Brokkr</b> forges Vertex AI visuals under atomic grosze spend caps, <b>Andvari</b> audits real token cost, and <b>X1-255</b> runs heavy tests and builds in 3.5 minutes.</p>
+
+            <ul class="facts mono">
+              <li data-pl="Huginn v2.1.0: lokalny faster-whisper large-v3, /v1/listen, 40 regionów pamięci, 11 narzędzi MCP i 1362+ testów">Huginn v2.1.0: local faster-whisper large-v3, /v1/listen, 40 memory regions, 11 MCP tools, and 1,362+ tests</li>
+              <li data-pl="Brokkr: głosowa kuźnia obrazów Nano Banana na Google Vertex AI z atomowymi limitami wydatków (BEGIN IMMEDIATE)">Brokkr: voice-prompted Nano Banana image forge on Google Vertex AI with atomic spend caps (BEGIN IMMEDIATE)</li>
+              <li data-pl="Pełna izolacja: kontenery bez roota (99:100), SSO Authelia 2FA, a klucze podpisywania Androida nigdy nie opuszczają labu">Strict isolation: non-root (99:100) containers, Authelia 2FA SSO, and Android signing keys never leave the lab</li>
+            </ul>
+
+            <p class="cta-row">
+              <a class="btn small" href="workshop/#pipeline" data-pl="Zobacz cały pipeline →">Inspect the pipeline →</a>
+              <a class="btn small ghost" href="workshop/#projects" data-pl="Wszystkie 12 projektów">All 12 projects</a>
+            </p>
+          </div>
+
+          <div class="slide-visual frame-visual">
+            <img class="theme-art"
+                 src="assets/img/pipeline-forge-light.webp"
+                 data-art-light="assets/img/pipeline-forge-light.webp"
+                 data-art-dark="assets/img/pipeline-forge-dark.webp"
+                 width="1280" height="720"
+                 alt="Optical macro channels representing voice input flowing through an automated engineering forge"
+                 data-pl-label="Optyczne kanały symbolizujące przepływ od głosu przez automatyczną kuźnię inżynierską"
+                 loading="eager" decoding="async">
+          </div>
+        </article>
+
+        <!-- SLIDE 4: HOMELAB & PRODUCTION OPERATIONS -->
+        <article class="slide" role="group" aria-roledescription="slide"
+                 aria-label="4 of 4: Homelab and always-on production hosting"
+                 data-pl-label="4 z 4: Homelab i utrzymanie usług na produkcji"
+                 data-marker-en="Homelab &amp; Ops" data-marker-pl="Homelab i produkcja">
+          <div class="slide-copy">
+            <p class="status live mono"><i class="dot"></i><span data-pl="Produkcja 24/7 · Node304 · X1-255 · SWAG · Authelia + LLDAP">Production 24/7 · Node304 · X1-255 · SWAG · Authelia + LLDAP</span></p>
+            <h3 data-pl="Homelab i produkcja — jak coś wystawiam, to po prostu działa">Homelab &amp; production — when I put a service online, it stays up</h3>
+            <p class="slide-lede" data-pl="Stałe rozwiązania produkcyjne na własnym sprzęcie dla rodziny, znajomych i publicznych odwiedzających: rack sieciowy, <b>Unraid Node304</b> z dyskami, minikomputer <b>X1-255</b>, <b>Authelia 2FA + LLDAP</b> i <b>Tailscale</b> — praktyczne przełożenie talentu <b>Odpowiedzialność (#2)</b> na niezawodność.">Permanent production services hosted on my own hardware for family, friends, and public visitors: network rack, storage-backed <b>Unraid Node304</b>, dedicated <b>X1-255</b> compute node, <b>Authelia 2FA + LLDAP</b> SSO, and <b>Tailscale</b> — turning <b>#2 Responsibility</b> into dependable uptime.</p>
+
+            <ul class="facts mono">
+              <li data-pl="Kontenery z szablonów Unraid (99:100, bez auto-aktualizacji), kopia /data przed każdym updatem i automatyczny smoke-test">Template-managed Unraid containers (99:100, no auto-updates), pre-update /data backups, and automated smoke tests</li>
+              <li data-pl="Warstwowy dostęp: publiczny SWAG TLS, prywatne panele za Authelia 2FA + LLDAP i usługi tailnet-only bez otwartych portów">Layered security: public SWAG TLS, private panels behind Authelia 2FA + LLDAP, and tailnet-only internal endpoints</li>
+              <li data-pl="Stały hosting dla bliskich i znajomych: publiczne *.blinkneuron.eu, 3 przypięte serwery Minecraft Bedrock i aplikacje rodzinne">Always-on hosting for family &amp; friends: public *.blinkneuron.eu services, 3 pinned Minecraft Bedrock servers, and family apps</li>
+            </ul>
+
+            <p class="cta-row">
+              <a class="btn small" href="team/" data-pl="Zobacz Zespół i Odpowiedzialność →">See Team &amp; Responsibility →</a>
+              <a class="btn small ghost" href="#collaborate" data-pl="Porozmawiaj o infrastrukturze">Talk production ops</a>
+            </p>
+          </div>
+
+          <div class="slide-visual frame-visual">
+            <img class="theme-art"
+                 src="assets/img/homelab-rack-light.webp"
+                 data-art-light="assets/img/homelab-rack-light.webp"
+                 data-art-dark="assets/img/homelab-rack-dark.webp"
+                 width="1280" height="720"
+                 alt="Minimalist studio macro of a homelab rack with compact workstation, desktop storage server, router, patch panel, and telemetry display"
+                 data-pl-label="Minimalistyczne makro homelabu: minikomputer, desktop z dyskami, router, patch panel w racku i monitor"
+                 loading="eager" decoding="async">
+          </div>
+        </article>
+
       </div>
 
-      <div class="shots" aria-hidden="true">
-        <img class="shot" src="/assets/img/ulam-question.webp" width="640" height="889" alt="" loading="lazy" decoding="async">
-        <img class="shot" src="/assets/img/ulam-spiral.webp" width="640" height="889" alt="" loading="lazy" decoding="async">
-      </div>
-    </article>
-  </section>
-
-  <!-- ─────────────────────────  PROJECT GRID  ───────────────────────── -->
-  <section class="wrap" id="projects">
-    <p class="eyebrow" data-pl="Co jeszcze zbudowałem">What else I built</p>
-    <h2 data-pl="Reszta warsztatu">The rest of the workshop</h2>
-    <p class="lede narrow" data-pl="Trzy statusy, bez ściemy. <b class='c-cyan'>Cyjan</b> — działa i możesz wejść. <b class='c-violet'>Fiolet</b> — jeszcze w budowie. <b>Puste kółko</b> — prywatne, bo trzyma dane mojej rodziny.">Three statuses, no spin. <b class="c-cyan">Cyan</b> — it runs and you can open it. <b class="c-violet">Violet</b> — still being built. <b>Empty ring</b> — private, because it holds my family's data.</p>
-
-    <!-- To add a project: copy one <article class="card"> block and change it.
-         status = live | wip | private. Keep the data-pl attribute on every text node. -->
-    <div class="cards">
-
-      <article class="card">
-        <p class="status live mono"><i class="dot"></i><span data-pl="Działa · publicznie">Live · public</span></p>
-        <h3>Kvasir</h3>
-        <p data-pl="Jedna strona, jedna odpowiedź: którego agenta AI uruchomić do tego zadania, dzisiaj. Łączy publiczne źródła — Artificial Analysis (Intelligence Index, koszt i czas na zadanie oraz Coding Agent Index), cennik GitHub Copilota, LiveNerf i archiwum AI Stupid Level — i nigdy nie pokazuje liczby bez poziomu wysiłku, przy którym ją zmierzono.">One page, one answer: which AI agent to start for this task, today. It merges live public sources — Artificial Analysis (Intelligence Index, cost and time per task, and Coding Agent Index), GitHub Copilot pricing, LiveNerf, and the archived AI Stupid Level readings — and never shows a number without the effort level it was measured at.</p>
-        <p class="chips mono">Python · FastAPI · SQLite</p>
-        <p class="card-link"><a href="https://kvasir.blinkneuron.eu" rel="noopener">kvasir.blinkneuron.eu →</a></p>
-      </article>
-
-      <article class="card">
-        <p class="status live mono"><i class="dot"></i><span data-pl="Działa · publicznie">Live · public</span></p>
-        <h3>Bifrost</h3>
-        <p data-pl="Siostrzane narzędzie dla Kvasira: Kvasir wybiera model, Bifrost wybiera panel sterowania agentami. Porównuje 19 paneli sterowania, autonomicznych botów i edytorów ACP pod kątem Twoich subskrypcji, regulaminów dostawców i sposobu pracy — każde twierdzenie ma datę weryfikacji i pierwotne źródło HTTPS.">The sibling to Kvasir: Kvasir picks the model, Bifrost picks the control plane. It compares 19 AI agent control planes, autonomous bots, and ACP editors against your subscriptions, provider terms, and workflow priorities — every claim backed by a verification date and primary HTTPS sources.</p>
-        <p class="chips mono">TypeScript · Vite · Canvas · Zero tracking</p>
-        <p class="card-link"><a href="https://bifrost.blinkneuron.eu" rel="noopener">bifrost.blinkneuron.eu →</a></p>
-      </article>
-
-      <article class="card">
-        <p class="status wip mono"><i class="dot"></i><span data-pl="W budowie">In progress</span></p>
-        <h3>Minerals</h3>
-        <p data-pl="Gra o wydobyciu asteroid na telefon. Wybierasz skałę z mapy sektora, lecisz, przewiercasz się palcem przez przekrój, wracasz z urobkiem, sprzedajesz, ulepszasz statek. Ekonomia jest w całości na liczbach całkowitych, a sektor i każda siatka górnicza to czyste funkcje ziarna — dzięki temu zapis gry nie psuje się między wersjami.">An asteroid-mining game for a phone. Pick a rock off the sector chart, fly there, drill through its cross-section with a finger, haul the ore home, sell, upgrade the ship. The economy is integer-only and both the sector and every mining grid are pure functions of their seeds, so a save never breaks between versions.</p>
-        <p class="chips mono">React · TypeScript · Canvas 2D · PWA</p>
-      </article>
-
-      <article class="card">
-        <p class="status wip mono"><i class="dot"></i><span data-pl="W budowie · deck publiczny">In progress · public deck</span></p>
-        <h3>talented-hr</h3>
-        <p data-pl="System, który odpowiada na jedno pytanie: kto pasuje do tej roli, w tym projekcie, w tym zespole — i dlaczego. Nie zwraca werdyktu ani gołej liczby. Każdy wynik niesie swoje twarde niedopasowania, wkład każdego składnika i pisemne uzasadnienie. Tylko tak taki system wolno postawić pod RODO i AI Act.">A system that answers one question: who fits this role, on this project, in this team — and why. It returns no verdict and no bare score. Every result carries its hard mismatches, the contribution of each term and a written justification. That is the only way such a system may stand under the GDPR and the AI Act.</p>
-        <p class="chips mono">Python · FastAPI · SQLite</p>
-        <p class="card-link"><a href="https://decks.blinkneuron.eu" rel="noopener" data-pl="Zobacz deck →">See the deck →</a></p>
-      </article>
-
-      <article class="card">
-        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · rodzinne">Private · family</span></p>
-        <h3>Harpa</h3>
-        <p data-pl="Bierze prawdziwą piosenkę i zamienia ją w sekwencję klawiszy, którą dziecko naprawdę zagra na keyboardzie, w tempie. Powstała po to, żeby dziecko <b>chciało</b> usiąść do instrumentu. Import utworu z linku jest automatyczny; jedyne, co zostaje po człowieku, to test uchem.">It takes a real song and turns it into a key sequence a child can actually play on a keyboard, in tempo. It exists so that a kid <b>wants</b> to sit down at the instrument. Importing a song from a URL is automatic; the only human part left is the ear test.</p>
-        <p class="chips mono">Python · FastAPI · PWA</p>
-      </article>
-
-      <article class="card">
-        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · rodzinne">Private · family</span></p>
-        <h3>DadQuest</h3>
-        <p data-pl="Wspólne odkrywanie świata z dziećmi, w formie questów. Pierwsza linia to zdobyte szczyty; zamki, jaskinie i trasy rowerowe czekają jako kolejne moduły. Nowa funkcja jest tu modułem, nigdy łatką w rdzeniu.">Exploring the real world with my kids, gamified. Mountains are the first quest line; castles, caves and bike routes wait as sibling modules. A new feature here is a module, never a patch to the core.</p>
-        <p class="chips mono">Node · SQLite · React</p>
-      </article>
-
+      <p class="visually-hidden" id="carousel-status" role="status" aria-live="polite"></p>
+      <nav class="carousel-markers" id="carousel-markers" aria-label="Choose a slide" data-pl-label="Wybierz slajd"></nav>
     </div>
   </section>
 
-  <!-- ───────────────────────────  METHOD  ───────────────────────────── -->
-  <section class="wrap">
-    <p class="eyebrow" data-pl="Jak to powstaje">How this gets built</p>
-    <h2 data-pl="Akceleracja AI to nie wymówka od inżynierii">AI acceleration is not an excuse from engineering</h2>
+  <!-- ─────────────────────────  DOORWAY CARDS  ──────────────────────── -->
+  <section class="wrap" id="explore">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-pl="Wybierz wątek dla siebie">Choose where to dive deeper</p>
+        <h2 data-pl="Krótko na starcie, głęboko tam, gdzie Cię to ciekawi">Focused overview here, full depth one tap away</h2>
+      </div>
+    </div>
 
-    <ol class="method">
-      <li>
-        <span class="num mono">01</span>
-        <h3 data-pl="Najpierw sprawdzam, czy to już istnieje.">First I check whether it already exists.</h3>
-        <p data-pl="Zanim cokolwiek powstanie, szukam właściciela tematu — w swoim ekosystemie i w świecie. Wynalezienie koła, które gdzieś już się kręci, to błąd, a nie neutralna decyzja.">Before anything gets built I look for the owner of the subject — in my own ecosystem and in the world. Reinventing a wheel that already turns somewhere is a defect, not a neutral decision.</p>
-      </li>
-      <li>
-        <span class="num mono">02</span>
-        <h3 data-pl="Każdy projekt ma jedną rzecz, która nie może się zepsuć.">Every project has one thing that must never break.</h3>
-        <p data-pl="W Ulamie: pytanie niesie odpowiedź, którą przyjmie, i ta odpowiedź jest poprawna — zła odpowiedź w apce do matematyki jest gorsza niż brak apki. W Minerals: ekonomia jest całkowitoliczbowa, a generowanie deterministyczne. Ta jedna własność ma nazwany test i ten test musi być zielony.">In Ulam: a question carries the answer it will accept, and that answer is right — a wrong answer in a child's maths app is worse than no app. In Minerals: the economy is integer-only and generation is deterministic. That one property has a named test, and the test has to stay green.</p>
-      </li>
-      <li>
-        <span class="num mono">03</span>
-        <h3 data-pl="Myślę głośno i nie po kolei.">I think out loud, and not in a straight line.</h3>
-        <p data-pl="Mam ADHD. Wątki się przeplatają, a dygresja przychodzi w środku zdania. Zamiast z tym walczyć, zbudowałem sobie pipeline: mówię myśl, lokalny Whisper ją zapisuje, a narzędzie składa z niej uporządkowany prompt. Na wejściu chaos, na wyjściu struktura.">I have ADHD. Threads interleave and a digression arrives in the middle of a sentence. Instead of fighting that, I built a pipeline for it: I speak the thought, a local Whisper writes it down, and a tool folds it into an ordered prompt. Chaos goes in, structure comes out.</p>
-      </li>
-      <li>
-        <span class="num mono">04</span>
-        <h3 data-pl="Reguły są spisane, bo AI pisze szybciej, niż ja czytam.">The rules are written down, because AI writes faster than I read.</h3>
-        <p data-pl="Wszystkie projekty dzielą jedną konstytucję: zasada języka, jak wolno wprowadzać zmianę, doktryna wdrożenia, gdzie mieszkają klucze do podpisu. Agent dostaje ją na starcie sesji, więc nie musi zgadywać, jak się tu pracuje.">Every project shares one constitution: the language rule, how a change may be made, the deploy doctrine, where the signing keys live. An agent gets it at the start of a session, so it never has to guess how the work is done here.</p>
-      </li>
-    </ol>
+    <div class="doorways">
+      <a class="doorway-card" href="workshop/">
+        <p class="mono c-cyan" data-pl="01 · Technologia i kod">01 · Tech &amp; engineering</p>
+        <h3 data-pl="Warsztat i Pipeline AI">AI Workshop &amp; Pipeline</h3>
+        <p data-pl="Interaktywny 5-etapowy proces od mówionego promptu do Google Play oraz pełny, filtrowalny katalog 12 projektów (Ulam, Kvasir, Bifrost, Varde, Harpa, Homelab, Brokkr, Huginn).">Interactive 5-stage voice-to-Google-Play pipeline plus the full filterable directory of all 12 projects (Ulam, Kvasir, Bifrost, Varde, Harpa, Homelab, Brokkr, Huginn).</p>
+        <span class="doorway-go" data-pl="Wejdź do warsztatu →">Open AI Workshop →</span>
+      </a>
+
+      <a class="doorway-card" href="team/">
+        <p class="mono c-violet" data-pl="02 · Ludzie i synergie Gallupa">02 · People &amp; Gallup synergy</p>
+        <h3 data-pl="Zespół · Krzysztof &amp; Anna × AI">Team · Krzysztof &amp; Anna × AI</h3>
+        <p data-pl="Jak lustrzane dopełnienie 4 domen Gallupa (6·5·5·4) łączy strategiczne wyczucie klienta (Strateg, Maksymalista, Empatia) z dowożeniem i produkcją AI (Analityk, Odpowiedzialność).">How a mirror-image CliftonStrengths balance (6·5·5·4) pairs client intuition and strategy (Strategic, Maximizer, Empathy) with AI engineering and production rigor (Analytical, Responsibility).</p>
+        <span class="doorway-go" data-pl="Poznaj zespół i talenty →">Explore Team &amp; Gallup →</span>
+      </a>
+
+      <a class="doorway-card" href="#collaborate">
+        <p class="mono c-sky" data-pl="03 · Współpraca i kontakt">03 · Collaboration</p>
+        <h3 data-pl="Wdrożenia AI, strategia i rozmowa">AI workflows, strategy &amp; open door</h3>
+        <p data-pl="Pomagamy firmom poukładać procesy AI, wybrać właściwe priorytety i dowieźć działające narzędzia — a prywatnie chętnie rozmawiamy z każdym ciekawym technologii.">We help companies align AI priorities, set up practical coding-agent workflows, and ship reliable tools — and privately we are always glad to compare notes.</p>
+        <span class="doorway-go" data-pl="Przejdź do współpracy ↓">Jump to collaboration ↓</span>
+      </a>
+    </div>
   </section>
 
-  <!-- ──────────────────────────  STRENGTHS  ─────────────────────────── -->
-  <section class="wrap">
-    <p class="eyebrow" data-pl="Skąd to się bierze">Where this comes from</p>
-    <h2 data-pl="Pięć rzeczy, które robię bez wysiłku">Five things I do without trying</h2>
-    <p class="lede narrow" data-pl="Z testu CliftonStrengths 34 (12 grudnia 2020). Są tu nie dla ozdoby, tylko dlatego, że widać je w kodzie.">From CliftonStrengths 34 (12 December 2020). They are here not as decoration, but because you can see them in the code.</p>
+  <!-- ─────────────────────────  COLLABORATE  ────────────────────────── -->
+  <section class="wrap" id="collaborate">
+    <div class="collab-panel">
+      <div class="collab-copy">
+        <p class="eyebrow" data-pl="Współpraca i wymiana doświadczeń">Work with us · Open door</p>
+        <h2 data-pl="Chcesz poukładać AI w firmie albo pogadać o technologii?">Want to align AI in your company, or compare engineering notes?</h2>
+        <p class="lede" data-pl="Łączymy wyczucie biznesu i klienta z realną, działającą inżynierią AI. Pomagamy wybrać właściwy problem, ustawić bezpieczne procesy pracy z agentami i dowieźć rozwiązania, które naprawdę działają na produkcji.">We combine business and client clarity with hands-on AI engineering. We help pick the right problem, design safe agentic workflows, and ship solutions that keep working in production.</p>
+      </div>
 
-    <ol class="strengths">
-      <li>
-        <span class="rank">1</span>
-        <div>
-          <h3 data-pl="Analityk">Analytical</h3>
-          <p data-pl="Zanim uwierzę, szukam dowodu. Dlatego żadna liczba na Kvasirze nie pojawia się bez poziomu wysiłku, przy którym ją zmierzono.">Before I believe it, I look for the proof. That is why no number on Kvasir appears without the effort level it was measured at.</p>
+      <div class="collab-tracks">
+        <div class="track-box">
+          <p class="mono c-cyan" data-pl="Dla firm i zespołów">For companies &amp; teams</p>
+          <h3 data-pl="Priorytety, procesy AI i wdrożenia">Strategy, AI workflows &amp; production delivery</h3>
+          <p data-pl="Wybór projektów o największej wartości dla klienta, wdrożenie pracy z agentami kodującymi, konstytucje i bramy CI/CD, kontrola kosztów/ToS oraz działające narzędzia wewnętrzne.">Picking high-impact initiatives, setting up coding-agent workflows, engineering guardrails and CI/CD gates, cost/ToS hygiene, and focused internal tools.</p>
         </div>
-      </li>
-      <li>
-        <span class="rank">2</span>
-        <div>
-          <h3 data-pl="Odpowiedzialność">Responsibility</h3>
-          <p data-pl="Wzięte znaczy skończone. Aplikacja dla własnego dziecka nie może zepsuć mu się w rękach i musi działać, kiedy domowy serwer śpi.">Taken on means finished. An app for my own child cannot break in his hands, and it has to work when the home server is asleep.</p>
+        <div class="track-box">
+          <p class="mono c-sky" data-pl="Prywatnie · z ciekawości inżynierskiej">Privately · out of curiosity</p>
+          <h3 data-pl="Homelab, edukacja STEM i wymiana wiedzy">Homelab, STEM apps &amp; honest tech talk</h3>
+          <p data-pl="Budujesz własny lab, chcesz przetestować Ulama z dziećmi albo ciekawi Cię pipeline głosowy pod ADHD? Napisz bezpośrednio — lubimy konkretne rozmowy.">Building a homelab, curious to test Ulam with your kids, or exploring ADHD-friendly voice workflows? Write directly — we enjoy concrete conversations.</p>
         </div>
-      </li>
-      <li>
-        <span class="rank">3</span>
-        <div>
-          <h3 data-pl="Naprawianie">Restorative</h3>
-          <p data-pl="Najbardziej lubię moment, w którym coś jest zepsute i widać, że da się to rozłożyć. Większość tych projektów zaczyna się dokładnie tam.">My favourite moment is the one where something is broken and it is clear it can be taken apart. Most of these projects start exactly there.</p>
-        </div>
-      </li>
-      <li>
-        <span class="rank">4</span>
-        <div>
-          <h3 data-pl="Zgodność">Harmony</h3>
-          <p data-pl="Szukam wersji, na którą wszyscy mogą przystać. W kodzie wychodzi to jako jedna konstytucja dla wszystkich projektów zamiast osobnych zwyczajów w każdym.">I look for the version everyone can live with. In the code that shows up as one constitution for all the projects, instead of separate habits in each of them.</p>
-        </div>
-      </li>
-      <li>
-        <span class="rank">5</span>
-        <div>
-          <h3 data-pl="Zbieranie">Input</h3>
-          <p data-pl="Zbieram materiał, zanim zbuduję. Zanim powstał pierwszy ekran Ulama, przejrzałem lata zadań konkursowych.">I gather the material before I build. Before I made Ulam’s first screen, I went through years of contest tasks.</p>
-        </div>
-      </li>
-    </ol>
-    <p class="footnote mono" data-pl="Domena wiodąca: Wykonywanie (Executing).">Leading domain: Executing.</p>
-
-    <div class="epilogue">
-      <h3 data-pl="Jak to wygląda od środka">What that is like from the inside</h3>
-
-      <p data-pl="Kwestionariusz nikomu nie zagląda do środka i ten nie powiedział mi niczego, czego bym o sobie nie przeczuwał. Zrobił co innego: nazwał rzeczy, które widziałem u siebie po kawałku, i ugruntował mnie w tym, co mi się tylko wydawało. Tyle mniej więcej taki test uczciwie potrafi.">A questionnaire cannot see inside anybody, and this one told me nothing I had not already suspected about myself. It did something else: it put names on things I had noticed in pieces, and it settled what until then I only assumed. That is about as much as an instrument like this can honestly do.</p>
-
-      <p data-pl="Wyjaśnia za to, jak te pięć rzeczy zachowuje się w głowie z ADHD, gdzie uwagi nie ma na pokrętle: albo rozjeżdża się na dziewięć wątków, albo wbija się w jedno na sześć godzin. <b>Analityk</b> i <b>Zbieranie</b> ustawiają ten reflektor — na to, jak coś naprawdę działa, i na materiał, który chcę mieć pod ręką, zanim zacznę budować. <b>Naprawianie</b> jest tym, co go przyciąga: coś zepsutego, z pokrywą, którą da się zdjąć. Dobry silnik, kiepska kierownica. <b>Odpowiedzialność</b> to hamulec, który dowozi rzecz do końca, kiedy hiperfokus już sobie poszedł — a reguły są spisane, bo nie mogę liczyć na to, że pamiętam, co zdecydowałem wczoraj.">What it does explain is how those five behave in a head with ADHD, where attention is not a dial I turn: it is either spread across nine threads or nailed to one thing for six hours. <b>Analytical</b> and <b>Input</b> aim that spotlight — at how a thing really works, and at the material I want in hand before I start building. <b>Restorative</b> is what pulls it: something broken, with a lid I can get off. Good engine, poor steering. <b>Responsibility</b> is the brake that finishes the thing after the hyperfocus has left the room — and the rules are written down because I cannot count on remembering what I decided yesterday.</p>
-
-      <p data-pl="Stąd bierze się też homelab i całe podejście do nauki. Serwer we własnym domu to rzecz, którą wolno mi otworzyć — i dokładnie taką samą wolność chcę dać dzieciom w moich aplikacjach. Kiedy coś można rozłożyć, przestawić, przetestować i zepsuć bez kary, pojawia się prawdziwa ciekawość inżynierska. Pierwszą górką było wprowadzenie własnej aplikacji na tablet dzieci frontowymi drzwiami Google Play. Następną jest otwarcie tych drzwi innym rodzinom: darmowy, uczciwy warsztat STEM, w którym matematyka, fizyka i technika są przygodą do odkrycia na własny sposób.">It is also where the homelab — and the whole learning philosophy — comes from. A server in my own house is a thing I am allowed to open, and I want to give children that exact same freedom inside my apps. When you are allowed to take something apart, tweak it, test it, and break a hypothesis without penalty, real engineering curiosity wakes up. The first hill was getting my own app onto my kids’ tablets through Google Play’s front door. The next hill is opening that door to other families: a free, honest STEM workshop where maths, physics, and engineering are an adventure to discover in your own way.</p>
+      </div>
     </div>
   </section>
 
@@ -260,27 +341,33 @@
 <footer class="site-foot" id="contact">
   <div class="wrap foot-row">
     <div>
-      <p class="foot-lead" data-pl="Chcesz pogadać albo coś sprawdzić?">Want to talk, or try something out?</p>
+      <p class="foot-lead" data-pl="Napisz bezpośrednio — bez formularzy i pośredników">Write directly — no forms, no middlemen</p>
 
       <!-- Written out rather than linked, so a harvester has to work for it. -->
-      <p class="address">krzysztof <span class="at">[at]</span> blinkneuron.eu<button
-        type="button" class="copy mono" data-pl="Kopiuj" hidden>Copy</button></p>
-      <p class="address-hint mono" data-pl="Zamień [małpa] na @ — dzięki temu roboty tego nie zbierają.">Swap [at] for @ — that is what keeps the harvesters off.</p>
+      <div class="contact-pair">
+        <p class="address"><span class="mono contact-who" data-pl="Inżynieria">Tech</span> krzysztof <span class="at">[at]</span> blinkneuron.eu<button
+          type="button" class="copy mono" data-copy-user="krzysztof" data-pl="Kopiuj" hidden>Copy</button></p>
+        <p class="address"><span class="mono contact-who" data-pl="Strategia">Strategy</span> anna <span class="at">[at]</span> blinkneuron.eu<button
+          type="button" class="copy mono" data-copy-user="anna" data-pl="Kopiuj" hidden>Copy</button></p>
+      </div>
+      <p class="address-hint mono" data-pl="Zamień [at] na @ — dzięki temu roboty nie zbierają adresów.">Swap [at] for @ — that is what keeps the harvesters off.</p>
 
       <p class="foot-links">
         <a href="https://github.com/morphem" rel="noopener">GitHub</a>
         <span class="sep">·</span>
-        <a href="/ulam/privacy/" data-pl="Polityka prywatności Ulama">Ulam privacy policy</a>
+        <a href="ulam/privacy/" data-pl="Polityka prywatności Ulama">Ulam privacy policy</a>
+        <span class="sep">·</span>
+        <a href="dock/privacy/" data-pl="Polityka prywatności Varde">Varde privacy policy</a>
       </p>
     </div>
-    <p class="foot-note mono" data-pl="Ta strona jest statyczna. Nie zbiera niczego: bez analityki, bez cookies, bez skryptów z zewnątrz. Wybór języka i motywu zapisuje się w Twojej przeglądarce i nigdzie stąd nie wychodzi.">This page is static. It collects nothing: no analytics, no cookies, no third-party scripts. Your language and theme choice is stored in your own browser and goes nowhere.</p>
+    <p class="foot-note mono" data-pl="Ta strona jest w 100% statyczna, bez kroku budowania. Nie zbiera niczego: bez analityki, bez cookies, bez zapytań zewnętrznych. Wybór języka i motywu zostaje wyłącznie w Twojej przeglądarce.">This page is 100% static with zero build step. It collects nothing: no analytics, no cookies, no third-party requests. Your language and theme preference stays strictly inside your browser.</p>
   </div>
   <div class="wrap foot-mark">
     <span class="wordmark small"><span>blink</span><b>neuron</b></span>
-    <span class="mono">Krzysztof Prawdzik · blinkneuron.eu</span>
+    <span class="mono">BlinkNeuron · blinkneuron.eu</span>
   </div>
 </footer>
 
-<script src="/assets/app.js?v=20261203" defer></script>
+<script src="assets/app.js?v=20261203d" defer></script>
 </body>
 </html>

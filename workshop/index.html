@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t;}}catch(e){}</script>
+<title>AI Workshop &amp; Pipeline — BlinkNeuron</title>
+<meta name="description" content="Interactive 5-stage voice-to-Google-Play AI engineering pipeline and all 12 BlinkNeuron projects: Ulam, Kvasir, Bifrost, Varde, Harpa, Homelab, Brokkr, Huginn.">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="canonical" href="https://blinkneuron.eu/workshop/">
+<link rel="icon" href="../assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261203e">
+</head>
+<body>
+
+<a class="skip" href="#main" data-pl="Przejdź do treści">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <div class="brand-cluster">
+      <nav class="siblings" aria-label="BlinkNeuron services">
+        <a class="wordmark" href="https://blinkneuron.eu" title="BlinkNeuron home" aria-current="page"><span>blink</span><b>neuron</b></a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://kvasir.blinkneuron.eu" title="Which AI agent to start, from live benchmarks">Kvasir</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://bifrost.blinkneuron.eu" title="AI agent control planes, compared">Bifrost</a>
+      </nav>
+      <p class="byline mono">Krzysztof Prawdzik · BlinkNeuron</p>
+    </div>
+
+    <nav class="site-nav" aria-label="Site sections" data-pl-label="Nawigacja strony">
+      <a href="../" data-pl="Start">Overview</a>
+      <a href="./" aria-current="page" data-pl="Warsztat AI">Workshop</a>
+      <a href="../team/" data-pl="Zespół">Team</a>
+    </nav>
+
+    <div class="controls" hidden>
+      <div class="lang" role="group" aria-label="Language" data-pl-label="Język">
+        <button type="button" class="lang-btn mono" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn mono" data-lang="pl" aria-pressed="false">PL</button>
+      </div>
+      <button type="button" class="theme-btn" id="theme" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+          <path fill="currentColor" d="M20.7 14.2A8.6 8.6 0 0 1 9.8 3.3a.8.8 0 0 0-1.1-.9 9.9 9.9 0 1 0 12.9 12.9.8.8 0 0 0-.9-1.1Z"/>
+        </svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="wrap sub-hero">
+    <div>
+      <p class="eyebrow" data-pl="Warsztat AI · 12 projektów · Lokalny runner CI">AI Workshop · 12 projects · Local CI runner</p>
+      <h1 data-pl="Z jednego promptu do testów w Google Play — bez chodzenia na skróty.">From one spoken prompt to Google Play internal testing — without cutting corners.</h1>
+      <p class="lede" data-pl="Akceleracja AI nie zwalnia z inżynierii — podnosi poprzeczkę dla reguł i bramek. Poniżej możesz przeklikać cały nasz pipeline od głosu do wdrożenia oraz przejrzeć wszystkie 12 projektów z ich prawdziwym statusem.">AI acceleration is not an excuse from engineering — it raises the bar for rules and automated gates. Explore the 5-stage voice-to-production pipeline below, then browse all 12 projects with their real status.</p>
+      <p class="cta-row">
+        <a class="btn small" href="#pipeline" data-pl="Pipeline 5 etapów">5-stage pipeline</a>
+        <a class="btn small ghost" href="#projects" data-pl="Katalog 12 projektów">12-project directory</a>
+        <a class="btn small ghost" href="#rules" data-pl="4 zasady inżynierskie">4 house rules</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ────────────────────  INTERACTIVE AI PIPELINE  ─────────────────── -->
+  <section class="wrap" id="pipeline">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-pl="Jak łączę systemy">How systems connect</p>
+        <h2 data-pl="Interaktywny pipeline: głos → agenci → kuźnia → X1-255 → Google Play">Interactive pipeline: voice → agents → forge → X1-255 → Google Play</h2>
+      </div>
+    </div>
+
+    <div class="pipeline-shell">
+      <div class="pipeline-track" role="tablist" aria-label="AI engineering pipeline stages" data-pl-label="Etapy pipeline'u inżynierii AI">
+        <button type="button" class="pipe-node" role="tab" id="pipe-tab-0" aria-selected="true" aria-controls="pipe-detail" data-stage="0">
+          <span class="pipe-index mono">01</span>
+          <strong data-pl="Mówię myśl">Speak the thought</strong>
+          <span class="pipe-tool mono">Huginn · /v1/listen</span>
+        </button>
+        <span class="pipe-wire" aria-hidden="true"></span>
+
+        <button type="button" class="pipe-node" role="tab" id="pipe-tab-1" aria-selected="false" aria-controls="pipe-detail" data-stage="1">
+          <span class="pipe-index mono">02</span>
+          <strong data-pl="Orkiestruję agentów">Orchestrate agents</strong>
+          <span class="pipe-tool mono">Paseo · Constitution</span>
+        </button>
+        <span class="pipe-wire" aria-hidden="true"></span>
+
+        <button type="button" class="pipe-node" role="tab" id="pipe-tab-2" aria-selected="false" aria-controls="pipe-detail" data-stage="2">
+          <span class="pipe-index mono">03</span>
+          <strong data-pl="Generuję i liczę">Forge &amp; audit</strong>
+          <span class="pipe-tool mono">Brokkr · Andvari</span>
+        </button>
+        <span class="pipe-wire" aria-hidden="true"></span>
+
+        <button type="button" class="pipe-node" role="tab" id="pipe-tab-3" aria-selected="false" aria-controls="pipe-detail" data-stage="3">
+          <span class="pipe-index mono">04</span>
+          <strong data-pl="Testuję lokalnie">Verify on X1-255</strong>
+          <span class="pipe-tool mono">x1-run · Playwright</span>
+        </button>
+        <span class="pipe-wire" aria-hidden="true"></span>
+
+        <button type="button" class="pipe-node" role="tab" id="pipe-tab-4" aria-selected="false" aria-controls="pipe-detail" data-stage="4">
+          <span class="pipe-index mono">05</span>
+          <strong data-pl="Podpisuję i wydaję">Sign &amp; ship</strong>
+          <span class="pipe-tool mono">Lab · Google Play</span>
+        </button>
+      </div>
+
+      <div class="pipe-detail" id="pipe-detail" role="tabpanel" aria-labelledby="pipe-tab-0">
+        <div class="pipe-col">
+          <p class="eyebrow" data-pl="Co tu działa">What runs here</p>
+          <h3 id="pipe-title" data-pl="Huginn zamienia mówiony chaos z ADHD w precyzyjny brief">Huginn turns spoken ADHD stream-of-thought into a crisp brief</h3>
+          <p id="pipe-body" data-pl="Myślę głośno i nieliniowo. Lokalny faster-whisper large-v3 transkrybuje polską mowę strumieniowo przez WebSocket (/v1/listen), a silnik Huginna łączy ją z pamięcią FTS5 i 40 długofalowymi Regionami, zanim cokolwiek trafi do agenta kodującego.">I think out loud and non-linearly. Local faster-whisper large-v3 transcribes Polish speech over a live WebSocket (/v1/listen), and Huginn links it with SQLite FTS5 memory and 40 longitudinal Regions before any coding agent starts work.</p>
+        </div>
+        <div class="pipe-meta">
+          <div class="meta-box">
+            <p class="mono meta-label" data-pl="Niezmiennik bezpieczeństwa / jakości">Guarding invariant</p>
+            <p id="pipe-invariant" data-pl="Własny głos zostaje w sieci domowej (CUDA float16 na Node304), a reguły voice-intake pilnują, żeby dygresje nie ginęły i żeby „no nie?” było potwierdzeniem, nie negacją.">Voice audio stays on the home server (CUDA float16 on Node304), while voice-intake rules preserve tangents and treat Polish trailing particles as confirmation rather than negation.</p>
+          </div>
+          <div class="meta-box proof">
+            <p class="mono meta-label" data-pl="Zmierzony fakt z repozytorium">Measured proof</p>
+            <p id="pipe-proof" class="mono proof-val" data-pl="Huginn v2.1.0 · 2792+ notatek · 1362+ testów pytest · 11 narzędzi MCP">Huginn v2.1.0 · 2,792+ notes · 1,362+ pytest checks · 11 MCP tools</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  WORKSHOP GRID  ──────────────────────── -->
+  <section class="wrap" id="projects">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-pl="Cały ekosystem w jednym miejscu">Full workshop directory</p>
+        <h2 data-pl="12 projektów — od aplikacji w sieci po produkcyjny homelab">12 projects — from live public tools to the production homelab</h2>
+        <p class="lede" data-pl="Trzy uczciwe statusy: <b class='c-cyan'>Cyjan</b> — działa publicznie lub na produkcji 24/7. <b class='c-violet'>Fiolet</b> — aktywna budowa lub testy wewnętrzne Google Play. <b>Puste kółko</b> — prywatne (rodzina lub lab; nigdy nie linkuję prywatnych hostów).">Three honest statuses: <b class="c-cyan">Cyan</b> — live public or 24/7 production. <b class="c-violet">Violet</b> — active build or Google Play internal testing. <b>Empty ring</b> — private family or lab host (private hosts are never linked).</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter projects by area" data-pl-label="Filtruj projekty według obszaru">
+        <button type="button" class="filter-btn mono" data-filter="all" aria-pressed="true" data-pl="Wszystkie (12)">All (12)</button>
+        <button type="button" class="filter-btn mono" data-filter="public" aria-pressed="false" data-pl="Publiczne i produkcja (6)">Public &amp; Ops (6)</button>
+        <button type="button" class="filter-btn mono" data-filter="stem" aria-pressed="false" data-pl="STEM i rodzina (4)">STEM &amp; Family (4)</button>
+        <button type="button" class="filter-btn mono" data-filter="forge" aria-pressed="false" data-pl="Kuźnia AI i dane (5)">AI Forge &amp; Civic (5)</button>
+      </div>
+    </div>
+
+    <div class="cards" id="project-grid">
+
+      <article class="card" data-tags="public">
+        <p class="status live mono"><i class="dot"></i><span data-pl="Działa · publicznie">Live · public</span></p>
+        <h3>Kvasir</h3>
+        <p data-pl="Jedna strona, jedna odpowiedź: którego agenta AI uruchomić dzisiaj. Łączy Artificial Analysis (Intelligence Index, koszt, czas, Coding Agent Index) z cennikiem Copilota i nigdy nie pokazuje liczby bez poziomu wysiłku.">One page, one answer: which AI agent to launch today. Merges Artificial Analysis (Intelligence Index, cost, time, Coding Agent Index) with Copilot pricing and never shows a number without its measured effort level.</p>
+        <p class="chips mono">Python · FastAPI · SQLite · Micro-USD</p>
+        <p class="card-link"><a href="https://kvasir.blinkneuron.eu" rel="noopener">kvasir.blinkneuron.eu →</a></p>
+      </article>
+
+      <article class="card" data-tags="public">
+        <p class="status live mono"><i class="dot"></i><span data-pl="Działa · publicznie">Live · public</span></p>
+        <h3>Bifrost</h3>
+        <p data-pl="Siostra Kvasira: porównuje 19 paneli sterowania agentami, botów i edytorów ACP wobec Twoich subskrypcji i 7 regulaminów ToS. 76 notatek ze źródłami HTTPS, 40 grafik Nano Banana i zerowe unsafe-inline CSP.">Kvasir's sibling: compares 19 agent control planes, autonomous bots, and ACP editors against your subscriptions and 7 provider ToS policies. 76 sourced field notes, 40 Nano Banana renders, zero-unsafe-inline CSP.</p>
+        <p class="chips mono">TypeScript · Vite · Canvas · Strict CSP</p>
+        <p class="card-link"><a href="https://bifrost.blinkneuron.eu" rel="noopener">bifrost.blinkneuron.eu →</a></p>
+      </article>
+
+      <article class="card" data-tags="public stem">
+        <p class="status wip mono"><i class="dot"></i><span data-pl="Google Play · testy wewnętrzne (v4.4.1)">Google Play · internal testing (v4.4.1)</span></p>
+        <h3>Ulam</h3>
+        <p data-pl="Laboratorium matematyki i fizyki dla dzieci (4–12 lat), offline-first, bez reklam i śledzenia. 143 deterministyczne generatory, 7 krain, 6 pracowni 2D/3D (w tym 5 doświadczeń z fizyki) i pełne CI/CD do Google Play.">Offline-first maths and physics lab for kids (ages 4–12) with zero ads or tracking. 143 seeded generators, 7 lands, 6 interactive 2D/3D labs (including 5 physics experiments), and gated Google Play CI/CD.</p>
+        <p class="chips mono">React · Three.js · Capacitor 8 · Android</p>
+        <p class="card-link"><a href="../ulam/privacy/" data-pl="Polityka prywatności →">Privacy policy →</a></p>
+      </article>
+
+      <article class="card" data-tags="public forge">
+        <p class="status wip mono"><i class="dot"></i><span data-pl="Google Play · testy wewnętrzne">Google Play · internal testing</span></p>
+        <h3>BlinkNeuron Varde</h3>
+        <p data-pl="Natywny kokpit Android Desktop Mode dla okularów XReal: 7 widżetów telemetrii na ekranie AR, czarny touchpad OLED (#000000) na telefonie, 3-poziomowe komendy głosowe i praca offline z buforowanym stanem.">Native Android Desktop Mode cockpit for XReal glasses: 7 telemetry widgets on the external display, #000000 OLED blackout touchpad on the phone, 3-tier voice routing, and offline cached fallback.</p>
+        <p class="chips mono">Kotlin · Jetpack Compose · FastAPI BFF</p>
+        <p class="card-link"><a href="../dock/privacy/" data-pl="Polityka prywatności →">Privacy policy →</a></p>
+      </article>
+
+      <article class="card" data-tags="public">
+        <p class="status wip mono"><i class="dot"></i><span data-pl="W budowie · deck publiczny">In progress · public deck</span></p>
+        <h3>talented-hr</h3>
+        <p data-pl="Wyjaśnialny system dopasowania ról i zespołów: nie zwraca werdyktu ani gołej liczby, lecz twarde niedopasowania, wkład cech i pisemne uzasadnienie. Zaprojektowany pod RODO art. 22 i AI Act na otwartych narzędziach IPIP-BFM-50 i ESCO.">Explainable role-and-team fit ranking: never outputs a verdict or naked score, always prints hard mismatches, term contributions, and written rationale. Designed around GDPR Art. 22 and the EU AI Act using IPIP-BFM-50 and ESCO.</p>
+        <p class="chips mono">Python · FastAPI · SQLite · Explainable AI</p>
+        <p class="card-link"><a href="https://decks.blinkneuron.eu" rel="noopener" data-pl="Zobacz prezentację →">See the deck →</a></p>
+      </article>
+
+      <article class="card" data-tags="stem">
+        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · rodzinne (v0.6.1)">Private · family (v0.6.1)</span></p>
+        <h3>Harpa</h3>
+        <p data-pl="Zamienia prawdziwy utwór z YouTube w grywalną sekwencję klawiszy dla keyboardu Yamaha (61 klawiszy) w tempie. Pipeline audio→MIDI z twardymi bramkami jakości (zgodność 0,91), tryb „główne nutki” i karaokowy odsłuch.">Turns a real song from a URL into a playable key sequence for a 61-key Yamaha keyboard, in tempo. Audio-to-MIDI pipeline with hard quality gates (0.91 pitch match), core-notes mode, and real sampled piano playback.</p>
+        <p class="chips mono">Python · FastAPI · Tone.js · Canvas PWA</p>
+      </article>
+
+      <article class="card" data-tags="stem">
+        <p class="status wip mono"><i class="dot"></i><span data-pl="W budowie · prywatny LAN">In progress · private LAN</span></p>
+        <h3>Minerals</h3>
+        <p data-pl="Mobilna gra o wydobyciu asteroid. Całkowitoliczbowa ekonomia bez liczb zmiennoprzecinkowych i deterministyczne przekroje 30×30 generowane z ziarna, dzięki czemu zapisy gry nie psują się między wersjami.">Phone-first asteroid mining game. Integer-only economy with zero floats and deterministic 30×30 cross-sections generated purely from seeds, so player saves stay intact across versions.</p>
+        <p class="chips mono">React · TypeScript · Canvas 2D · PWA</p>
+      </article>
+
+      <article class="card" data-tags="stem">
+        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · rodzinne">Private · family</span></p>
+        <h3>DadQuest</h3>
+        <p data-pl="Wspólne wyprawy z dziećmi w formie questów: 8 izolowanych modułów, mapa 28 szczytów Korony Gór Polskich, import śladów GPX z zegarka i osobna baza testowa. Nowe funkcje dochodzą jako moduły, nigdy łatki.">Real-world adventures with kids, gamified: 8 isolated feature modules, all 28 peaks of Korona Gór Polskich, watch GPX import, and a parallel sandbox database. New features ship as modules, never core patches.</p>
+        <p class="chips mono">Node · SQLite · React · Leaflet PWA</p>
+      </article>
+
+      <article class="card" data-tags="forge">
+        <p class="status wip mono"><i class="dot"></i><span data-pl="Zalążek · tylko w labie">Early stage · lab-only</span></p>
+        <h3>Follow the Public Money</h3>
+        <p data-pl="Obywatelski pipeline śledzący polskie pieniądze publiczne (pilotaż: gmina Stare Babice). Twarda zasada DDL w bazie: żaden fakt bez dokumentu źródłowego z URL i SHA-256; cała baza odbudowuje się z niemodyfikowalnego archiwum.">Civic data pipeline tracing Polish public funds (pilot: gmina Stare Babice). DDL-enforced provenance: no fact exists without a source document carrying URL and SHA-256, and the whole SQLite database rebuilds from an immutable raw archive.</p>
+        <p class="chips mono">Python · uv · SQLite STRICT · Grosze</p>
+      </article>
+
+      <article class="card" data-tags="forge">
+        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · mózg ekosystemu (v2.1.0)">Private · ecosystem brain (v2.1.0)</span></p>
+        <h3>Huginn</h3>
+        <p data-pl="Głosowy silnik myśli i pamięci: lokalny faster-whisper large-v3, strumieniowy protokół /v1/listen, 2792+ notatek FTS5, 40 Regionów, opiekun otwartych pętli i 11-narzędziowy serwer MCP spięty ze wszystkimi agentami.">Voice-first cognitive engine: local faster-whisper large-v3, live /v1/listen streaming dictation, 2,792+ FTS5 notes, 40 longitudinal Regions, open-loop caretaker, and an 11-tool MCP server wired into every coding agent.</p>
+        <p class="chips mono">Python · CUDA · SQLite FTS5 · MCP v2</p>
+      </article>
+
+      <article class="card" data-tags="forge">
+        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · kuźnia AI i kontrola">Private · AI forge &amp; ledger</span></p>
+        <h3>Brokkr · Paseo · Andvari</h3>
+        <p data-pl="Głosowa kuźnia obrazów Nano Banana na Vertex AI z atomowymi limitami w groszach (Brokkr), fork Paseo z dyktowaniem głosowym z telefonu oraz księga kosztów Andvari czytająca logi agentów bez zapisywania promptów.">Voice-prompted Nano Banana image forge on Vertex AI with atomic grosze spend caps (Brokkr), a voice-enabled Paseo mobile control plane, and Andvari auditing agent costs read-only without storing prompts.</p>
+        <p class="chips mono">Vertex AI · Paseo · FastAPI · ECharts</p>
+      </article>
+
+      <article class="card" data-tags="public forge">
+        <p class="status live mono"><i class="dot"></i><span data-pl="Produkcja 24/7 · rodzina i znajomi">Production 24/7 · family &amp; friends</span></p>
+        <h3>Homelab · Node304 &amp; X1-255</h3>
+        <p data-pl="Stałe środowisko produkcyjne na własnym sprzęcie: Unraid 7.3.5 z szablonowymi kontenerami bez auto-aktualizacji, SWAG TLS, Authelia 2FA + LLDAP, Tailscale, serwery Minecraft dla znajomych i lokalny runner CI X1-255 (Ryzen 7 255, 32 GB).">Always-on production infrastructure on my own hardware: Unraid 7.3.5 with template-managed containers (no auto-updates), SWAG TLS, Authelia 2FA + LLDAP, Tailscale, Minecraft servers for friends, and a local X1-255 CI runner (Ryzen 7 255, 32 GB).</p>
+        <p class="chips mono">Unraid · Authelia + LLDAP · SWAG · Tailscale</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ─────────────────────────  4 HOUSE RULES  ──────────────────────── -->
+  <section class="wrap" id="rules">
+    <div class="collab-rules">
+      <p class="eyebrow" data-pl="4 zasady, których się trzymam">4 engineering rules I work by</p>
+      <ol class="rules-list">
+        <li>
+          <span class="mono">01</span>
+          <div>
+            <strong data-pl="Najpierw sprawdzam, czy to już istnieje.">Check before building.</strong>
+            <span data-pl="Linkuję właściciela prawdy zamiast mnożyć duplikaty.">Link the owner of truth instead of reinventing wheels.</span>
+          </div>
+        </li>
+        <li>
+          <span class="mono">02</span>
+          <div>
+            <strong data-pl="Jeden nazwany niezmiennik na projekt.">One named invariant per project.</strong>
+            <span data-pl="Kluczowa własność ma automatyczny test, który musi być zielony.">The core correctness rule has an automated test that stays green.</span>
+          </div>
+        </li>
+        <li>
+          <span class="mono">03</span>
+          <div>
+            <strong data-pl="Spisane reguły dla szybkiego AI.">Written rules for fast AI.</strong>
+            <span data-pl="Jedna Konstytucja pilnuje języka, bezpieczeństwa i wdrożeń.">One shared Constitution governs code, security, and deploys.</span>
+          </div>
+        </li>
+        <li>
+          <span class="mono">04</span>
+          <div>
+            <strong data-pl="Ograniczenie stoi obok obietnicy.">Limitations next to claims.</strong>
+            <span data-pl="Każda liczba na tej stronie ma źródło w konkretnym repozytorium.">Every number on this page traces back to a real repository.</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="next-strip">
+      <div>
+        <p class="eyebrow" data-pl="Dalej">Next</p>
+        <h2 data-pl="Zobacz, jak łączymy talenty Gallupa z rewolucją AI">See how complementary Gallup strengths meet the AI revolution</h2>
+        <p data-pl="Krzysztof i Anna Jaglińska-Prawdzik: strategia i wyczucie klienta połączone z rygorem inżynierskim i produkcją.">Krzysztof &amp; Anna Jaglińska-Prawdzik: client strategy and focus paired with AI engineering and production rigor.</p>
+      </div>
+      <a class="btn" href="../team/" data-pl="Zespół i Gallup × AI →">Team &amp; Gallup × AI →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot" id="contact">
+  <div class="wrap foot-row">
+    <div>
+      <p class="foot-lead" data-pl="Napisz bezpośrednio — bez formularzy i pośredników">Write directly — no forms, no middlemen</p>
+      <div class="contact-pair">
+        <p class="address"><span class="mono contact-who" data-pl="Inżynieria">Tech</span> krzysztof <span class="at">[at]</span> blinkneuron.eu<button
+          type="button" class="copy mono" data-copy-user="krzysztof" data-pl="Kopiuj" hidden>Copy</button></p>
+        <p class="address"><span class="mono contact-who" data-pl="Strategia">Strategy</span> anna <span class="at">[at]</span> blinkneuron.eu<button
+          type="button" class="copy mono" data-copy-user="anna" data-pl="Kopiuj" hidden>Copy</button></p>
+      </div>
+      <p class="address-hint mono" data-pl="Zamień [at] na @ — dzięki temu roboty nie zbierają adresów.">Swap [at] for @ — that is what keeps the harvesters off.</p>
+      <p class="foot-links">
+        <a href="https://github.com/morphem" rel="noopener">GitHub</a>
+        <span class="sep">·</span>
+        <a href="../ulam/privacy/" data-pl="Polityka prywatności Ulama">Ulam privacy policy</a>
+        <span class="sep">·</span>
+        <a href="../dock/privacy/" data-pl="Polityka prywatności Varde">Varde privacy policy</a>
+      </p>
+    </div>
+    <p class="foot-note mono" data-pl="Ta strona jest w 100% statyczna, bez kroku budowania. Nie zbiera niczego: bez analityki, bez cookies, bez zapytań zewnętrznych.">This page is 100% static with zero build step. It collects nothing: no analytics, no cookies, no third-party requests.</p>
+  </div>
+  <div class="wrap foot-mark">
+    <span class="wordmark small"><span>blink</span><b>neuron</b></span>
+    <span class="mono">BlinkNeuron · blinkneuron.eu</span>
+  </div>
+</footer>
+
+<script src="../assets/app.js?v=20261203d" defer></script>
+</body>
+</html>

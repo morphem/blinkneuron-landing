@@ -12,7 +12,8 @@ the Polish reader is one click away. Conversation with the owner stays Polish.
 
 The brand rules — the wordmark, the palette, the two type voices — belong to
 [`../xreal/brand-blinkneuron.md`](../xreal/brand-blinkneuron.md). Do not restate them here
-and do not invent a new colour on this page.
+and do not invent a new colour on this page, except the documented Gallup CliftonStrengths
+4-domain color exception scoped strictly to `.strengths-section`.
 
 ## The one invariant that must never break
 
@@ -62,7 +63,10 @@ are load-bearing:
 
 ```bash
 python3 -m http.server 8799        # http://127.0.0.1:8799
+python3 tools/build_preview.py     # mirror into publish/ -> https://lab.prawdzik.eu/dev/landing-page/
 python3 tools/check.py             # links, CNAME, privacy policy
+python3 tools/check_siblings.py    # sibling bar matches xreal/brand-blinkneuron.md
+tools/x1-run all                   # check, siblings, JS syntax, and Playwright screen checks on X1-255
 /home/morph/projects/overworked/.venv/bin/python tools/og.py   # re-render assets/og.png
 ```
 
@@ -71,14 +75,20 @@ the first-time setup are in [`docs/deploy.md`](docs/deploy.md).
 
 ## Architecture in one breath
 
-`index.html` holds the whole page and all of its Polish copy; there is no template and no
-data file, because a project here is a card you copy once a year. `assets/style.css` holds
-every value as a token in `:root`, with the dark palette as one media-query override — the
-light face is the default because the siblings on this zone are dark and the owner asked
-for the opposite here. `assets/app.js` does three things and nothing else: the theme switch, the
-language switch, and the Ulam spiral in the hero, drawn once onto a canvas from a walk that
-steps 1, 1, 2, 2, 3, 3 and turns left. Everything in it starts from one block at the bottom,
-so no declaration is used before it exists. `ulam/privacy/` is the page Google Play links to.
-`tools/check.py` guards the invariant, `tools/og.py` redraws the social card from
-`tools/og.html` in a real browser so the wordmark matches the site, and `tools/shots.py`
-re-cuts the two phone screenshots from the app's own store set in `../ignacy-alfik/store/`.
+`index.html` (Overview), `workshop/index.html` (AI Pipeline & 12-project directory), and
+`team/index.html` (Krzysztof & Anna Jaglińska-Prawdzik · Gallup × AI synergy) form the static
+multi-page site with all Polish copy in `data-pl`/`data-pl-label` attributes; there is no build
+step, so GitHub Pages serves the repository root directly while `tools/build_preview.py` mirrors
+the site into gitignored `publish/` for `https://lab.prawdzik.eu/dev/landing-page/`.
+`assets/style.css` holds every token in `:root` (wide `1480px` container, always-visible mobile
+and desktop `.site-nav`, `<meta name="color-scheme">` synced dark/light faces, cross-document
+`@view-transition`, scoped CliftonStrengths 4-domain tokens inside `.strengths-section`, and
+shared `.doc` styles for the privacy pages). `assets/app.js` runs cleanly across all five pages:
+theme manager (`bn.theme` + theme-aware `.webp` artwork swap), EN/PL switch, multi-address
+anti-harvest email copy (`krzysztof`, `anna`), interactive Ulam spiral canvas, accessible
+scroll-snap showcase carousel, 5-stage AI pipeline explorer, filterable workshop directory, and
+team person + Gallup 4-domain filter. `ulam/privacy/` and `dock/privacy/` host the Google Play
+privacy policies. `tools/check.py` guards links and policies, `tools/check_siblings.py` guards
+the BlinkNeuron sibling bar, `tools/x1-run` + `tools/check_screens.py` verify all pages and
+interactions on X1-255, `tools/og.py` redraws the social card from `tools/og.html`, and
+`tools/shots.py` re-cuts the Ulam phone screenshots.
