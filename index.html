@@ -6,7 +6,7 @@
 <!-- Applied before the first paint, so a stored theme never flashes the other one. -->
 <script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>BlinkNeuron — Krzysztof Prawdzik</title>
-<meta name="description" content="I got my education for free, so I pay it forward. Calm, honest STEM apps and labs for curious kids — Ulam (maths & physics on Google Play), Kvasir, Minerals, Harpa, DadQuest.">
+<meta name="description" content="I got my education for free, so I pay it forward. Calm, honest STEM apps and labs for curious kids — Ulam (maths & physics on Google Play), Kvasir, Bifrost, Minerals, Harpa, DadQuest.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfbfd">
 <link rel="canonical" href="https://blinkneuron.eu/">
@@ -18,7 +18,7 @@
 <meta property="og:description" content="I got my education for free. Now I build open STEM tools so kids can experiment, take things apart, and explore without fear of failing.">
 <meta property="og:image" content="https://blinkneuron.eu/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261203">
 </head>
 <body>
 
@@ -27,7 +27,15 @@
 <header class="site-head">
   <div class="wrap head-row">
     <div>
-      <a class="wordmark" href="/" aria-label="BlinkNeuron"><span>blink</span><b>neuron</b></a>
+      <!-- Sibling bar: a static copy of the table in xreal/brand-blinkneuron.md, "Sibling bar".
+           tools/check_siblings.py compares the two. Never fetch this list at run time. -->
+      <nav class="siblings" aria-label="BlinkNeuron services">
+        <a class="wordmark" href="https://blinkneuron.eu" title="BlinkNeuron home" aria-current="page"><span>blink</span><b>neuron</b></a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://kvasir.blinkneuron.eu" title="Which AI agent to start, from live benchmarks">Kvasir</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://bifrost.blinkneuron.eu" title="AI agent control planes, compared">Bifrost</a>
+      </nav>
       <p class="byline mono">Krzysztof Prawdzik · BlinkNeuron</p>
     </div>
 
@@ -117,9 +125,17 @@
       <article class="card">
         <p class="status live mono"><i class="dot"></i><span data-pl="Działa · publicznie">Live · public</span></p>
         <h3>Kvasir</h3>
-        <p data-pl="Jedna strona, jedna odpowiedź: którego agenta AI uruchomić do tego zadania, dzisiaj. Łączy trzy publiczne źródła — CursorBench (koszt i kroki na zadanie), AI Stupid Level (czy model po cichu głupieje) i cennik GitHub Copilota — i nigdy nie pokazuje liczby bez poziomu wysiłku, przy którym ją zmierzono.">One page, one answer: which AI agent to start for this task, today. It merges three public sources — CursorBench (cost and steps per real task), AI Stupid Level (whether a model is quietly getting worse) and GitHub Copilot pricing — and never shows a number without the effort level it was measured at.</p>
+        <p data-pl="Jedna strona, jedna odpowiedź: którego agenta AI uruchomić do tego zadania, dzisiaj. Łączy publiczne źródła — Artificial Analysis (Intelligence Index, koszt i czas na zadanie oraz Coding Agent Index), cennik GitHub Copilota, LiveNerf i archiwum AI Stupid Level — i nigdy nie pokazuje liczby bez poziomu wysiłku, przy którym ją zmierzono.">One page, one answer: which AI agent to start for this task, today. It merges live public sources — Artificial Analysis (Intelligence Index, cost and time per task, and Coding Agent Index), GitHub Copilot pricing, LiveNerf, and the archived AI Stupid Level readings — and never shows a number without the effort level it was measured at.</p>
         <p class="chips mono">Python · FastAPI · SQLite</p>
         <p class="card-link"><a href="https://kvasir.blinkneuron.eu" rel="noopener">kvasir.blinkneuron.eu →</a></p>
+      </article>
+
+      <article class="card">
+        <p class="status live mono"><i class="dot"></i><span data-pl="Działa · publicznie">Live · public</span></p>
+        <h3>Bifrost</h3>
+        <p data-pl="Siostrzane narzędzie dla Kvasira: Kvasir wybiera model, Bifrost wybiera panel sterowania agentami. Porównuje 19 paneli sterowania, autonomicznych botów i edytorów ACP pod kątem Twoich subskrypcji, regulaminów dostawców i sposobu pracy — każde twierdzenie ma datę weryfikacji i pierwotne źródło HTTPS.">The sibling to Kvasir: Kvasir picks the model, Bifrost picks the control plane. It compares 19 AI agent control planes, autonomous bots, and ACP editors against your subscriptions, provider terms, and workflow priorities — every claim backed by a verification date and primary HTTPS sources.</p>
+        <p class="chips mono">TypeScript · Vite · Canvas · Zero tracking</p>
+        <p class="card-link"><a href="https://bifrost.blinkneuron.eu" rel="noopener">bifrost.blinkneuron.eu →</a></p>
       </article>
 
       <article class="card">
@@ -265,6 +281,6 @@
   </div>
 </footer>
 
-<script src="/assets/app.js" defer></script>
+<script src="/assets/app.js?v=20261203" defer></script>
 </body>
 </html>

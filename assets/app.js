@@ -69,9 +69,9 @@
 
   const DESCRIPTION = {
     en: 'After-hours projects built with AI acceleration: Ulam (maths for children, ' +
-        'heading for Google Play), Kvasir, Minerals, Harpa, DadQuest.',
+        'heading for Google Play), Kvasir, Bifrost, Minerals, Harpa, DadQuest.',
     pl: 'Projekty hobbystyczne budowane po godzinach z akceleracją AI: Ulam ' +
-        '(matematyka dla dzieci, w drodze do Google Play), Kvasir, Minerals, Harpa, DadQuest.'
+        '(matematyka dla dzieci, w drodze do Google Play), Kvasir, Bifrost, Minerals, Harpa, DadQuest.'
   };
 
   // Capture the English, once, before anything replaces it.

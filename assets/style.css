@@ -35,8 +35,8 @@ html { font-size: 16px; -webkit-text-size-adjust: 100%; }
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas,
           "DejaVu Sans Mono", monospace;
 
-  --wrap: 1080px;
-  --gap: clamp(1.25rem, 4vw, 2rem);
+  --wrap: 1360px;
+  --gap: clamp(1.25rem, 4vw, 2.5rem);
   --section: clamp(4rem, 8.5vw, 7rem);
 }
 
@@ -97,7 +97,7 @@ body {
 
 /* ── type voices ───────────────────────────────────────────────────────── */
 
-h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 5.6vw, 3.4rem); line-height: 1.04; }
 h2 { font-size: clamp(1.55rem, 3.2vw, 2.1rem); }
 h3 { font-size: 1.05rem; letter-spacing: -0.025em; }
@@ -121,7 +121,7 @@ p { margin: 0; }
   margin-bottom: 0.85rem;
 }
 
-.lede { color: var(--dim); font-size: 1.06rem; max-width: 62ch; margin-top: 1rem; }
+.lede { color: var(--dim); font-size: 1.06rem; max-width: 62ch; margin-top: 1rem; text-wrap: pretty; }
 .lede.narrow { max-width: 58ch; }
 .c-cyan { color: var(--cyan); }
 .c-violet { color: var(--violet); }
@@ -152,12 +152,28 @@ a:hover { color: var(--cyan); }
 .wordmark:hover { color: inherit; }
 .wordmark.small { font-size: 1rem; }
 
+/* ── sibling bar (xreal/brand-blinkneuron.md, "Sibling bar") ───────────── */
+
+.siblings {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem;
+  font-size: 0.95rem; letter-spacing: -0.03em; line-height: 1.1;
+}
+.siblings a { color: var(--dim); font-weight: 500; text-decoration: none; border-radius: 3px; }
+.siblings a:hover { color: var(--ink); text-decoration: none; }
+.siblings a.wordmark { font-size: 0.95rem; }
+.siblings a.wordmark:hover span { color: var(--ink); }
+.siblings a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.siblings .sep { padding-inline: 0; color: var(--dim); font-weight: 300; user-select: none; }
+@media (forced-colors: active) {
+  .siblings a[aria-current="page"] { text-decoration: underline; }
+}
+
 /* ── header ────────────────────────────────────────────────────────────── */
 
 .site-head { border-bottom: 1px solid var(--edge); }
 .head-row {
-  display: flex; align-items: flex-start; justify-content: space-between;
-  gap: 1rem; padding-block: 1.6rem 1.3rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.7rem 1.25rem; padding-block: 1.4rem 1.2rem;
 }
 .byline { margin-top: 0.5rem; }
 @media (max-width: 430px) { .byline { font-size: 0.6rem; } }
@@ -186,8 +202,11 @@ a:hover { color: var(--cyan); }
 /* ── hero ──────────────────────────────────────────────────────────────── */
 
 main > section { margin-top: var(--section); }
-.hero { margin-top: clamp(3rem, 6vw, 4.5rem); display: grid; gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
-@media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); } }
+.hero { margin-top: clamp(3rem, 6vw, 4.5rem); display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .hero-figure { justify-self: end; }
+}
 
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.7rem; align-items: center; }
 
@@ -209,7 +228,7 @@ main > section { margin-top: var(--section); }
 .btn.disabled:hover { transform: none; opacity: 1; }
 
 .hero-figure { margin: 0; }
-#spiral { width: 100%; height: auto; max-width: 420px; display: block; }
+#spiral { width: 100%; height: auto; max-width: 440px; display: block; }
 .hero-figure figcaption {
   margin-top: 1.1rem; max-width: 46ch;
   text-transform: none; letter-spacing: 0.01em; font-size: 0.78rem; line-height: 1.6;
@@ -261,8 +280,8 @@ main > section { margin-top: var(--section); }
 /* ── project cards ─────────────────────────────────────────────────────── */
 
 .cards {
-  display: grid; gap: 1rem; margin-top: 2rem;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  display: grid; gap: 1.15rem; margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
 .card {
   background: var(--raise); border: 1px solid var(--edge); border-radius: 16px;
@@ -270,7 +289,7 @@ main > section { margin-top: var(--section); }
   display: flex; flex-direction: column; gap: 0.6rem;
   box-shadow: var(--e1);
 }
-.card p:not(.status):not(.chips):not(.card-link) { color: var(--dim); font-size: 0.94rem; }
+.card p:not(.status):not(.chips):not(.card-link) { color: var(--dim); font-size: 0.94rem; text-wrap: pretty; }
 .card h3 { margin-top: 0.1rem; }
 
 .status { display: flex; align-items: center; gap: 0.5rem; }
@@ -297,7 +316,7 @@ main > section { margin-top: var(--section); }
   align-items: start; align-content: start;
 }
 .method .num { color: var(--faint); font-size: 0.72rem; padding-top: 0.28em; grid-row: span 2; }
-.method p { color: var(--dim); font-size: 0.94rem; margin-top: 0.4rem; }
+.method p { color: var(--dim); font-size: 0.94rem; margin-top: 0.4rem; max-width: 58ch; text-wrap: pretty; }
 
 /* ── strengths ─────────────────────────────────────────────────────────── */
 
@@ -311,7 +330,7 @@ main > section { margin-top: var(--section); }
   font-size: 1.5rem; font-weight: 700; letter-spacing: -0.035em;
   color: var(--faint); font-variant-numeric: tabular-nums; line-height: 1.15;
 }
-.strengths p { color: var(--dim); font-size: 0.94rem; margin-top: 0.25rem; max-width: 68ch; }
+.strengths p { color: var(--dim); font-size: 0.94rem; margin-top: 0.25rem; max-width: 68ch; text-wrap: pretty; }
 .footnote { margin-top: 1.1rem; color: var(--faint); }
 
 /* The personal note that closes the section. Same panel as the featured project, so it
@@ -325,7 +344,7 @@ main > section { margin-top: var(--section); }
   max-width: 74ch;
 }
 .epilogue h3 { font-size: 1.12rem; margin-bottom: 0.9rem; }
-.epilogue p { color: var(--dim); font-size: 0.98rem; margin-top: 0.95rem; }
+.epilogue p { color: var(--dim); font-size: 0.98rem; margin-top: 0.95rem; text-wrap: pretty; }
 .epilogue p:first-of-type { margin-top: 0; }
 .epilogue b { color: var(--ink); font-weight: 600; }
 
