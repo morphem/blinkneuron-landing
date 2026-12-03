@@ -614,21 +614,22 @@ main > section { margin-block-start: var(--section); scroll-margin-top: 7.5rem; 
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.9rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.45rem, 1.2vw, 0.85rem);
   align-items: start;
   inline-size: 100%;
-  max-inline-size: 520px;
+  max-inline-size: 620px;
 }
 .shot {
   inline-size: 100%;
   block-size: auto;
-  aspect-ratio: 640 / 889;
+  aspect-ratio: 9 / 19;
   object-fit: cover;
+  object-position: top;
   border-radius: 14px;
   border: 1px solid var(--edge-2);
   box-shadow: var(--e2);
-  background: #232c60;
+  background: #1b2248;
 }
 
 .carousel-markers {
@@ -821,15 +822,26 @@ main > section { margin-block-start: var(--section); scroll-margin-top: 7.5rem; 
   border: 1px solid var(--edge);
   border-radius: 18px;
   padding: 1.2rem 1.3rem 1.3rem;
-  display: grid;
-  /* Same-cascade fallback before subgrid if ever nested in uniform tracks. */
-  grid-template-rows: auto auto 1fr auto auto;
-  gap: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
   box-shadow: var(--e1);
   transition: border-color 150ms ease, transform 150ms ease;
 }
 .card:hover { border-color: var(--edge-2); transform: translateY(-2px); }
 .card[hidden] { display: none; }
+.card-shot {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  background: var(--sink);
+  margin-block: 0.15rem 0.2rem;
+}
+.card .chips { margin-block-start: auto; }
 
 .card p:not(.status):not(.chips):not(.card-link) {
   color: var(--dim);

@@ -126,8 +126,8 @@ def check_interactions(browser, origin: str, out_dir: Path) -> list[str]:
     page.click('button.filter-btn[data-filter="stem"]')
     page.wait_for_timeout(150)
     visible_cards = page.locator("#project-grid .card:not([hidden])").count()
-    if visible_cards != 4:
-        failures.append(f"project filter 'stem' expected 4 cards, got {visible_cards}")
+    if visible_cards != 5:
+        failures.append(f"project filter 'stem' expected 5 cards, got {visible_cards}")
 
     # C. Team page: expand Krzysztof's & Anna's individual Gallup Top 10 drawers cleanly.
     page.goto(origin + "/team/", wait_until="networkidle")
