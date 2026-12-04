@@ -46,6 +46,11 @@ are load-bearing:
 - **Never publish a link to a private host.** `minerals`, `harpa` and `dadquest` hold family
   data and are meant to be reachable from the LAN and the tailnet only. They get a card and
   no link. Check what a host really answers to the open internet before you link it.
+- **Visual baseline for bespoke artwork (owner decision, 2026-12-04):** Prefer full-bleed,
+  edge-to-edge architectural macro textures with purposeful abstraction and clean color-coded light
+  channels — in the tactile Bifrost / Tron hardware style of `assets/img/team-systems-{dark,light}.webp`
+  (Brokkr `va8vihb3svpv` / `85v5i43f2u8b`). Avoid isolated centered objects, mandalas, or floating
+  spheres on empty backgrounds. Always ship a pixel-aligned light/dark twin pair.
 - **A claim on this page carries its source.** "1038 tasks" comes from the Ulam corpus,
   "57 tests" from its suite. If a number cannot be traced to a repository, it does not go up.
 - **The privacy policy text is owned by the app.** The wording came from
@@ -75,7 +80,7 @@ the first-time setup are in [`docs/deploy.md`](docs/deploy.md).
 
 ## Architecture in one breath
 
-`index.html` (Overview), `workshop/index.html` (AI Pipeline & 12-project directory), and
+`index.html` (Overview), `workshop/index.html` (AI Pipeline & 13-project directory), and
 `team/index.html` (Krzysztof & Anna Jaglińska-Prawdzik · Gallup × AI synergy) form the static
 multi-page site with all Polish copy in `data-pl`/`data-pl-label` attributes; there is no build
 step, so GitHub Pages serves the repository root directly while `tools/build_preview.py` mirrors

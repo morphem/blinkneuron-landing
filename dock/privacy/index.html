@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Applied before the first paint, so a stored theme never flashes the other one. -->
 <script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>BlinkNeuron Dock — polityka prywatności · BlinkNeuron</title>
-<meta name="description" content="Polityka prywatności aplikacji BlinkNeuron Dock (eu.blinkneuron.dock). Mikrofon tylko po naciśnięciu przycisku, dane tylko do serwera właściciela, bez reklam i analityki.">
+<title>BlinkNeuron Varde — polityka prywatności · BlinkNeuron</title>
+<meta name="description" content="Polityka prywatności aplikacji BlinkNeuron Varde (eu.blinkneuron.varde). Mikrofon uruchamiany przez użytkownika, konfigurowalne serwery, bez reklam i analityki.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfbfd">
 <link rel="canonical" href="https://blinkneuron.eu/dock/privacy/">
@@ -40,23 +40,23 @@
 
 <main class="wrap doc">
 
-<h1>Polityka prywatności — BlinkNeuron Dock</h1>
-<p class="sub mono">Obowiązuje od 1 grudnia 2026. Aplikacja: <code>eu.blinkneuron.dock</code></p>
+<h1>Polityka prywatności — BlinkNeuron Varde</h1>
+<p class="sub mono">Obowiązuje od 1 grudnia 2026. Aplikacja: <code>eu.blinkneuron.varde</code></p>
 
-<p><strong>BlinkNeuron Dock to osobisty pulpit dla trybu Android Desktop Mode i okularów XReal.</strong>
+<p><strong>BlinkNeuron Varde to osobisty pulpit dla trybu Android Desktop Mode i okularów XReal.</strong>
 Aplikacja nie wymaga konta, nie wyświetla reklam i nie używa zewnętrznych bibliotek reklamowych ani analitycznych.</p>
 
 <h2>Mikrofon</h2>
 <ul>
   <li>Aplikacja prosi o uprawnienie <code>RECORD_AUDIO</code>, żeby obsłużyć polecenia głosowe.</li>
-  <li>Nagrywa dźwięk <strong>tylko wtedy, gdy użytkownik naciśnie przycisk mikrofonu</strong>. Nie słucha w tle.</li>
-  <li>Dźwięk trafia wyłącznie do serwera rozpoznawania mowy, który użytkownik sam wskaże (domyślnie prywatny serwer właściciela aplikacji). Aplikacja nie wysyła dźwięku do innych firm.</li>
+  <li>Aplikacja uruchamia mikrofon po naciśnięciu i przytrzymaniu przycisku lub po włączeniu trybu czuwania. W trybie czuwania mikrofon pozostaje aktywny do zatrzymania sesji.</li>
+  <li>Aplikacja wysyła dźwięk do skonfigurowanego serwera rozpoznawania mowy. Domyślnie jest to Huginn, serwer właściciela aplikacji. Jeśli użytkownik skonfiguruje dodatkowy serwer klasyfikacji, aplikacja może mu przesłać tekst polecenia.</li>
   <li>Aplikacja nie zapisuje nagrań w pamięci urządzenia.</li>
 </ul>
 
 <h2>Sieć i dane na urządzeniu</h2>
 <ul>
-  <li>Aplikacja pobiera dane o stanie serwerów i usług (tylko do odczytu) z serwera, który użytkownik sam skonfiguruje.</li>
+  <li>Aplikacja pobiera dane o stanie serwerów i usług (tylko do odczytu) z serwera wskazanego w ustawieniach.</li>
   <li>Ostatni pobrany stan i układ pulpitu zostają w pamięci urządzenia, żeby pulpit działał bez sieci.</li>
   <li>Odinstalowanie aplikacji lub wyczyszczenie jej danych usuwa lokalny zapis.</li>
 </ul>
@@ -66,7 +66,7 @@ Aplikacja nie wymaga konta, nie wyświetla reklam i nie używa zewnętrznych bib
   <li>Nie wyświetla reklam i nie zawiera zakupów w aplikacji.</li>
   <li>Nie śledzi aktywności i nie używa zewnętrznych bibliotek reklamowych ani analitycznych.</li>
   <li>Nie prosi o dostęp do lokalizacji, kontaktów, aparatu ani plików.</li>
-  <li>Nie udostępnia i nie sprzedaje żadnych danych.</li>
+  <li>Nie sprzedaje danych.</li>
 </ul>
 
 <p>Zaktualizuję tę politykę <em>zanim</em> wersja, która zmienia te zasady, trafi do sklepu.</p>
@@ -79,14 +79,15 @@ zbierały go automaty.</p>
 <hr>
 
 <h2 id="en" lang="en">English summary</h2>
-<p lang="en"><strong>BlinkNeuron Dock (eu.blinkneuron.dock) is a personal dashboard for Android Desktop
+<p lang="en"><strong>BlinkNeuron Varde (eu.blinkneuron.varde) is a personal dashboard for Android Desktop
 Mode and XReal glasses.</strong> It has no accounts, ads, tracking, in-app purchases or third-party ad or
 analytics SDKs.</p>
-<p lang="en">The app requests the microphone permission for voice commands. It records audio only while
-the user presses the microphone button, and sends it only to the speech server the user configures
-(by default the owner's private server). It does not store recordings. The app reads read-only status data
-from a server the user configures and keeps the last snapshot and the dashboard layout in device storage
-for offline use. Clearing app data or uninstalling removes it.</p>
+<p lang="en">The app uses the microphone when the user holds the microphone button or enables standby mode.
+In standby mode, the microphone stays on until the session stops. The app sends audio to the configured
+speech server, which is the owner's Huginn server by default. It does not store recordings. If the user
+configures a separate classifier, the app can send the command text to that server. The app reads status
+data from the server in its settings and stores the last snapshot and dashboard layout on the device.
+Clearing app data or uninstalling removes the local data.</p>
 <p lang="en">Contact:
 <strong>krzysztof <span class="at">[at]</span> blinkneuron.eu</strong> — swap <code>[at]</code> for
 <code>@</code>. The address is written this way to keep harvesters off it.</p>
