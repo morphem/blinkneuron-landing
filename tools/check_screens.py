@@ -5,8 +5,8 @@ Run on X1-255 through `tools/x1-run screens`:
 
     uv run --with playwright python3 tools/check_screens.py [output-dir]
 
-Verifies all three main pages (/, /workshop/, /team/) plus both Google Play privacy
-pages (/ulam/privacy/, /dock/privacy/) across desktop and 390px phone viewports in
+Verifies all three main pages (/, /workshop/, /team/) plus the three Google Play
+privacy pages (/ulam/privacy/, /dock/privacy/, /harpa/privacy/) across desktop and 390px phone viewports in
 light/dark and EN/PL modes, plus interactive assertions.
 """
 
@@ -163,6 +163,7 @@ def main() -> None:
                     ("team-phone-dark-pl", "/team/", 390, 844, "dark", "pl"),
                     ("ulam-privacy-light", "/ulam/privacy/", 1280, 900, "light", "pl"),
                     ("dock-privacy-dark", "/dock/privacy/", 1280, 900, "dark", "pl"),
+                    ("harpa-privacy-light", "/harpa/privacy/", 390, 844, "light", "pl"),
                 ]
                 for name, path, w, h, theme, lang in views:
                     failures.extend(

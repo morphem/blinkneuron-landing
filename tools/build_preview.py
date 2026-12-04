@@ -43,6 +43,7 @@ def rewrite_root_links(html: str, depth: int) -> str:
     html = html.replace('data-art-dark="/assets/', f'data-art-dark="{prefix}assets/')
     html = html.replace('href="/ulam/privacy/"', f'href="{prefix}ulam/privacy/"')
     html = html.replace('href="/dock/privacy/"', f'href="{prefix}dock/privacy/"')
+    html = html.replace('href="/harpa/privacy/"', f'href="{prefix}harpa/privacy/"')
     html = html.replace('href="/"', f'href="{prefix or "./"}"')
     return html
 
@@ -161,7 +162,7 @@ def main() -> None:
         if src_dir.exists():
             shutil.copytree(src_dir, PUB / subdir)
 
-    for app in ("ulam", "dock"):
+    for app in ("ulam", "dock", "harpa"):
         src = ROOT / app / "privacy" / "index.html"
         if not src.exists():
             continue

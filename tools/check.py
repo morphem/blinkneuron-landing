@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Guard the one thing that must never break: every published link resolves.
 
-The Google Play listings for Ulam and BlinkNeuron Dock point at
-https://blinkneuron.eu/ulam/privacy/ and https://blinkneuron.eu/dock/privacy/.
+The Google Play listings for Ulam, BlinkNeuron Varde and Harpa point at
+https://blinkneuron.eu/ulam/privacy/, https://blinkneuron.eu/dock/privacy/ and
+https://blinkneuron.eu/harpa/privacy/.
 A store listing with a dead privacy-policy URL is a policy violation, so this
 check runs before every deploy.
 
@@ -16,7 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "blinkneuron.eu"
 PRIVACY = {
     "ulam": "eu.blinkneuron.ulam",
-    "dock": "eu.blinkneuron.dock",
+    "dock": "eu.blinkneuron.varde",
+    "harpa": "eu.blinkneuron.harpa",
 }
 
 LINK = re.compile(r'(?:href|src)="([^"]+)"')

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Applied before the first paint, so a stored theme never flashes the other one. -->
+<script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Harpa — polityka prywatności · BlinkNeuron</title>
+<meta name="description" content="Polityka prywatności aplikacji Harpa (eu.blinkneuron.harpa). Mikrofon działa tylko lokalnie, dane zostają na urządzeniu, bez kont, reklam i analityki.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="canonical" href="https://blinkneuron.eu/harpa/privacy/">
+<link rel="icon" href="/assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <div>
+      <a class="wordmark" href="/" aria-label="BlinkNeuron"><span>blink</span><b>neuron</b></a>
+      <p class="byline mono">Krzysztof Prawdzik · BlinkNeuron</p>
+    </div>
+    <div class="controls" hidden>
+      <button type="button" class="theme-btn" id="theme" aria-label="Switch theme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+          <path fill="currentColor" d="M20.7 14.2A8.6 8.6 0 0 1 9.8 3.3a.8.8 0 0 0-1.1-.9 9.9 9.9 0 1 0 12.9 12.9.8.8 0 0 0-.9-1.1Z"/>
+        </svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap doc">
+
+<h1>Polityka prywatności — Harpa</h1>
+<p class="sub mono">Obowiązuje od 4 grudnia 2026. Aplikacja: <code>eu.blinkneuron.harpa</code></p>
+
+<p><strong>Harpa to aplikacja dla dzieci do nauki gry na pianinie i keyboardzie. Działa w pełni offline.</strong>
+Aplikacja nie wymaga konta, nie wyświetla reklam, nie zawiera zakupów w aplikacji i nie używa analityki
+ani zewnętrznych bibliotek (SDK). Nie wysyła żadnych danych poza urządzenie.</p>
+
+<h2>Mikrofon</h2>
+<ul>
+  <li>Aplikacja może poprosić o uprawnienie <code>RECORD_AUDIO</code>. To uprawnienie jest opcjonalne — bez niego Harpa działa, tylko nie słyszy instrumentu.</li>
+  <li>Mikrofon służy wyłącznie do rozpoznawania wysokości dźwięku na bieżąco, gdy dziecko gra na keyboardzie lub syntezatorze. Analiza odbywa się w całości na urządzeniu.</li>
+  <li>Aplikacja <strong>nie nagrywa, nie zapisuje i nie wysyła</strong> dźwięku z mikrofonu.</li>
+</ul>
+
+<h2>Dane na urządzeniu</h2>
+<ul>
+  <li>Ulubione piosenki, ostatnio grane piosenki, ustawione pętle ćwiczeń A–B i zdobyte gwiazdki zostają <strong>wyłącznie w pamięci urządzenia</strong> (<code>localStorage</code>).</li>
+  <li>Wersja na Androida nie łączy się z internetem — wszystkie piosenki i próbki dźwiękowe są wbudowane w pakiet aplikacji.</li>
+  <li>Odinstalowanie aplikacji lub wyczyszczenie jej danych usuwa lokalny zapis.</li>
+</ul>
+
+<h2>Czego aplikacja nie robi</h2>
+<ul>
+  <li>Nie wymaga konta i nie prosi o imię, adres e-mail ani numer telefonu.</li>
+  <li>Nie wyświetla reklam i nie zawiera zakupów w aplikacji.</li>
+  <li>Nie śledzi aktywności i nie używa analityki ani zewnętrznych bibliotek (SDK).</li>
+  <li>Nie prosi o dostęp do lokalizacji, kontaktów, aparatu ani plików.</li>
+  <li>Nie udostępnia i nie sprzedaje żadnych danych.</li>
+</ul>
+
+<h2>Dzieci</h2>
+<p>Harpa jest przeznaczona dla dzieci. Nie zbiera danych osobowych ani od dzieci, ani od dorosłych.
+Harpa jest zgodna z zasadami Google Play dla rodzin.</p>
+
+<p>Zaktualizuję tę politykę <em>zanim</em> wersja, która zmienia te zasady, trafi do sklepu.</p>
+
+<h2>Kontakt</h2>
+<p>Pytania: <strong>krzysztof <span class="at">[małpa]</span> blinkneuron.eu</strong>
+ — zamień <code>[małpa]</code> na <code>@</code>. Adres jest zapisany w ten sposób, żeby nie
+zbierały go automaty.</p>
+
+<hr>
+
+<h2 id="en" lang="en">English summary</h2>
+<p lang="en"><strong>Harpa (eu.blinkneuron.harpa) is an offline piano and keyboard learning app for
+children.</strong> It has no accounts, ads, in-app purchases, analytics or third-party SDKs, and it sends no
+data off the device.</p>
+<p lang="en">The microphone permission (<code>RECORD_AUDIO</code>) is optional. The app uses it only to detect
+musical pitch in real time, locally on the device, while the child plays a keyboard or synthesizer. It never
+records, stores or sends audio. Favourite songs, recent songs, A–B practice loops and earned stars stay only
+in device storage (<code>localStorage</code>); uninstalling or clearing app data removes them. All songs and
+audio samples are bundled inside the Android app, so it requires no internet connection.
+Harpa is for children, collects no personal data from children or adults, and follows the Google Play
+Families policy.</p>
+<p lang="en">Contact:
+<strong>krzysztof <span class="at">[at]</span> blinkneuron.eu</strong> — swap <code>[at]</code> for
+<code>@</code>. The address is written this way to keep harvesters off it.</p>
+
+<p><a class="back" href="/">← blinkneuron.eu</a></p>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-mark">
+    <span class="wordmark small"><span>blink</span><b>neuron</b></span>
+    <span class="mono">Krzysztof Prawdzik · blinkneuron.eu</span>
+  </div>
+</footer>
+
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
