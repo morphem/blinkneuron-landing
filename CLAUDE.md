@@ -80,7 +80,7 @@ the first-time setup are in [`docs/deploy.md`](docs/deploy.md).
 
 ## Architecture in one breath
 
-`index.html` (Overview), `workshop/index.html` (AI Pipeline & 13-project directory), and
+`index.html` (Overview), `workshop/index.html` (AI Pipeline & 16-project directory), and
 `team/index.html` (Krzysztof & Anna Jaglińska-Prawdzik · Gallup × AI synergy) form the static
 multi-page site with all Polish copy in `data-pl`/`data-pl-label` attributes; there is no build
 step, so GitHub Pages serves the repository root directly while `tools/build_preview.py` mirrors

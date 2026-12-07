@@ -588,13 +588,13 @@
         title: 'Huginn turns spoken ADHD stream-of-thought into a crisp brief',
         body: 'I think out loud and non-linearly. Local faster-whisper large-v3 transcribes Polish speech over a live WebSocket (/v1/listen), and Huginn links it with SQLite FTS5 memory and 40 longitudinal Regions before any coding agent starts work.',
         invariant: 'Voice audio stays on the home server (CUDA float16 on Node304), while voice-intake rules preserve tangents and treat Polish trailing particles as confirmation rather than negation.',
-        proof: 'Huginn v2.1.0 · 2,792+ notes · 1,362+ pytest checks · 11 MCP tools'
+        proof: 'Huginn v2.2.0 · 2,792+ notes · 1,362+ pytest checks · 11 MCP tools'
       },
       pl: {
         title: 'Huginn zamienia mówiony chaos z ADHD w precyzyjny brief',
         body: 'Myślę głośno i nieliniowo. Lokalny faster-whisper large-v3 transkrybuje polską mowę strumieniowo przez WebSocket (/v1/listen), a silnik Huginna łączy ją z pamięcią FTS5 i 40 długofalowymi Regionami, zanim cokolwiek trafi do agenta kodującego.',
         invariant: 'Własny głos zostaje w sieci domowej (CUDA float16 na Node304), a reguły voice-intake pilnują, żeby dygresje nie ginęły i żeby „no nie?” było potwierdzeniem, nie negacją.',
-        proof: 'Huginn v2.1.0 · 2792+ notatek · 1362+ testów pytest · 11 narzędzi MCP'
+        proof: 'Huginn v2.2.0 · 2792+ notatek · 1362+ testów pytest · 11 narzędzi MCP'
       }
     },
     {

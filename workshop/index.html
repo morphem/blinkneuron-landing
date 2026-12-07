@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t;}}catch(e){}</script>
 <title>The Workshop — BlinkNeuron</title>
-<meta name="description" content="How software gets built at BlinkNeuron: from a spoken thought through written rules and local X1-255 checks to Google Play, plus all 12 projects with their real status.">
+<meta name="description" content="How software gets built at BlinkNeuron: from a spoken thought through written rules and local X1-255 checks to Google Play, plus all 16 projects across AI, STEM, homelab, and DIY.">
 <meta name="theme-color" content="#fbfbfd">
 <link rel="canonical" href="https://blinkneuron.eu/workshop/">
 <link rel="icon" href="../assets/icon-32.png" sizes="32x32">
@@ -26,6 +26,8 @@
         <a href="https://kvasir.blinkneuron.eu" title="Which AI agent to start, from live benchmarks">Kvasir</a>
         <span class="sep" aria-hidden="true">·</span>
         <a href="https://bifrost.blinkneuron.eu" title="AI agent control planes, compared">Bifrost</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://edda.blinkneuron.eu" title="Official AI Model Cards and System Cards">Edda</a>
       </nav>
       <p class="byline mono">Krzysztof Prawdzik · BlinkNeuron</p>
     </div>
@@ -60,12 +62,12 @@
 
   <section class="wrap sub-hero">
     <div>
-      <p class="eyebrow" data-pl="Jak to powstaje · 13 projektów w jednym miejscu">How this gets built · 13 projects in one place</p>
+      <p class="eyebrow" data-pl="Jak to powstaje · 16 projektów w jednym miejscu">How this gets built · 16 projects in one place</p>
       <h1 data-pl="AI pisze szybciej, niż ja czytam — więc reguły i testy muszą być prawdziwe.">AI writes faster than I read — so the rules and tests have to be real.</h1>
-      <p class="lede" data-pl="Mam ADHD: wątki się przeplatają, a dygresja przychodzi w środku zdania. Zamiast z tym walczyć, zbudowałem warsztat, w którym na wejściu jest mówiony chaos, a na wyjściu podpisana, przetestowana aplikacja w Google Play. Poniżej możesz przeklikać cały ten tor i zajrzeć do każdego z 13 projektów.">I have ADHD: threads interleave and a digression arrives mid-sentence. Instead of fighting that, I built a workshop where spoken chaos goes in and a tested, signed Android build comes out on Google Play. Click through the five stages below, then browse all 13 projects with their real status.</p>
+      <p class="lede" data-pl="Mam ADHD: wątki się przeplatają, a dygresja przychodzi w środku zdania. Zamiast z tym walczyć, zbudowałem warsztat, w którym na wejściu jest mówiony chaos, a na wyjściu podpisana, przetestowana aplikacja w Google Play — obok domowego labu, Home Assistanta i garażowego DIY. Przeklikaj poniższy tor i zajrzyj do każdego z 16 projektów.">I have ADHD: threads interleave and a digression arrives mid-sentence. Instead of fighting that, I built a workshop where spoken chaos goes in and a tested, signed Android build comes out on Google Play — alongside a homelab, Home Assistant, and garage DIY. Click through the five stages below, then browse all 16 projects with their real status.</p>
       <p class="cta-row">
         <a class="btn small" href="#pipeline" data-pl="Od głosu do Google Play">Voice to Google Play</a>
-        <a class="btn small ghost" href="#projects" data-pl="Wszystkie 13 projektów">All 13 projects</a>
+        <a class="btn small ghost" href="#projects" data-pl="Wszystkie 16 projektów">All 16 projects</a>
         <a class="btn small ghost" href="#rules" data-pl="4 reguły warsztatu">4 house rules</a>
       </p>
     </div>
@@ -130,7 +132,7 @@
           </div>
           <div class="meta-box proof">
             <p class="mono meta-label" data-pl="Zmierzony fakt z repozytorium">Measured proof</p>
-            <p id="pipe-proof" class="mono proof-val" data-pl="Huginn v2.1.0 · 2792+ notatek · 1362+ testów pytest · 11 narzędzi MCP">Huginn v2.1.0 · 2,792+ notes · 1,362+ pytest checks · 11 MCP tools</p>
+            <p id="pipe-proof" class="mono proof-val" data-pl="Huginn v2.2.0 · 2792+ notatek · 1362+ testów pytest · 11 narzędzi MCP">Huginn v2.2.0 · 2,792+ notes · 1,362+ pytest checks · 11 MCP tools</p>
           </div>
         </div>
       </div>
@@ -142,15 +144,15 @@
     <div class="section-head">
       <div>
         <p class="eyebrow" data-pl="Co jeszcze zbudowałem">What else lives on the bench</p>
-        <h2 data-pl="13 projektów — trzy uczciwe statusy, bez ściemy">13 projects — three honest statuses, no spin</h2>
+        <h2 data-pl="16 projektów — trzy uczciwe statusy, bez ściemy">16 projects — three honest statuses, no spin</h2>
         <p class="lede" data-pl="<b class='c-cyan'>Cyjan</b> — działa publicznie lub na produkcji 24/7. <b class='c-violet'>Fiolet</b> — jeszcze w budowie albo w testach wewnętrznych Google Play. <b>Puste kółko</b> — prywatne, bo trzyma dane mojej rodziny lub labu (prywatnych hostów nigdy nie linkuję)."><b class="c-cyan">Cyan</b> — live publicly or running 24/7. <b class="c-violet">Violet</b> — still being built or in Google Play internal testing. <b>Empty ring</b> — private, because it holds my family's or lab's data (private hosts are never linked).</p>
       </div>
 
       <div class="filter-bar" role="group" aria-label="Filter projects by area" data-pl-label="Filtruj projekty według obszaru">
-        <button type="button" class="filter-btn mono" data-filter="all" aria-pressed="true" data-pl="Wszystkie (13)">All (13)</button>
+        <button type="button" class="filter-btn mono" data-filter="all" aria-pressed="true" data-pl="Wszystkie (16)">All (16)</button>
         <button type="button" class="filter-btn mono" data-filter="public" aria-pressed="false" data-pl="Publiczne i produkcja (6)">Public &amp; Ops (6)</button>
         <button type="button" class="filter-btn mono" data-filter="stem" aria-pressed="false" data-pl="STEM i dom (5)">STEM &amp; Family (5)</button>
-        <button type="button" class="filter-btn mono" data-filter="forge" aria-pressed="false" data-pl="Kuźnia AI i dane (5)">AI Forge &amp; Civic (5)</button>
+        <button type="button" class="filter-btn mono" data-filter="forge" aria-pressed="false" data-pl="Lab, AI i DIY (8)">Lab, AI &amp; DIY (8)</button>
       </div>
     </div>
 
@@ -175,8 +177,8 @@
       </article>
 
       <article class="card" data-tags="public stem">
-        <p class="status wip mono"><i class="dot"></i><span data-pl="Google Play · testy wewnętrzne (v4.4.1)">Google Play · internal testing (v4.4.1)</span></p>
-        <img class="card-shot" src="../assets/img/ulam-puzzle.webp" width="480" height="1040" alt="Ulam 4.4.1 visual algebra brick pyramid puzzle" data-pl-label="Zrzut ekranu zadania algebraicznego w Ulamie 4.4.1" loading="eager" decoding="async">
+        <p class="status wip mono"><i class="dot"></i><span data-pl="Google Play · testy wewnętrzne (v4.5.0)">Google Play · internal testing (v4.5.0)</span></p>
+        <img class="card-shot" src="../assets/img/ulam-puzzle.webp" width="480" height="1040" alt="Ulam 4.5.0 visual algebra brick pyramid puzzle" data-pl-label="Zrzut ekranu zadania algebraicznego w Ulamie 4.5.0" loading="eager" decoding="async">
         <h3>Ulam</h3>
         <p data-pl="Laboratorium matematyki i fizyki dla dzieci (4–12 lat), offline-first, bez reklam i śledzenia. 143 deterministyczne generatory, 7 krain, 6 pracowni 2D/3D (w tym 5 doświadczeń z fizyki) i pełne CI/CD do Google Play.">Offline-first maths and physics lab for kids (ages 4–12) with zero ads or tracking. 143 seeded generators, 7 lands, 6 interactive 2D/3D labs (including 5 physics experiments), and gated Google Play CI/CD.</p>
         <p class="chips mono">React · Three.js · Capacitor 8 · Android</p>
@@ -209,11 +211,11 @@
       </article>
 
       <article class="card" data-tags="stem">
-        <p class="status private mono"><i class="dot"></i><span data-pl="Google Play · testy wewnętrzne · prywatna aplikacja rodzinna">Google Play · internal testing · private family app</span></p>
-        <img class="card-shot" src="../assets/img/harpa-demo.webp" width="960" height="540" alt="Harpa interactive keyboard learning app" data-pl-label="Podgląd ekranu aplikacji Harpa do nauki gry na keyboardzie" loading="eager" decoding="async">
+        <p class="status wip mono"><i class="dot"></i><span data-pl="Google Play · testy wewnętrzne (v0.13.0) · tablet">Google Play · internal testing (v0.13.0) · tablet</span></p>
+        <img class="card-shot" src="../assets/img/harpa-demo.webp?v=20261206a" width="960" height="600" alt="Harpa v0.13.0 play screen with falling note highway, karaoke lyrics, pitch readout, and illuminated piano keys" data-pl-label="Ekran gry w Harpie v0.13.0: spadające nutki, tekst karaoke, podgląd dźwięku i podświetlana klawiatura" loading="eager" decoding="async">
         <h3>Harpa</h3>
-        <p data-pl="Zamienia prawdziwą piosenkę w sekwencję klawiszy, którą dziecko naprawdę zagra na keyboardzie Yamaha, w tempie — żeby samo chciało usiąść do instrumentu. Pipeline audio→MIDI z twardymi bramkami jakości (0,91).">Turns a real song into a key sequence a child can actually play on a Yamaha keyboard, in tempo — so a kid wants to sit down at the instrument. Audio-to-MIDI pipeline with hard quality gates (0.91 pitch match).</p>
-        <p class="chips mono">Python · FastAPI · Tone.js · Canvas PWA</p>
+        <p data-pl="Aplikacja offline na Androida i tablet, która zamienia znane piosenki i kolędy w prostą sekwencję klawiszy: tryb „Czekaj na klawisz”, nasłuch mikrofonem i ekranowa klawiatura (30 sampli fortepianu), teksty karaoke, jedna/dwie ręce i tempo 50–100%. Następny krok: bezpośrednie podpięcie kablem USB-MIDI do keyboardu Yamaha PSR-E383.">Offline-first Android &amp; tablet app turning familiar songs and Polish carols into playable key sequences: Wait Mode, live mic pitch readout, touchable piano (30 Salamander samples), karaoke lyrics, one/two-hand practice, and 50–100% tempo. Next up: direct USB-MIDI cable link to a Yamaha PSR-E383 keyboard.</p>
+        <p class="chips mono">Capacitor 8 · Android · Canvas · Audio→MIDI · USB-MIDI next</p>
         <p class="card-link"><a href="../harpa/privacy/" data-pl="Polityka prywatności →">Privacy policy →</a></p>
       </article>
 
@@ -239,24 +241,45 @@
       </article>
 
       <article class="card" data-tags="forge">
-        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · mózg ekosystemu (v2.1.0)">Private · ecosystem brain (v2.1.0)</span></p>
-        <h3>Huginn</h3>
-        <p data-pl="Głosowy silnik myśli i pamięci: lokalny faster-whisper large-v3, strumieniowy protokół /v1/listen, 2792+ notatek FTS5, 40 Regionów, opiekun otwartych pętli i 11-narzędziowy serwer MCP spięty ze wszystkimi agentami.">Voice-first cognitive engine: local faster-whisper large-v3, live /v1/listen streaming dictation, 2,792+ FTS5 notes, 40 longitudinal Regions, open-loop caretaker, and an 11-tool MCP server wired into every coding agent.</p>
-        <p class="chips mono">Python · CUDA · SQLite FTS5 · MCP v2</p>
+        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · mózg głosowy (v2.2.0)">Private · voice brain (v2.2.0)</span></p>
+        <h3>Huginn · Voice Stack</h3>
+        <p data-pl="Cały stos pracy głosem: lokalny faster-whisper large-v3, strumieniowe /v1/listen, własna klawiatura głosowa na Androida (HuginnKeyboard), dyktowanie z pulpitu (huginn-voice), mobilny kokpit Paseo, 40 Regionów pamięci, 11 narzędzi MCP i feed /api/items dla innych apek.">Full voice-first stack: local faster-whisper large-v3, live /v1/listen streaming, custom Android voice IME (HuginnKeyboard), desktop dictation (huginn-voice), voice-wired Paseo cockpit, 40 Regions, 11 MCP tools, and an /api/items pull feed.</p>
+        <p class="chips mono">Python · CUDA · Android IME · MCP v2 · Paseo</p>
       </article>
 
       <article class="card" data-tags="forge">
-        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · kuźnia AI i kontrola">Private · AI forge &amp; ledger</span></p>
-        <h3>Brokkr · Paseo · Andvari</h3>
-        <p data-pl="Głosowa kuźnia obrazów Nano Banana na Vertex AI z atomowymi limitami w groszach (Brokkr), fork Paseo z dyktowaniem głosowym z telefonu oraz księga kosztów Andvari czytająca logi agentów bez zapisywania promptów.">Voice-prompted Nano Banana image forge on Vertex AI with atomic grosze spend caps (Brokkr), a voice-enabled Paseo mobile control plane, and Andvari auditing agent costs read-only without storing prompts.</p>
-        <p class="chips mono">Vertex AI · Paseo · FastAPI · ECharts</p>
+        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · FinOps dla agentów AI">Private · AI agent FinOps</span></p>
+        <h3>Andvari</h3>
+        <p data-pl="Księga zużycia tokenów, kosztów i okien limitów dla Claude Code, Codex, OpenCode i Antigravity. Czyta logi agentów wyłącznie do odczytu przez ccusage, liczy 4 typy tokenów w całkowitych mikrodolarach z zamrożoną historią cen i nie zapisuje treści promptów — za Authelia 2FA.">Token, spend, and quota ledger across Claude Code, Codex, OpenCode, and Antigravity. Reads agent stores read-only via ccusage, separates all 4 token kinds in integer micro-dollars with frozen historical prices, stores zero prompts, and sits behind Authelia 2FA.</p>
+        <p class="chips mono">Python · FastAPI · SQLite · Micro-USD · FinOps</p>
+      </article>
+
+      <article class="card" data-tags="forge">
+        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · izolowane środowiska">Private · isolated workspaces</span></p>
+        <h3>Lab · AI Workspaces</h3>
+        <p data-pl="Osobne kontenery deweloperskie per osoba na Node304 (bez roota i bez socketa Dockera): mój wieloagentowy warsztat (Claude, Codex, OpenCode, Antigravity + lokalne podglądy dev) oraz odizolowany sandbox dla nastolatka ze statyczną publikacją dopiero po akceptacji rodzica.">Per-person isolated non-root dev containers on Node304 (no root, no Docker socket): my own multi-agent workspace (Claude, Codex, OpenCode, Antigravity + live dev previews) alongside a locked-down teen sandbox with parent-reviewed static publishing.</p>
+        <p class="chips mono">Non-root Containers · Authelia 2FA · Dev Previews</p>
+      </article>
+
+      <article class="card" data-tags="forge">
+        <p class="status private mono"><i class="dot"></i><span data-pl="Prywatne · kuźnia grafik AI">Private · AI image forge</span></p>
+        <h3>Brokkr</h3>
+        <p data-pl="Głosowa kuźnia grafik Nano Banana na Google Vertex AI ze wspólną biblioteką zasobów dla całego ekosystemu. Atomowa rezerwacja limitu w całkowitych groszach przed każdym wywołaniem modelu — to ona wykuła m.in. grafiki dla tej strony i Bifrosta.">Voice-prompted Nano Banana image forge on Google Vertex AI with a shared asset library across the ecosystem. Reserves atomic spend caps in integer grosze before every model call — used to forge the visuals on this site and Bifrost.</p>
+        <p class="chips mono">Python · Vertex AI · SQLite Caps · Asset Library</p>
       </article>
 
       <article class="card" data-tags="public forge">
         <p class="status live mono"><i class="dot"></i><span data-pl="Produkcja 24/7 · rodzina i znajomi">Production 24/7 · family &amp; friends</span></p>
         <h3>Homelab · Node304 &amp; X1-255</h3>
-        <p data-pl="Stałe środowisko produkcyjne na własnym sprzęcie: Unraid 7.3.5 z szablonowymi kontenerami bez auto-aktualizacji, SWAG TLS, Authelia 2FA + LLDAP, Tailscale, serwery Minecraft dla znajomych i lokalny runner CI X1-255 (Ryzen 7 255, 32 GB).">Always-on production infrastructure on my own hardware: Unraid 7.3.5 with template-managed containers (no auto-updates), SWAG TLS, Authelia 2FA + LLDAP, Tailscale, Minecraft servers for friends, and a local X1-255 CI runner (Ryzen 7 255, 32 GB).</p>
-        <p class="chips mono">Unraid · Authelia + LLDAP · SWAG · Tailscale</p>
+        <p data-pl="Stała infrastruktura na własnym sprzęcie: Unraid 7.3.5 z kontenerami z szablonów bez auto-aktualizacji, SWAG TLS, Authelia 2FA + LLDAP, Tailscale, 3 przypięte serwery Minecraft Bedrock dla dzieci i znajomych (allow-list + UDP dst-nat) oraz lokalny runner CI X1-255.">Always-on infrastructure on my own hardware: Unraid 7.3.5 with template-managed containers (no auto-updates), SWAG TLS, Authelia 2FA + LLDAP, Tailscale, 3 pinned Minecraft Bedrock servers for kids and friends (allow-listed, UDP dst-nat), and a local X1-255 CI runner.</p>
+        <p class="chips mono">Unraid · Authelia + LLDAP · SWAG · Minecraft BDS</p>
+      </article>
+
+      <article class="card" data-tags="forge">
+        <p class="status private mono"><i class="dot"></i><span data-pl="Działa 6+ lat · żywy poligon testowy">Running 6+ years · live test bench</span></p>
+        <h3>Home Assistant &amp; Garage DIY</h3>
+        <p data-pl="Dom nie jest sterylnym showroomem, tylko poligonem, na którym testuję integracje i własne rozwiązania: jedna ciągła instancja Home Assistanta (6+ lat, 91 integracji, 452 urządzenia — lokalne ogrzewanie, PV i ładowanie EV, własne czujniki ESPHome do wody i energii) oraz drukarka 3D w garażu do customowych mocowań i prototypów.">Not a polished showroom — a real test bench where I try integrations and hardware fixes in daily life: one continuous Home Assistant instance (6+ years, 91 integrations, 452 devices — local-first heating, solar PV &amp; EV metering, custom ESPHome sensors) plus a garage 3D printer for custom parts and enclosures.</p>
+        <p class="chips mono">Home Assistant · ESPHome · Zigbee · PV/EV · 3D Printing</p>
       </article>
 
     </div>
