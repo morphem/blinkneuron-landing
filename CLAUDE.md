@@ -46,6 +46,11 @@ are load-bearing:
 - **Never publish a link to a private host.** `minerals`, `harpa` and `dadquest` hold family
   data and are meant to be reachable from the LAN and the tailnet only. They get a card and
   no link. Check what a host really answers to the open internet before you link it.
+- **E2E visual & UX check habit (owner preference, 2026-12-07):** After non-trivial UI or layout
+  changes, delegate a real-user end-to-end review to **Codex `gpt-6.2-sol` (high)** running on
+  `X1-255` (via Playwright / `tools/x1-run`), walking through light/dark switches, EN/PL toggles,
+  carousel, pipeline tabs, project filters, `<details>` drawers, scrolling, and layout shift checks
+  on both desktop and mobile viewports.
 - **Visual baseline for bespoke artwork (owner decision, 2026-12-04):** Prefer full-bleed,
   edge-to-edge architectural macro textures with purposeful abstraction and clean color-coded light
   channels — in the tactile Bifrost / Tron hardware style of `assets/img/team-systems-{dark,light}.webp`

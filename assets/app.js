@@ -120,6 +120,21 @@
     if (ev.key === THEME_KEY) paintTheme();
   });
 
+  /* ── 0. sticky header height sync for accurate anchor landing ─────────── */
+
+  const siteHead = document.querySelector('.site-head');
+  function syncHeaderHeight() {
+    if (!siteHead) return;
+    const h = Math.ceil(siteHead.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--head-h', `${h}px`);
+  }
+  syncHeaderHeight();
+  if (siteHead && 'ResizeObserver' in window) {
+    new ResizeObserver(syncHeaderHeight).observe(siteHead);
+  } else {
+    window.addEventListener('resize', syncHeaderHeight);
+  }
+
   /* ── 2. bilingual EN / PL engine ─────────────────────────────────────── */
 
   const DESCRIPTION = {
@@ -131,7 +146,13 @@
   texts.forEach((el) => { el.dataset.en = el.innerHTML; });
 
   const labels = Array.from(document.querySelectorAll('[data-pl-label]'));
-  labels.forEach((el) => { el.dataset.enLabel = el.getAttribute('aria-label') || ''; });
+  labels.forEach((el) => {
+    if (el.tagName === 'IMG') {
+      el.dataset.enAlt = el.getAttribute('alt') || '';
+    } else {
+      el.dataset.enLabel = el.getAttribute('aria-label') || '';
+    }
+  });
 
   const languageButtons = Array.from(document.querySelectorAll('.lang-btn'));
 
@@ -145,8 +166,15 @@
     });
 
     labels.forEach((el) => {
-      const value = lang === 'pl' ? el.dataset.plLabel : el.dataset.enLabel;
-      if (value) el.setAttribute('aria-label', value);
+      if (el.tagName === 'IMG') {
+        const value = lang === 'pl' ? el.dataset.plLabel : el.dataset.enAlt;
+        if (value !== undefined) el.setAttribute('alt', value);
+        el.removeAttribute('aria-label');
+      } else {
+        const value = lang === 'pl' ? el.dataset.plLabel : el.dataset.enLabel;
+        if (value) el.setAttribute('aria-label', value);
+        else el.removeAttribute('aria-label');
+      }
     });
 
     const meta = document.querySelector('meta[name="description"]');
@@ -158,8 +186,10 @@
 
     updateCarouselLabels();
     renderPipelineStage(currentStage, false);
+    syncPipelineMinHeight();
     updateSpiralControlsCopy();
     paintTheme();
+    syncHeaderHeight();
   }
 
   languageButtons.forEach((btn) => {
@@ -173,21 +203,50 @@
 
   const copyButtons = Array.from(document.querySelectorAll('.copy'));
   const DONE = { en: 'Copied ✓', pl: 'Skopiowano ✓' };
+  const COPY_FALLBACK = { en: 'Copy manually', pl: 'Skopiuj ręcznie' };
 
-  if (copyButtons.length && navigator.clipboard) {
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      ta.style.pointerEvents = 'none';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand && document.execCommand('copy');
+      ta.remove();
+      return Boolean(ok);
+    } catch {
+      return false;
+    }
+  }
+
+  if (copyButtons.length) {
     copyButtons.forEach((copyButton) => {
       copyButton.removeAttribute('hidden');
       copyButton.addEventListener('click', () => {
         const user = copyButton.dataset.copyUser || 'krzysztof';
         const address = user + String.fromCharCode(64) + 'blinkneuron.eu';
-        navigator.clipboard.writeText(address).then(() => {
-          copyButton.textContent = DONE[activeLanguage];
-          copyButton.classList.add('done');
+
+        const showResult = (ok) => {
+          copyButton.textContent = ok ? DONE[activeLanguage] : COPY_FALLBACK[activeLanguage];
+          copyButton.classList.toggle('done', ok);
           setTimeout(() => {
             copyButton.innerHTML = copyButton.dataset[activeLanguage] || 'Copy';
             copyButton.classList.remove('done');
-          }, 1600);
-        }).catch(() => { /* address stays readable on the page */ });
+          }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(address).then(
+            () => showResult(true),
+            () => showResult(legacyCopy(address))
+          );
+        } else {
+          showResult(legacyCopy(address));
+        }
       });
     });
   }
@@ -397,29 +456,47 @@
 
   if (ctx && canvas) {
     if (labActions) labActions.removeAttribute('hidden');
+    let pinnedCell = null;
 
-    canvas.addEventListener('pointermove', (ev) => {
+    const updateSpiralReadout = (cell) => {
+      if (!readoutEl) return;
+      const c = SPIRAL_COPY[activeLanguage];
+      if (!cell) readoutEl.textContent = c.idle;
+      else if (cell.n === 1) readoutEl.textContent = c.unit();
+      else if (cell.prime) readoutEl.textContent = c.prime(cell.n, cell.x, cell.y);
+      else readoutEl.textContent = c.comp(cell.n, smallestFactor(cell.n));
+    };
+
+    const hitTestSpiral = (clientX, clientY) => {
       const rect = canvas.getBoundingClientRect();
       const step = rect.width / SIZE;
-      const gx = Math.round((ev.clientX - rect.left - rect.width / 2) / step);
-      const gy = Math.round((ev.clientY - rect.top - rect.height / 2) / step);
-      const found = SPIRAL.lookup.get(gx + ',' + gy) || null;
+      const gx = Math.round((clientX - rect.left - rect.width / 2) / step);
+      const gy = Math.round((clientY - rect.top - rect.height / 2) / step);
+      return SPIRAL.lookup.get(gx + ',' + gy) || null;
+    };
+
+    canvas.addEventListener('pointermove', (ev) => {
+      if (ev.pointerType === 'touch') return;
+      const found = hitTestSpiral(ev.clientX, ev.clientY);
       if (found === hoveredCell) return;
       hoveredCell = found;
-      if (readoutEl) {
-        const c = SPIRAL_COPY[activeLanguage];
-        if (!found) readoutEl.textContent = c.idle;
-        else if (found.n === 1) readoutEl.textContent = c.unit();
-        else if (found.prime) readoutEl.textContent = c.prime(found.n, found.x, found.y);
-        else readoutEl.textContent = c.comp(found.n, smallestFactor(found.n));
-      }
+      updateSpiralReadout(found || pinnedCell);
       redrawSpiral();
     });
 
-    canvas.addEventListener('pointerleave', () => {
-      if (!hoveredCell) return;
-      hoveredCell = null;
-      if (readoutEl) readoutEl.textContent = SPIRAL_COPY[activeLanguage].idle;
+    canvas.addEventListener('pointerdown', (ev) => {
+      const found = hitTestSpiral(ev.clientX, ev.clientY);
+      pinnedCell = found;
+      hoveredCell = found;
+      updateSpiralReadout(found);
+      redrawSpiral();
+    });
+
+    canvas.addEventListener('pointerleave', (ev) => {
+      if (ev.pointerType === 'touch') return;
+      if (hoveredCell === pinnedCell) return;
+      hoveredCell = pinnedCell;
+      updateSpiralReadout(pinnedCell);
       redrawSpiral();
     });
 
@@ -662,6 +739,39 @@
   const pipeInvariant = document.getElementById('pipe-invariant');
   const pipeProof = document.getElementById('pipe-proof');
   let currentStage = 0;
+
+  let lastPipeWidth = 0;
+
+  function syncPipelineMinHeight() {
+    if (!pipeDetail || !pipeTitle) return;
+    const saved = PIPELINE_STAGES[currentStage][activeLanguage];
+    pipeDetail.style.minHeight = '';
+    let maxH = 0;
+    for (let i = 0; i < PIPELINE_STAGES.length; i += 1) {
+      const d = PIPELINE_STAGES[i][activeLanguage];
+      pipeTitle.textContent = d.title;
+      pipeBody.textContent = d.body;
+      pipeInvariant.textContent = d.invariant;
+      pipeProof.textContent = d.proof;
+      const h = Math.ceil(pipeDetail.getBoundingClientRect().height);
+      if (h > maxH) maxH = h;
+    }
+    pipeTitle.textContent = saved.title;
+    pipeBody.textContent = saved.body;
+    pipeInvariant.textContent = saved.invariant;
+    pipeProof.textContent = saved.proof;
+    if (maxH > 0) pipeDetail.style.minHeight = `${maxH}px`;
+  }
+
+  if (pipeDetail && 'ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      const w = Math.round(pipeDetail.getBoundingClientRect().width);
+      if (w > 0 && w !== lastPipeWidth) {
+        lastPipeWidth = w;
+        syncPipelineMinHeight();
+      }
+    }).observe(pipeDetail);
+  }
 
   function renderPipelineStage(idx, animate) {
     if (!pipeTabs.length || !pipeTitle) return;

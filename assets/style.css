@@ -26,12 +26,15 @@ html {
   --edge-2: #cfd6e2;
   --ink:    #0b0e14;
   --dim:    #526074;
-  --faint:  #758294;
+  --faint:  #596679;
   --cyan:   #12b394;
-  --cyan-t: #0b8a72;
+  --cyan-t: #087560;
   --violet: #6b48f5;
+  --violet-t: #5a38e6;
   --sky:    #2563d6;
   --amber:  #b7791f;
+
+  --head-h: 7.5rem;
 
   color-scheme: light dark;
 
@@ -65,10 +68,11 @@ html {
     --edge-2: #303a52;
     --ink:    #e8ecf1;
     --dim:    #93a0b2;
-    --faint:  #768396;
+    --faint:  #8592a6;
     --cyan:   #38e1c4;
     --cyan-t: #38e1c4;
     --violet: #7c5cff;
+    --violet-t: #9d85ff;
     --sky:    #5aa6ff;
     --amber:  #f5b544;
     --e1: 0 1px 2px rgb(0 0 0 / 32%);
@@ -85,10 +89,11 @@ html {
   --edge-2: #303a52;
   --ink:    #e8ecf1;
   --dim:    #93a0b2;
-  --faint:  #768396;
+  --faint:  #8592a6;
   --cyan:   #38e1c4;
   --cyan-t: #38e1c4;
   --violet: #7c5cff;
+  --violet-t: #9d85ff;
   --sky:    #5aa6ff;
   --amber:  #f5b544;
   --e1: 0 1px 2px rgb(0 0 0 / 32%);
@@ -102,6 +107,12 @@ html {
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-block-start: calc(var(--head-h) + 14px);
+}
+
+.theme-art:not([src]) { display: none; }
 
 body {
   margin: 0;
@@ -176,7 +187,7 @@ p { margin: 0; }
 }
 
 .c-cyan { color: var(--cyan-t); }
-.c-violet { color: var(--violet); }
+.c-violet { color: var(--violet-t); }
 .c-sky { color: var(--sky); }
 .c-amber { color: var(--amber); }
 
@@ -346,7 +357,10 @@ a:hover { color: var(--cyan-t); }
 
 /* ── sections & buttons ────────────────────────────────────────────────── */
 
-main > section { margin-block-start: var(--section); scroll-margin-top: 7.5rem; }
+main > section {
+  margin-block-start: var(--section);
+  scroll-margin-top: calc(var(--head-h) + 14px);
+}
 
 .section-head {
   display: flex;
@@ -482,7 +496,7 @@ main > section { margin-block-start: var(--section); scroll-margin-top: 7.5rem; 
 .lab-readout {
   padding-block-start: 0.55rem;
   border-block-start: 1px solid var(--edge);
-  min-block-size: 2.2rem;
+  min-block-size: 3.1rem;
   display: flex;
   align-items: center;
 }
@@ -1127,6 +1141,8 @@ main > section { margin-block-start: var(--section); scroll-margin-top: 7.5rem; 
   border: 1px solid var(--edge-2);
   border-radius: 999px;
   padding: 0.28rem 0.68rem;
+  min-inline-size: 7.4rem;
+  text-align: center;
   cursor: pointer;
   color: var(--dim);
   font-family: var(--mono);
@@ -1242,6 +1258,7 @@ main > section { margin-block-start: var(--section); scroll-margin-top: 7.5rem; 
   display: grid;
   gap: 1.15rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
 }
 
 .person-card {
