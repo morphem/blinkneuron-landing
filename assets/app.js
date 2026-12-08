@@ -323,7 +323,7 @@
 
   const SPIRAL_COPY = {
     en: {
-      idle: 'Hover any point to inspect a prime · f(n) = 4n² − 2n + 41',
+      idle: 'Hover or tap any point to inspect a prime · f(n) = 4n² − 2n + 41',
       pause: 'Pause',
       play: 'Play',
       prime: (n, x, y) => `n = ${n} · PRIME · grid (${x}, ${y})`,
@@ -331,7 +331,7 @@
       comp: (n, f) => `n = ${n} · composite (${f} × ${n / f})`
     },
     pl: {
-      idle: 'Najedź na punkt, aby zbadać liczbę pierwszą · f(n) = 4n² − 2n + 41',
+      idle: 'Najedź lub kliknij punkt, aby zbadać liczbę pierwszą · f(n) = 4n² − 2n + 41',
       pause: 'Pauza',
       play: 'Ruch',
       prime: (n, x, y) => `n = ${n} · LICZBA PIERWSZA · siatka (${x}, ${y})`,

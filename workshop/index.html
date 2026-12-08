@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t;}}catch(e){}</script>
 <title>The Workshop — BlinkNeuron</title>
-<meta name="description" content="How software gets built at BlinkNeuron: from a spoken thought through written rules and local X1-255 checks to Google Play, plus all 16 projects across AI, STEM, homelab, and DIY.">
+<meta name="description" content="Enterprise data platforms in Big Pharma MDM (6 NDA-clean case studies), plus how software gets built at BlinkNeuron across 16 open and home projects.">
 <meta name="theme-color" content="#fbfbfd">
 <link rel="canonical" href="https://blinkneuron.eu/workshop/">
 <link rel="icon" href="../assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
-<link rel="stylesheet" href="../assets/style.css?v=20261208a">
+<link rel="stylesheet" href="../assets/style.css?v=20261209a">
 </head>
 <body>
 
@@ -62,14 +62,146 @@
 
   <section class="wrap sub-hero">
     <div>
-      <p class="eyebrow" data-pl="Jak to powstaje · 16 projektów w jednym miejscu">How this gets built · 16 projects in one place</p>
-      <h1 data-pl="AI pisze szybciej, niż ja czytam — więc reguły i testy muszą być prawdziwe.">AI writes faster than I read — so the rules and tests have to be real.</h1>
-      <p class="lede" data-pl="Mam ADHD: wątki się przeplatają, a dygresja przychodzi w środku zdania. Zamiast z tym walczyć, zbudowałem warsztat, w którym na wejściu jest mówiony chaos, a na wyjściu podpisana, przetestowana aplikacja w Google Play — obok domowego labu, Home Assistanta i garażowego DIY. Przeklikaj poniższy tor i zajrzyj do każdego z 16 projektów.">I have ADHD: threads interleave and a digression arrives mid-sentence. Instead of fighting that, I built a workshop where spoken chaos goes in and a tested, signed Android build comes out on Google Play — alongside a homelab, Home Assistant, and garage DIY. Click through the five stages below, then browse all 16 projects with their real status.</p>
+      <p class="eyebrow" data-pl="Big Pharma MDM na co dzień · 16 projektów po godzinach">Big Pharma MDM by day · 16 projects after hours</p>
+      <h1 data-pl="Ta sama dyscyplina inżynierska — w globalnym enterprise i w domowym warsztacie.">The same engineering discipline — in global enterprise production and in the workshop.</h1>
+      <p class="lede" data-pl="Na co dzień jako Tech Lead projektuję i prowadzę otwarte platformy danych, migracje i bezpieczne operacje AI dla globalnego Big Pharma przy Master Data Management (MDM). Po godzinach te same reguły napędzają 16 projektów BlinkNeurona — od mówionej myśli po podpisane paczki w Google Play.">By day as a Tech Lead, I architect and run open-source data platforms, migrations, and safety-gated AI operations in global Big Pharma Master Data Management (MDM). After hours, the exact same rules drive 16 BlinkNeuron projects — from spoken thought to signed Google Play builds.</p>
       <p class="cta-row">
-        <a class="btn small" href="#pipeline" data-pl="Od głosu do Google Play">Voice to Google Play</a>
-        <a class="btn small ghost" href="#projects" data-pl="Wszystkie 16 projektów">All 16 projects</a>
-        <a class="btn small ghost" href="#rules" data-pl="4 reguły warsztatu">4 house rules</a>
+        <a class="btn small" href="#enterprise" data-pl="Enterprise · 6 case'ów">Enterprise · 6 case studies</a>
+        <a class="btn small ghost" href="#pipeline" data-pl="Od głosu do Play">Voice to Google Play</a>
+        <a class="btn small ghost" href="#projects" data-pl="16 projektów">All 16 projects</a>
+        <a class="btn small ghost" href="#rules" data-pl="4 reguły">4 house rules</a>
       </p>
+    </div>
+  </section>
+
+  <!-- ──────────────  ENTERPRISE CASE STUDIES (NDA-CLEAN)  ─────────────── -->
+  <section class="wrap" id="enterprise">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-pl="Na co dzień · Big Pharma · Master Data Management (NDA-clean)">Day job · Big Pharma · Master Data Management (NDA-clean)</p>
+        <h2 data-pl="Sześć prawdziwych wdrożeń i audytów z produkcji enterprise">Six real production case studies and audits</h2>
+        <p class="lede" data-pl="Wszystkie poniższe liczby pochodzą z realnych systemów, repozytoriów i telemetrii produkcyjnej w regulowanym środowisku globalnym (bez ujawniania nazwy klienta ani danych poufnych). Rozwiń wybraną kartę, żeby zobaczyć architekturę i uczciwe ograniczenia.">Every figure below comes from live regulated multi-region production systems, repositories, and telemetry (strictly NDA-clean: no client names or internal identifiers). Expand any card to inspect the architecture and honest boundaries.</p>
+      </div>
+    </div>
+
+    <div class="dual-bridge">
+      <div class="bridge-col is-day">
+        <p class="mono c-sky" data-pl="W dzień · globalne Big Pharma (MDM)">By day · global Big Pharma (MDM)</p>
+        <h3 data-pl="Wieloregionowa produkcja, dane i bezpieczne AI Ops">Multi-region production, data platforms &amp; safety-first AI Ops</h3>
+        <p data-pl="Tech Lead i architekt platformy integracyjnej w zespole globalnego hubu MDM (EMEA, AMER, APAC, Global): 120+ przepływów danych, 300+ zaplanowanych DAG-ów Airflow, 36+ krajów i dziesiątki milionów rekordów danych referencyjnych.">Tech Lead and integration platform architect inside a global enterprise MDM hub team (EMEA, AMER, APAC, Global): 120+ data flows, 300+ scheduled Airflow DAGs, 36+ countries, and tens of millions of master-data records.</p>
+      </div>
+      <div class="bridge-col is-night">
+        <p class="mono c-cyan" data-pl="Po godzinach · BlinkNeuron">After hours · BlinkNeuron</p>
+        <h3 data-pl="Ta sama inżynieria — otwarta, namacalna, bez kurtyny NDA">The exact same discipline — built in the open, no NDA curtain</h3>
+        <p data-pl="Te same 4 reguły domu: dowód przed opinią, pisane standardy zamiast wiedzy plemiennej, read-only przed zapisem i systemy, które działają dalej, gdy opadną pierwsze emocje.">The same 4 house rules: proof before belief, written standards over tribal knowledge, read-only before write, and systems that keep running long after the initial excitement fades.</p>
+      </div>
+    </div>
+
+    <div class="case-grid">
+
+      <article class="case-card">
+        <p class="mono case-metric" data-pl="36+ krajów · 120+ przepływów · $0 dodatkowych licencji">36+ countries · 120+ flows · $0 added licensing</p>
+        <h3 data-pl="Zastąpienie Informatica IICS otwartą platformą ETL (Airflow + dbt + DuckDB)">Replacing Informatica IICS with an open-source ETL platform</h3>
+        <p data-pl="Jako Tech Lead i architekt współprowadziłem zastąpienie zamkniętego cloud iPaaS otwartym stackiem Apache Airflow + dbt + DuckDB na już istniejącej infrastrukturze Kubernetes, S3 i Snowflake — skracając czas przebiegów z godzin do minut.">As Tech Lead and platform architect, led the rollout of a modular Apache Airflow + dbt + DuckDB platform on existing Kubernetes, S3, and Snowflake infrastructure — cutting complex flow runtimes from hours to minutes.</p>
+        <details class="case-details">
+          <summary class="mono" data-pl="Architektura, narzędzia i ograniczenia">Architecture, tooling &amp; boundaries</summary>
+          <div class="case-body">
+            <p data-pl="<b>Uproszczenie architektury:</b> wycofanie ciężkiego generatora z arkusza (22 000+ linii wygenerowanego YAML i ok. 45% straconego czasu) na rzecz czystego, czytelnego SQL w dbt oraz wzorca <code>UNION ALL BY NAME ... WHERE FALSE</code> w DuckDB (50+ nowych atrybutów i 0 migracji cache w 23 produkcyjnych przepływach)."><b>Pragmatic simplification:</b> retired a spreadsheet code generator (22,000+ generated YAML lines wasting ~45% of dev effort) in favor of reviewable dbt SQL and a typed DuckDB <code>UNION ALL BY NAME ... WHERE FALSE</code> stub pattern (50+ new attributes with zero cache migrations across 23 live pipelines).</p>
+            <p data-pl="<b>Deterministyczne akceleratory (zamiast ślepej konwersji LLM):</b> parser IICS→dbt (390+ testów), streamingowy komparator NDJSON (130+ testów, raporty HTML diff dowodzące identyczności wyników przed cutoverem) oraz automatyczna dokumentacja i OpenLineage pod katalog Collibra."><b>Deterministic accelerators (not blind LLM conversion):</b> IICS-to-dbt parser/generator (390+ tests), streaming NDJSON parity comparator (130+ tests, HTML diff proof before cutover), self-generating SQL lineage docs, and OpenLineage emission prepared for Collibra.</p>
+            <p class="case-limit" data-pl="<b>Uczciwe ograniczenie:</b> pełne oszczędności licencyjne zależą od wygaszenia kontraktu legacy — nie zmyślam kwot ROI; twardym faktem jest $0 kosztów nowej infrastruktury i licencji oraz ~89 000 przebiegów DAG kwartalnie."><b>Honest limitation:</b> total monetary license ROI depends on full legacy contract retirement and is never invented; verified facts are $0 added infra/licensing cost, 300+ scheduled DAGs, and ~89,000 quarterly DAG runs.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="case-card">
+        <p class="mono case-metric" data-pl="12 803 zgłoszeń · ~8 godzin · 0 różnic po weryfikacji">12,803 issues · ~8 hours · 0 post-repair diffs</p>
+        <h3 data-pl="AI-przyspieszona migracja Jira Data Center → Cloud w 8 godzin">AI-accelerated Jira Data Center → Cloud migration in ~8 hours</h3>
+        <p data-pl="Zamiast jednorazowego importu „na modlitwę” zaprojektowałem wznawialny, wieloetapowy potok z równoległymi workerami i niezależnym weryfikatorem paczek po 100 kluczy — przyspieszając zapis 3,7× w trakcie samego przebiegu.">Instead of a blind one-shot import, designed a resumable multi-stage pipeline with parallel finisher workers and a real-time 100-key verification follower — tuning throughput 3.7× mid-run via a tight human + AI loop.</p>
+        <details class="case-details">
+          <summary class="mono" data-pl="Architektura, wyniki i wnioski">Architecture, outcomes &amp; lessons</summary>
+          <div class="case-body">
+            <p data-pl="<b>Przepływ:</b> jeden uporządkowany writer pilnujący kolejności kluczy, 8 równoległych workerów (komentarze, załączniki, pola), trwałe rejestry stanu, wznawialny Pass 2 (sprinty, wersje, powiązania) oraz audyt na żywo (2,9 s/klucz → 0,75–0,8 s/klucz)."><b>Pipeline:</b> one ordered writer preserving key sequence, 8 parallel finisher workers (comments, attachments, fields), persistent ledgers, resumable Pass 2 (sprints, versions, links), and live bottleneck tuning (2.9 s/key down to 0.75–0.8 s/key).</p>
+            <p data-pl="<b>Wynik:</b> 12 803 zgłoszeń, 218 epików, 182 sprinty, 6 949 komentarzy, 3 004 załączniki i 6 426 powiązań (0 błędów linków). Weryfikator sprawdził 123 paczki po 100 kluczy — 0 różnic po naprawach."><b>Verified result:</b> 12,803 issues, 218 epics, 182 sprints, 6,949 comments, 3,004 attachments, and 6,426 links (zero link errors). The follower audited 123 packages of 100 keys with zero post-repair differences.</p>
+            <p class="case-limit" data-pl="<b>Uczciwe ograniczenia:</b> API Jira Cloud nie pozwala natywnie zachować oryginalnych dat utworzenia ani autorów komentarzy (rozwiązane ustrukturyzowanymi nagłówkami proweniencji); masowe zapisy wywołały falę powiadomień e-mail — zapisane jako obowiązkowy pre-flight."><b>Honest limitations:</b> Cloud API restricts native creation timestamps and comment authors (solved via structured provenance headers); bulk writes triggered email bursts, documented as a mandatory pre-flight guard.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="case-card">
+        <p class="mono case-metric" data-pl="44 operacje · 160+ sond read-only · poziomy A0–A4">44 manifest ops · 160+ read-only probes · tiers A0–A4</p>
+        <h3 data-pl="Bezpieczne Agentic Ops i Konsola Operatora (manifest YAML)">Safety-first Agentic Operations framework &amp; Operator Console</h3>
+        <p data-pl="Zamiast wybierać między oderwanym czatem a ryzykownym agentem z zapisem na produkcji, stworzyłem katalog 22 przypadków AI Ops, 160+ skryptów diagnostycznych read-only i konsolę z 4-warstwowymi bezpiecznikami.">Instead of choosing between toy chat prompts or unchecked production write agents, built a 22-use-case AI Ops catalog, 160+ read-only diagnostic probes, and a manifest-driven console with 4-layer safety guards.</p>
+        <details class="case-details">
+          <summary class="mono" data-pl="Bezpieczniki i drabina dojrzałości">Safety guards &amp; maturity ladder</summary>
+          <div class="case-body">
+            <p data-pl="<b>4-warstwowe read-only i bramki zapisu:</b> oddzielne biblioteki read-only, walidacja agregacji, allow-listy komend i strażnik środowiska prod. Zapis wymaga jawnego odblokowania, podglądu dry-run, kontroli negatywnej, ręcznego potwierdzenia i osobnego dziennika audytu (udowodnione m.in. w naprawie 556/556 rekordów)."><b>Defense-in-depth:</b> four-layer read-only enforcement plus isolated write scripts requiring environment-scoped unlock, dry-run preview, negative-control verification, typed confirmation phrase, and append-only audit logs (proven on gated production repairs including a 556/556 batch remediation).</p>
+            <p data-pl="<b>Drabina dojrzałości:</b> model frontier służy do odkrycia wzorca, potem zadanie schodzi w dół — do mniejszego kontrolera → deterministycznego skryptu → natywnego joba platformy, żeby nie przepalać tokenów na rozwiązane problemy."><b>Maturity ladder:</b> frontier models discover patterns, then repetitive work graduates downward — to smaller controllers → deterministic scripts → native platform jobs — so tokens are never burned forever on solved tasks.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="case-card">
+        <p class="mono case-metric" data-pl="33,4 mln zapisów · 660 tys. tasków · pełne ślady E2E">33.4M writes · 660k task instances · end-to-end traces</p>
+        <h3 data-pl="Forensics systemów rozproszonych i audyty na żywej telemetrii">Distributed-systems forensics &amp; evidence-based audits</h3>
+        <p data-pl="Kiedy dane znikają między Airflow, mikroserwisami, Kafką, MongoDB, Elasticsearch, Cloud MDM, SQS i Snowflake, a dashboardy świecą na zielono — wyciągam twarde liczby z przekrojowych śladów rekordów.">When data silently degrades across Airflow, microservices, Kafka, MongoDB, Elasticsearch, Cloud MDM, SQS, and Snowflake while dashboards stay green, I trace real records end-to-end across every layer.</p>
+        <details class="case-details">
+          <summary class="mono" data-pl="Wybrane zmierzone ustalenia">Selected measured findings</summary>
+          <div class="case-body">
+            <p data-pl="<b>Ominięcia hubu i pętle:</b> zmierzone <b>33,4 mln</b> bezpośrednich zapisów omijających hub integracyjny (z mapowaniem 100+ kont serwisowych), odkryte <b>123 „duchy” relacji</b> po błędach 404 oraz <b>26-dniowa pętla callbacków</b> mieląca <b>3,4+ mln</b> relacji."><b>Bypass &amp; feedback loops:</b> quantified <b>33.4M</b> direct writes bypassing the integration hub across 100+ service accounts; uncovered <b>123 ghost relations</b> stuck active after upstream 404s and a <b>26-day callback loop</b> churning <b>3.4M+</b> relations.</p>
+            <p data-pl="<b>Wąskie gardła i harmonogramy:</b> analiza 329 tys. wywołań bramki (dowód, że sufit stawiała latencja zewnętrznego API <code>p50 = 3,7 s</code>, nie lokalne workery), 90-dniowy audyt <b>660 000</b> tasków Airflow (311 DAG-ów, 5 391 minut głodu slotów) oraz przegląd gotowości produkcyjnej agenta deduplikacji (8 641 przebiegów, ~$2 320 zużycia)."><b>Bottlenecks &amp; readiness:</b> proved via 329k gateway calls that upstream API latency (<code>p50 = 3.7 s</code>) set an 8-hour batch ceiling; audited <b>660,000</b> Airflow tasks (311 DAGs, 5,391 starved slot-minutes); audited an internal AI deduplication agent (8,641 runs, ~$2,320 spend) flagging 5 launch blockers.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="case-card">
+        <p class="mono case-metric" data-pl="Apache Iceberg + DuckDB · 0,05–0,09 s · 310+ asercji">Apache Iceberg + DuckDB · 0.05–0.09 s · 310+ assertions</p>
+        <h3 data-pl="Observatory — obserwowalność na poziomie konkretnego rekordu">Observatory — record-level data observability lakehouse</h3>
+        <p data-pl="Grafana pokazuje CPU i liczbę wierszy, ale nie odpowiada na pytanie: „co stało się z tym jednym rekordem w 6 systemach i czego dziś nie widzimy?”. Zaprojektowałem architekturę lakehouse odpowiadającą na to poniżej 0,1 sekundy.">Grafana tracks CPU and row counts, not "what happened to this specific record across six systems and what can we not see?". Architected a clean lakehouse query layer answering that in under 0.1 seconds.</p>
+        <details class="case-details">
+          <summary class="mono" data-pl="Architektura i uczciwość epistemiczna">Architecture &amp; epistemic honesty</summary>
+          <div class="case-body">
+            <p data-pl="<b>Stos V2:</b> control plane na PostgreSQL + tabele <b>Apache Iceberg</b> na S3/MinIO + bezpoświadczeniowa warstwa zapytań FastAPI z DuckDB in-memory + interfejs React/TypeScript/ECharts (ewolucja z prototypu pokrytego 310+ testami regresji)."><b>V2 stack:</b> PostgreSQL control plane + <b>Apache Iceberg</b> tables on S3/MinIO + credential-free FastAPI query layer backed by in-memory DuckDB + React/TypeScript/ECharts UI (evolved from a prototype guarded by 310+ regression assertions).</p>
+            <p class="case-limit" data-pl="<b>Wbudowana uczciwość pomiaru:</b> każda odpowiedź API zwraca obok liczb jawne metadane pokrycia i znane ślepe plamki obserwacji, przy czasie zapytań <b>0,05–0,09 s</b> na tabelach Iceberg w S3."><b>Epistemic honesty in the API:</b> every response reports measurement coverage metadata and known blind spots next to the numbers, with sub-second queries (<b>0.05–0.09 s</b>) verified on object-storage Iceberg tables.</p>
+          </div>
+        </details>
+      </article>
+
+      <article class="case-card">
+        <p class="mono case-metric" data-pl="$0 nowych licencji · 7 repozytoriów · bramki C1–C15">$0 extra spend · 7 repositories · C1–C15 release gates</p>
+        <h3 data-pl="Governance agentów AI za $0, bramki wydaniowe i transfer wiedzy">Zero-extra-cost AI governance, release gates &amp; KT tooling</h3>
+        <p data-pl="Przygotowałem case bezpieczeństwa dla otwartego klienta kodującego (OpenCode) nad już opłaconym Copilot Enterprise, standardy PR i bramek wydaniowych C1–C15 oraz silnik automatycznych wideo wdrożeniowych.">Authored the security case for an auditable MIT-licensed coding client (OpenCode) over existing Copilot Enterprise, cross-repo PR and C1–C15 release gates, plus an automated onboarding video engine.</p>
+        <details class="case-details">
+          <summary class="mono" data-pl="Standardy, wydania i otwarte wtyczki">Standards, release checks &amp; open plugins</summary>
+          <div class="case-body">
+            <p data-pl="<b>Governance i wydania:</b> $0 dodatkowych licencji, 0 nowych dostawców AI, uruchamianie lokalne i jawne zatwierdzanie zapisów; 15-punktowe bramki wydaniowe (<code>C1–C15</code> przez Jenkins, Bitbucket, Elasticsearch, Prometheus, Grafana, Jira, Confluence) z werdyktami <code>OK / WATCH / NO-GO</code> i 4-tygodniowym hypercare."><b>Governance &amp; releases:</b> $0 added licenses, 0 new AI vendors, localhost execution with explicit write approvals; <code>C1–C15</code> verification gates across Jenkins, Bitbucket, Elasticsearch, Prometheus, Grafana, Jira, and Confluence producing <code>OK / WATCH / NO-GO</code> verdicts and 4-week hypercare tracking.</p>
+            <p data-pl="<b>Transfer wiedzy i narzędzia:</b> generator filmów KT (scenariusz + lokalny Kokoro TTS + animacje Manim + napisy), otwarte wtyczki telemetrii OpenCode (prompt-cache hit rate i limity) oraz read/draft-only triage poczty (~900 maili/tydz., nigdy bez ręcznej wysyłki)."><b>Knowledge transfer &amp; tooling:</b> automated KT video engine (scripted scenes + local Kokoro TTS + Manim animations + subtitles), open-source OpenCode telemetry plugins, and a read/draft-only mailbox triage prototype (~900 emails/week, never auto-sending).</p>
+          </div>
+        </details>
+      </article>
+
+    </div>
+
+    <div class="skills-grid" aria-label="Technical capability matrix" data-pl-label="Macierz kompetencji technicznych">
+      <div class="skill-box">
+        <p class="mono c-cyan" data-pl="Dane · ETL · MDM">Data · ETL · MDM</p>
+        <h3 data-pl="Platformy danych i governance">Data platforms &amp; governance</h3>
+        <p data-pl="dbt, DuckDB, Apache Airflow (Airflow 3), Python, SQL, Parquet, Apache Iceberg, Reltio MDM, Snowflake, migracje Informatica IICS, OpenLineage i Collibra.">dbt, DuckDB, Apache Airflow (Airflow 3), Python, SQL, Parquet, Apache Iceberg, Reltio MDM, Snowflake, Informatica IICS migrations, OpenLineage, and Collibra.</p>
+      </div>
+      <div class="skill-box">
+        <p class="mono c-sky" data-pl="Systemy rozproszone · Cloud">Distributed systems · Cloud</p>
+        <h3 data-pl="Zdarzenia, Kubernetes i forensics">Events, Kubernetes &amp; forensics</h3>
+        <p data-pl="Kafka &amp; Kafka Connect, AWS SQS, MongoDB, Elasticsearch, PostgreSQL, mikroserwisy Java (diagnostyka i PR), Kubernetes/EKS, Helm, KEDA, Ansible, Prometheus, Grafana.">Kafka &amp; Kafka Connect, AWS SQS, MongoDB, Elasticsearch, PostgreSQL, Java microservices (forensics &amp; PR review), Kubernetes/EKS, Helm, KEDA, Ansible, Prometheus, Grafana.</p>
+      </div>
+      <div class="skill-box">
+        <p class="mono c-violet" data-pl="Praktyczne AI · Bezpieczeństwo">Practical AI · Guardrails</p>
+        <h3 data-pl="Agentic Ops, MCP i FinOps">Agentic Ops, MCP &amp; FinOps</h3>
+        <p data-pl="Orkiestracja wielu agentów, pisane Konstytucje i AGENTS.md, bramki human-in-the-loop, serwery MCP, governance bez dodatkowych kosztów, FinOps tokenów i lokalne STT/TTS (faster-whisper, Kokoro).">Multi-agent orchestration, written Constitutions &amp; AGENTS.md, human-in-the-loop gates, MCP servers, zero-extra-cost governance, token FinOps, and local STT/TTS (faster-whisper, Kokoro).</p>
+      </div>
+      <div class="skill-box">
+        <p class="mono c-amber" data-pl="Tech Leadership · Komunikacja">Tech Leadership · Clarity</p>
+        <h3 data-pl="Standardy, ADR-y i rozmowa z biznesem">Standards, ADRs &amp; translation</h3>
+        <p data-pl="Zamiana wiedzy plemiennej w żywe runbooki i check-listy, jasne tłumaczenie złożonych problemów technicznych zespołom i kadrze zarządzającej, onboarding i sparing techniczny.">Turning tribal knowledge into living runbooks and enforceable checklists, explaining deep distributed-systems findings cleanly to engineers and executives alike, onboarding, and architecture sparring.</p>
+      </div>
     </div>
   </section>
 
@@ -212,7 +344,7 @@
 
       <article class="card" data-tags="stem">
         <p class="status wip mono"><i class="dot"></i><span data-pl="Google Play · testy wewnętrzne (v0.13.0) · tablet">Google Play · internal testing (v0.13.0) · tablet</span></p>
-        <img class="card-shot" src="../assets/img/harpa-demo.webp?v=20261206a" width="960" height="600" alt="Harpa v0.13.0 play screen with falling note highway, karaoke lyrics, pitch readout, and illuminated piano keys" data-pl-label="Ekran gry w Harpie v0.13.0: spadające nutki, tekst karaoke, podgląd dźwięku i podświetlana klawiatura" loading="eager" decoding="async">
+        <img class="card-shot is-contain" src="../assets/img/harpa-demo.webp?v=20261206a" width="960" height="600" alt="Harpa v0.13.0 play screen with falling note highway, karaoke lyrics, pitch readout, and illuminated piano keys" data-pl-label="Ekran gry w Harpie v0.13.0: spadające nutki, tekst karaoke, podgląd dźwięku i podświetlana klawiatura" loading="eager" decoding="async">
         <h3>Harpa</h3>
         <p data-pl="Aplikacja offline na Androida i tablet, która zamienia znane piosenki i kolędy w prostą sekwencję klawiszy: tryb „Czekaj na klawisz”, nasłuch mikrofonem i ekranowa klawiatura (30 sampli fortepianu), teksty karaoke, jedna/dwie ręce i tempo 50–100%. Następny krok: bezpośrednie podpięcie kablem USB-MIDI do keyboardu Yamaha PSR-E383.">Offline-first Android &amp; tablet app turning familiar songs and Polish carols into playable key sequences: Wait Mode, live mic pitch readout, touchable piano (30 Salamander samples), karaoke lyrics, one/two-hand practice, and 50–100% tempo. Next up: direct USB-MIDI cable link to a Yamaha PSR-E383 keyboard.</p>
         <p class="chips mono">Capacitor 8 · Android · Canvas · Audio→MIDI · USB-MIDI next</p>
@@ -364,6 +496,6 @@
   </div>
 </footer>
 
-<script src="../assets/app.js?v=20261208a" defer></script>
+<script src="../assets/app.js?v=20261209a" defer></script>
 </body>
 </html>

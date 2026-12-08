@@ -10,7 +10,6 @@
 html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
-  scrollbar-gutter: stable;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -33,6 +32,7 @@ html {
   --violet-t: #5a38e6;
   --sky:    #2563d6;
   --amber:  #b7791f;
+  --amber-t: #945d0d;
 
   --head-h: 7.5rem;
 
@@ -75,6 +75,7 @@ html {
     --violet-t: #9d85ff;
     --sky:    #5aa6ff;
     --amber:  #f5b544;
+    --amber-t: #f5b544;
     --e1: 0 1px 2px rgb(0 0 0 / 32%);
     --e2: 0 4px 10px rgb(0 0 0 / 34%), 0 20px 44px rgb(0 0 0 / 48%);
   }
@@ -96,6 +97,7 @@ html {
   --violet-t: #9d85ff;
   --sky:    #5aa6ff;
   --amber:  #f5b544;
+  --amber-t: #f5b544;
   --e1: 0 1px 2px rgb(0 0 0 / 32%);
   --e2: 0 4px 10px rgb(0 0 0 / 34%), 0 20px 44px rgb(0 0 0 / 48%);
   color-scheme: dark;
@@ -189,7 +191,7 @@ p { margin: 0; }
 .c-cyan { color: var(--cyan-t); }
 .c-violet { color: var(--violet-t); }
 .c-sky { color: var(--sky); }
-.c-amber { color: var(--amber); }
+.c-amber { color: var(--amber-t); }
 
 a { color: inherit; }
 a:hover { color: var(--cyan-t); }
@@ -430,7 +432,10 @@ main > section {
   border-radius: 16px;
   display: grid;
   gap: 0.9rem 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+}
+@media (min-width: 900px) {
+  .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .proof-strip dt { font-size: 0.63rem; }
 .proof-strip dd { margin: 0.25rem 0 0; font-size: 0.88rem; color: var(--dim); line-height: 1.35; }
@@ -496,7 +501,7 @@ main > section {
 .lab-readout {
   padding-block-start: 0.55rem;
   border-block-start: 1px solid var(--edge);
-  min-block-size: 3.1rem;
+  min-block-size: 3.25rem;
   display: flex;
   align-items: center;
 }
@@ -855,6 +860,11 @@ main > section {
   background: var(--sink);
   margin-block: 0.15rem 0.2rem;
 }
+.card-shot.is-contain {
+  object-fit: contain;
+  object-position: center;
+  background: #141236;
+}
 .card .chips { margin-block-start: auto; }
 
 .card p:not(.status):not(.chips):not(.card-link) {
@@ -874,6 +884,112 @@ main > section {
 .chips { padding-block-start: 0.35rem; color: var(--faint); letter-spacing: 0.11em; font-size: 0.64rem; }
 .card-link a { color: var(--cyan-t); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
 .card-link a:hover { text-decoration: underline; }
+
+/* ── enterprise case studies & capability matrix (NDA-clean) ───────────── */
+
+.dual-bridge {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  margin-block-end: 1.4rem;
+}
+
+.bridge-col {
+  background: var(--sink);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 1.2rem 1.35rem;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.bridge-col.is-day { border-inline-start: 3.5px solid var(--sky); }
+.bridge-col.is-night { border-inline-start: 3.5px solid var(--cyan); }
+.bridge-col p:not(.mono) { color: var(--dim); font-size: 0.92rem; line-height: 1.54; text-wrap: pretty; }
+
+.case-grid {
+  display: grid;
+  gap: 1.05rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  align-items: start;
+}
+
+.case-card {
+  background: var(--raise);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 1.25rem 1.35rem;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  box-shadow: var(--e1);
+}
+.case-card h3 { font-size: 1.06rem; line-height: 1.3; }
+.case-card > p:not(.mono):not(.chips) { color: var(--dim); font-size: 0.91rem; line-height: 1.54; text-wrap: pretty; }
+.case-metric {
+  font-size: 0.67rem;
+  color: var(--cyan-t);
+  letter-spacing: 0.12em;
+}
+
+.case-details {
+  margin-block-start: 0.25rem;
+  border-block-start: 1px solid var(--edge);
+  padding-block-start: 0.7rem;
+}
+.case-details summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.68rem;
+  color: var(--ink);
+  user-select: none;
+}
+.case-details summary::-webkit-details-marker { display: none; }
+.case-details summary::after {
+  content: "+";
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  color: var(--cyan-t);
+}
+.case-details[open] summary::after { content: "−"; }
+.case-body {
+  margin-block-start: 0.75rem;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.87rem;
+  color: var(--dim);
+  line-height: 1.54;
+}
+.case-body b { color: var(--ink); }
+.case-limit {
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: var(--sink);
+  border: 1px solid var(--edge);
+  font-size: 0.83rem;
+}
+
+.skills-grid {
+  margin-block-start: 1.4rem;
+  display: grid;
+  gap: 0.95rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.skill-box {
+  background: var(--sink);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 1.05rem 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+.skill-box h3 { font-size: 0.95rem; }
+.skill-box p:not(.mono) { color: var(--dim); font-size: 0.86rem; line-height: 1.52; text-wrap: pretty; }
 
 /* ── Gallup CliftonStrengths (documented exception in brand-blinkneuron.md) ── */
 
@@ -1066,18 +1182,17 @@ main > section {
   border-radius: 24px;
   padding: clamp(1.4rem, 3.5vw, 2.5rem);
   display: grid;
-  gap: clamp(1.5rem, 3.5vw, 3rem);
+  gap: 1.5rem;
   align-items: start;
-}
-@media (min-width: 1024px) {
-  .collab-panel { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
 }
 
 .collab-tracks {
-  margin-block-start: 1.4rem;
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+@media (min-width: 960px) {
+  .collab-tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .track-box {
@@ -1141,7 +1256,8 @@ main > section {
   border: 1px solid var(--edge-2);
   border-radius: 999px;
   padding: 0.28rem 0.68rem;
-  min-inline-size: 7.4rem;
+  inline-size: 8.5rem;
+  flex: none;
   text-align: center;
   cursor: pointer;
   color: var(--dim);
