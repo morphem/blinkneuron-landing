@@ -6,7 +6,7 @@
 <!-- Applied before the first paint, so a stored theme never flashes the other one. -->
 <script>try{var t=localStorage.getItem('bn.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Harpa — polityka prywatności · BlinkNeuron</title>
-<meta name="description" content="Polityka prywatności aplikacji Harpa (eu.blinkneuron.harpa). Mikrofon działa tylko lokalnie, dane zostają na urządzeniu, bez kont, reklam i analityki.">
+<meta name="description" content="Polityka prywatności aplikacji Harpa (eu.blinkneuron.harpa). Mikrofon działa tylko lokalnie, wersja publiczna nie wysyła danych. Wersje testowe mogą wysyłać dane diagnostyczne po zgodzie rodzica.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfbfd">
 <link rel="canonical" href="https://blinkneuron.eu/harpa/privacy/">
@@ -41,11 +41,12 @@
 <main class="wrap doc">
 
 <h1>Polityka prywatności — Harpa</h1>
-<p class="sub mono">Obowiązuje od 4 grudnia 2026. Aplikacja: <code>eu.blinkneuron.harpa</code></p>
+<p class="sub mono">Obowiązuje od 9 grudnia 2026. Aplikacja: <code>eu.blinkneuron.harpa</code></p>
 
 <p><strong>Harpa to aplikacja dla dzieci do nauki gry na pianinie i keyboardzie. Działa w pełni offline.</strong>
-Aplikacja nie wymaga konta, nie wyświetla reklam, nie zawiera zakupów w aplikacji i nie używa analityki
-ani zewnętrznych bibliotek (SDK). Nie wysyła żadnych danych poza urządzenie.</p>
+Aplikacja nie wymaga konta, nie wyświetla reklam, nie zawiera zakupów w aplikacji i nie używa
+zewnętrznych bibliotek (SDK). Wersja publiczna nie wysyła żadnych danych poza urządzenie.
+Wersje testowe działają inaczej — zobacz <a href="#testy">Wersje testowe: dane diagnostyczne</a>.</p>
 
 <h2>Mikrofon</h2>
 <ul>
@@ -57,7 +58,7 @@ ani zewnętrznych bibliotek (SDK). Nie wysyła żadnych danych poza urządzenie.
 <h2>Dane na urządzeniu</h2>
 <ul>
   <li>Ulubione piosenki, ostatnio grane piosenki, ustawione pętle ćwiczeń A–B i zdobyte gwiazdki zostają <strong>wyłącznie w pamięci urządzenia</strong> (<code>localStorage</code>).</li>
-  <li>Wersja na Androida nie łączy się z internetem — wszystkie piosenki i próbki dźwiękowe są wbudowane w pakiet aplikacji.</li>
+  <li>Wersja publiczna na Androida nie łączy się z internetem — wszystkie piosenki i próbki dźwiękowe są wbudowane w pakiet aplikacji. Wersje testowe: zobacz <a href="#testy">Wersje testowe: dane diagnostyczne</a>.</li>
   <li>Odinstalowanie aplikacji lub wyczyszczenie jej danych usuwa lokalny zapis.</li>
 </ul>
 
@@ -65,14 +66,42 @@ ani zewnętrznych bibliotek (SDK). Nie wysyła żadnych danych poza urządzenie.
 <ul>
   <li>Nie wymaga konta i nie prosi o imię, adres e-mail ani numer telefonu.</li>
   <li>Nie wyświetla reklam i nie zawiera zakupów w aplikacji.</li>
-  <li>Nie śledzi aktywności i nie używa analityki ani zewnętrznych bibliotek (SDK).</li>
+  <li>Nie używa zewnętrznych bibliotek reklamowych ani analitycznych (SDK). Wersja publiczna nie śledzi aktywności.</li>
   <li>Nie prosi o dostęp do lokalizacji, kontaktów, aparatu ani plików.</li>
   <li>Nie udostępnia i nie sprzedaje żadnych danych.</li>
 </ul>
 
 <h2>Dzieci</h2>
-<p>Harpa jest przeznaczona dla dzieci. Nie zbiera danych osobowych ani od dzieci, ani od dorosłych.
+<p>Harpa jest przeznaczona dla dzieci. Wersja publiczna nie zbiera danych ani od dzieci, ani od dorosłych
+(wersje testowe: zobacz <a href="#testy">Wersje testowe: dane diagnostyczne</a>).
 Harpa jest zgodna z zasadami Google Play dla rodzin.</p>
+
+<h2 id="testy">Wersje testowe: dane diagnostyczne</h2>
+<p>Wersje testowe Harpy (testy wewnętrzne i zamknięte w Google Play) mogą wysyłać dane
+diagnostyczne na serwer twórcy aplikacji. Wersja publiczna nie ma tej funkcji.</p>
+<p><strong>Zgoda.</strong> Aplikacja wysyła dane tylko po zgodzie rodzica, wyrażonej przyciskiem
+„Zgadzam się” i potwierdzonej odpowiedzią na pytanie dla dorosłego. Bez zgody nic nie jest
+zapisywane ani wysyłane. Zgodę można w każdej chwili wstrzymać lub wycofać w aplikacji:
+⚙️ Ustawienia → Dane z wersji testowej („Wyłącz wysyłanie i usuń dane”). Wtedy serwer usuwa
+wszystkie dane tego urządzenia.</p>
+<p><strong>Co jest wysyłane:</strong> które ekrany i przyciski są używane, które piosenki są grane
+i z jakimi ustawieniami, jak długo, ile nutek trafionych i ile gwiazdek, płynność animacji,
+czas ładowania, błędy aplikacji (komunikat i miejsce w kodzie), czy mikrofon ma zgodę i ile
+nut usłyszał (same liczby), model urządzenia, wersja Androida, przeglądarki systemowej
+(WebView) i aplikacji, rozmiar ekranu.</p>
+<p><strong>Co nie jest wysyłane:</strong> imiona i inne dane osobowe, tekst wpisany przez
+użytkownika, dźwięk ani nagrania z mikrofonu, konto Google, identyfikator reklamowy,
+lokalizacja.</p>
+<p><strong>Identyfikator.</strong> Przy zgodzie urządzenie dostaje losowy identyfikator i losowy
+klucz. Nie łączymy ich z kontem Google ani z imieniem.</p>
+<p><strong>Cel i podstawa.</strong> Sprawdzenie, czy aplikacja działa poprawnie na urządzeniach
+testerów, i poprawa aplikacji. Podstawa: zgoda (art. 6 ust. 1 lit. a RODO), w imieniu
+dziecka udzielona przez rodzica (art. 8 RODO).</p>
+<p><strong>Przechowywanie.</strong> Serwer w Polsce, w domowej infrastrukturze twórcy, dostęp ma
+tylko twórca. Dane nie są sprzedawane ani udostępniane innym. Przechowujemy je do wycofania
+zgody, a poza tym do końca testów, najdłużej 12 miesięcy.</p>
+<p><strong>Prawa.</strong> Dostęp, sprostowanie, usunięcie, ograniczenie, przeniesienie, wycofanie
+zgody, skarga do Prezesa UODO. Kontakt: adres poniżej.</p>
 
 <p>Zaktualizuję tę politykę <em>zanim</em> wersja, która zmienia te zasady, trafi do sklepu.</p>
 
@@ -85,8 +114,8 @@ zbierały go automaty.</p>
 
 <h2 id="en" lang="en">English summary</h2>
 <p lang="en"><strong>Harpa (eu.blinkneuron.harpa) is an offline piano and keyboard learning app for
-children.</strong> It has no accounts, ads, in-app purchases, analytics or third-party SDKs, and it sends no
-data off the device.</p>
+children.</strong> It has no accounts, ads, in-app purchases or third-party SDKs, and the public version sends
+no data off the device. Test builds differ; see <a href="#en-tests">Test builds: diagnostics</a>.</p>
 <p lang="en">The microphone permission (<code>RECORD_AUDIO</code>) is optional. The app uses it only to detect
 musical pitch in real time, locally on the device, while the child plays a keyboard or synthesizer. It never
 records, stores or sends audio. Favourite songs, recent songs, A–B practice loops and earned stars stay only
@@ -94,6 +123,18 @@ in device storage (<code>localStorage</code>); uninstalling or clearing app data
 audio samples are bundled inside the Android app, so it requires no internet connection.
 Harpa is for children, collects no personal data from children or adults, and follows the Google Play
 Families policy.</p>
+<h3 id="en-tests" lang="en">Test builds: diagnostics</h3>
+<p lang="en">Test builds of Harpa (Google Play internal and closed testing) can send diagnostics to the
+developer’s server, only after a parent agrees („Zgadzam się”) and answers a question for adults. A parent
+can pause or withdraw at any time in ⚙️ Ustawienia → Dane z wersji testowej („Wyłącz wysyłanie i usuń dane”);
+the server then deletes all data of that device. Sent: screens and buttons used, songs played and their
+settings, duration, hits and stars, animation smoothness, load times, app errors, microphone permission and
+note counts (numbers only), device model, Android, WebView and app versions, screen size. Not sent: names or
+other personal data, typed text, audio or recordings, the Google account, the advertising ID, location. The
+device gets a random identifier and key at consent. Purpose: check that the app works on testers’ devices
+and improve it. Legal basis: consent (GDPR art. 6(1)(a)), given by a parent for a child (art. 8). The data is
+stored on the developer’s home server in Poland, shared with no one, and kept until consent is withdrawn,
+at most until the end of testing and no longer than 12 months.</p>
 <p lang="en">Contact:
 <strong>krzysztof <span class="at">[at]</span> blinkneuron.eu</strong> — swap <code>[at]</code> for
 <code>@</code>. The address is written this way to keep harvesters off it.</p>
