@@ -102,3 +102,16 @@ privacy policies. `tools/check.py` guards links and policies, `tools/check_sibli
 the BlinkNeuron sibling bar, `tools/x1-run` + `tools/check_screens.py` verify all pages and
 interactions on X1-255, `tools/og.py` redraws the social card from `tools/og.html`, and
 `tools/shots.py` re-cuts the Ulam phone screenshots.
+
+## Backlog (parked)
+
+- **Site vision and purpose alignment with Anna (next priority):** Before touching cover visuals or
+  copy again, define the exact purpose, audience, and positioning of `blinkneuron.eu` together with
+  Anna (plus Anna's own rewritten bio and optional future 3rd specialist slot on `/team/`).
+- **Parked artwork explorations (2026-12-09):** Keep live production on `v4` (`26f72fe`) as-is.
+  Fresh art candidates stay parked for reuse after the vision is locked:
+  - *Adaptive Exploration Topography* (Antigravity subscription, `publish/preview-art/01-topography.jpg`)
+  - *Parametric Optical Wave* (Antigravity subscription, `publish/preview-art/02-optical-wave.jpg`)
+  - *Adaptive AI Hardware* (Brokkr `gemini-nano-banana-3`, asset `u3bbjk22nbsx`, `publish/preview-art/03-nb3-hardware.jpg`)
+- **Social card refresh:** Re-render `assets/og.png` via `tools/og.py` once the new vision and copy
+  settle.
