@@ -1,5 +1,7 @@
 # blinkneuron.eu
 
+[Explore the workshop](https://blinkneuron.eu/workshop/) · [Meet the team](https://blinkneuron.eu/team/)
+
 The landing page for **BlinkNeuron** — Krzysztof Prawdzik's after-hours projects — and the
 public home of the privacy policies that the app stores require.
 

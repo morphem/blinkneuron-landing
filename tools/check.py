@@ -9,7 +9,9 @@ check runs before every deploy.
 
     python3 tools/check.py
 """
+import json
 import re
+from xml.etree import ElementTree
 import sys
 from pathlib import Path
 
@@ -63,6 +65,27 @@ def check_privacy() -> None:
             if needle not in text:
                 errors.append(f"the {app} privacy policy no longer names {needle}")
 
+
+def check_search() -> None:
+    base = f"https://{DOMAIN}/"
+    if f"Sitemap: {base}sitemap.xml" not in (ROOT / "robots.txt").read_text():
+        errors.append("robots.txt must link to the sitemap")
+    urls = [node.text for node in ElementTree.parse(ROOT / "sitemap.xml").findall(".//{*}loc")]
+    pages = ["", "workshop/", "team/"]
+    expected = pages + [f"{app}/privacy/" for app in PRIVACY]
+    if sorted(urls) != sorted(base + path for path in expected):
+        errors.append("The sitemap must list each public page once")
+    for path in expected:
+        text = (ROOT / path / "index.html").read_text(encoding="utf-8")
+        if f'<link rel="canonical" href="{base}{path}">' not in text:
+            errors.append(f"{path} has an incorrect canonical URL")
+        if path in pages:
+            match = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+            if not match or json.loads(match[1]).get("url") != base + path:
+                errors.append(f"{path} needs structured data with the canonical URL")
+
+
+check_search()
 check_links()
 check_domain()
 check_privacy()
