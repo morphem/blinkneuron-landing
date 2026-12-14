@@ -1,8 +1,9 @@
 # CLAUDE.md — landing-page
 
 The public front door of `blinkneuron.eu`: one page that shows what Krzysztof Prawdzik
-builds after hours, plus the privacy policies the app stores need. Plain HTML, CSS and one
-small JavaScript file — no framework, no build step, no backend, no third-party request.
+builds after hours, plus the privacy policies the app stores need. Plain HTML, CSS and local
+JavaScript. Optional product counts go to Kvasir after explicit opt-in on this site.
+Keep the privacy policies free of measurement code. See docs/search-visibility.md.
 GitHub Pages serves it from the repository root. The page carries English copy, and every
 string has its Polish twin in a `data-pl` attribute beside it, so **the UI is English and
 Polish while the code, the comments and this file stay English**

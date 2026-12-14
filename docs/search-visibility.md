@@ -4,7 +4,22 @@
 
 All four sites publish a robots.txt file and a sitemap. The main site uses static HTML.
 The three tools link to their public reference material before the browser runs JavaScript.
-Visitors can read these pages without a consent dialog. They do not load an analytics script.
+Visitors can read these pages without a consent dialog. The optional local module starts measurement only after opt-in.
+
+## Product measurement from 2026-12-14
+
+- Each origin stores its own yes or no preference in local storage for 180 days.
+  The inline control can change it at any time. No response means no sharing.
+- Count each feature once per participating page load. Count focused time at 15, 60 and 180
+  seconds. The clock starts when sharing starts. No content, identifiers or refusal events.
+- Use only fixed event labels. The landing sends bodyless POST requests to the Kvasir counter
+  with credentials omitted and the referrer limited to the origin. Keep the release in
+  assets/usage.js and the SWAG allowlist in Kvasir in sync. The three tools use their own origins.
+- The release label identifies a measurement cohort. Change it with the server allowlist
+  before comparing a redesign. Daily product aggregates expire after 365 days.
+- Keep usage.js and usage.css in sync with the three tools when the consent behavior changes.
+  The site constants and action selectors differ. Run the live browser checks after deployment.
+- Keep all three Google Play privacy pages outside the measurement scope.
 
 | Site | Sitemap entries at release | Public example |
 |---|---:|---|
