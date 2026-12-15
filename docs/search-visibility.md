@@ -56,3 +56,11 @@ The sitemap submission receipt confirms submission only. Check retrieval and ind
 - [OpenAI search and training crawler controls](https://developers.openai.com/api/docs/bots)
 - [Google AI performance](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) and [Bing citations](https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/)
 - [GitHub Traffic](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository)
+
+## Live consent checks
+
+Run `uv run --with playwright playwright install chromium` once on the test host.
+Run `uv run --with playwright python3 tools/check_usage.py /tmp/bn-usage-check`
+against the deployed sites. The test marks its requests with the bn-probe user agent.
+It saves screenshots outside the repository. Check the probe category in the private
+report after its next refresh. Do not mix these events with visitor statistics.
