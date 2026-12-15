@@ -7,6 +7,24 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 
+def check_privacy(page, box):
+    # A second click at the same position must close Privacy, never change consent.
+    summary = box.locator("summary")
+    summary.evaluate("e => e.scrollIntoView({block:'center',behavior:'instant'})")
+    # Late images can change the document height on the first scroll to the footer.
+    page.wait_for_timeout(450)
+    summary.evaluate("e => e.scrollIntoView({block:'center',behavior:'instant'})")
+    page.wait_for_timeout(100)
+    rect = summary.bounding_box()
+    point = (rect["x"] + rect["width"] / 2, rect["y"] + rect["height"] / 2)
+    page.mouse.click(*point)
+    expect(box.locator("p")).to_be_visible()
+    assert box.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+    assert summary.evaluate("(e, pos) => document.elementFromPoint(...pos) === e", point)
+    page.mouse.click(*point)
+    expect(box.locator("p")).to_be_hidden()
+
+
 def check(browser, out, site, path, selector, event, width):
     name = site or "landing"
     origin = "https://" + (site + "." if site else "") + "blinkneuron.eu"
@@ -36,15 +54,18 @@ def check(browser, out, site, path, selector, event, width):
     box.evaluate("e => e.scrollIntoView({block:'center',behavior:'instant'})")
     page.wait_for_timeout(350)
     page.screenshot(path=out / f"{name}-{width}.png")
-    box.locator("summary").click()
-    expect(box.locator("p")).to_be_visible()
-    assert box.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
-    box.locator("summary").click()
+    assert not box.evaluate("e => e.closest('footer') !== null")
+    check_privacy(page, box)
     if selector:
         page.locator(selector).first.click()
     assert not requests
     no.click()
+    expect(page.locator("footer [data-usage]")).to_be_visible()
+    expect(page.locator(".bn-saved")).to_be_visible()
     page.reload()
+    expect(page.locator(".bn-saved")).to_be_hidden()
+    expect(page.locator("footer [data-usage]")).to_be_visible()
+    check_privacy(page, box)
     expect(yes).to_be_visible()
     expect(no).to_be_hidden()
     assert not requests
@@ -53,6 +74,9 @@ def check(browser, out, site, path, selector, event, width):
     assert first.value.status == 204
     expect(no).to_be_visible()
     expect(yes).to_be_hidden()
+    check_privacy(page, box)
+    expect(no).to_be_visible()
+    page.screenshot(path=out / f"{name}-{width}-footer.png")
     if selector:
         with page.expect_response("**/_usage?*." + event) as action:
             page.locator(selector).first.click()
