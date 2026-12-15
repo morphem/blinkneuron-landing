@@ -8,10 +8,13 @@
 
 /* Root scale so rem always resolves predictably across pages and privacy docs. */
 html {
+  scrollbar-gutter: stable;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
 }
 
+/* Keep the transition snapshot inside the gutter on desktop. */
+::view-transition { overflow: clip; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   @view-transition { navigation: auto; }
@@ -231,14 +234,32 @@ a:hover { color: var(--cyan-t); }
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.15rem 0.5rem;
-  font-size: 0.96rem;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  min-width: 0;
+  gap: .15rem .5rem;
+  font: .95rem/1.2 var(--sans);
+  letter-spacing: -.03em;
+}
+.siblings a.wordmark { font-size: inherit; line-height: inherit; }
+/* Reserve each name at its bold width so the current link never shifts the next one. */
+.siblings [data-name]::after {
+  content: attr(data-name);
+  display: block;
+  visibility: hidden;
+  font-weight: 700;
+  height: 0;
+  line-height: 0;
+}
+@media (max-width: 26rem) {
+  .siblings { column-gap: .35rem; }
+}
+@media (max-width: 24rem) {
+  .siblings { column-gap: .27rem; font-size: .875rem; }
+}
+@media (max-width: 21rem) {
+  .siblings { column-gap: .12rem; font-size: .8rem; }
 }
 .siblings a { color: var(--dim); font-weight: 500; text-decoration: none; border-radius: 3px; }
 .siblings a:hover { color: var(--ink); text-decoration: none; }
-.siblings a.wordmark { font-size: 0.96rem; }
 .siblings a.wordmark:hover span { color: var(--ink); }
 .siblings a[aria-current="page"] { color: var(--ink); font-weight: 700; }
 .siblings .sep { padding-inline: 0; color: var(--dim); font-weight: 300; user-select: none; }
@@ -256,6 +277,28 @@ a:hover { color: var(--cyan-t); }
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-block-end: 1px solid var(--edge);
+}
+
+.head-row:has(.siblings) {
+  display: grid;
+  width: min(97.5rem, calc(100% - clamp(2rem, 5vw, 5rem)));
+  max-inline-size: none;
+  padding: .5rem 0 .65rem;
+  grid-template-columns: max-content minmax(0, 1fr) auto 38px;
+  grid-template-rows: minmax(44px, auto);
+  gap: 0 .75rem;
+}
+.brand-cluster, .head-row:has(.siblings) .controls:not([hidden]) { display: contents; }
+.head-row .siblings { grid-area: 1 / 1; }
+.head-row .site-nav { grid-area: 1 / 2; justify-self: center; }
+.head-row .lang { grid-area: 1 / 3; }
+.head-row:has(.siblings) .theme-btn { grid-area: 1 / -2; }
+.brand-cluster .byline { grid-area: 2 / 1; margin: 0; }
+@media (max-width: 59.99rem) {
+  .head-row:has(.siblings) { grid-template-columns: minmax(0, 1fr) 38px; gap: .2rem .5rem; }
+  .head-row .site-nav { grid-area: 3 / 1 / 4 / -1; width: 100%; }
+  .head-row .lang { grid-area: 2 / 1 / 3 / -1; justify-self: end; }
+  .brand-cluster .byline { grid-area: 2 / 1; margin-right: 3rem; }
 }
 
 .head-row {
@@ -305,6 +348,9 @@ a:hover { color: var(--cyan-t); }
   border-color: color-mix(in srgb, var(--cyan) 55%, var(--edge-2));
   box-shadow: var(--e1);
 }
+@media (max-width: 22rem) {
+  .site-nav a { padding-inline: .12rem; font-size: .76rem; }
+}
 @media (min-width: 960px) {
   .site-nav {
     order: 0;
@@ -316,6 +362,7 @@ a:hover { color: var(--cyan-t); }
   }
   .site-nav a {
     font-size: 0.86rem;
+    line-height: 1.35;
     padding: 0.38rem 0.95rem;
     border-radius: 999px;
   }
@@ -326,20 +373,22 @@ a:hover { color: var(--cyan-t); }
 .lang { display: flex; gap: 0.25rem; }
 
 .theme-btn {
-  background: none;
-  border: 1px solid var(--edge);
-  border-radius: 999px;
-  inline-size: 38px;
-  block-size: 32px;
-  padding: 0;
-  cursor: pointer;
-  color: var(--dim);
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
+  width: 38px;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  color: var(--dim);
+  background: none;
+  cursor: pointer;
   touch-action: manipulation;
 }
-.theme-btn:hover { color: var(--ink); border-color: var(--edge-2); }
+.theme-btn:hover { color: var(--ink); border-color: var(--dim); }
 .theme-btn .i-sun { display: none; }
 .theme-btn[data-effective="dark"] .i-sun { display: block; }
 .theme-btn[data-effective="dark"] .i-moon { display: none; }

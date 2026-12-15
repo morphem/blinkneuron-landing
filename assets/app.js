@@ -66,8 +66,10 @@
     return prefersDark.matches ? 'dark' : 'light';
   }
 
+  let themeOverride = readStored(THEME_KEY, ['light', 'dark']);
+
   function activeTheme() {
-    return readStored(THEME_KEY, ['light', 'dark']) || systemTheme();
+    return themeOverride || systemTheme();
   }
 
   function syncThemeArt(theme) {
@@ -80,7 +82,7 @@
   }
 
   function paintTheme() {
-    const stored = readStored(THEME_KEY, ['light', 'dark']);
+    const stored = themeOverride;
     const effective = stored || systemTheme();
 
     if (stored) {
@@ -94,6 +96,7 @@
     if (themeButton) {
       themeButton.dataset.effective = effective;
       themeButton.setAttribute('aria-label', THEME_LABEL[activeLanguage][effective]);
+      themeButton.title = THEME_LABEL[activeLanguage][effective];
     }
     if (themeColorMeta) themeColorMeta.content = effective === 'dark' ? '#0b0e14' : '#fbfbfd';
 
@@ -106,7 +109,8 @@
       const target = activeTheme() === 'dark' ? 'light' : 'dark';
       // Two-state toggle rule: revert to system default when target matches OS,
       // otherwise persist the explicit override.
-      if (target === systemTheme()) {
+      themeOverride = target === systemTheme() ? null : target;
+      if (!themeOverride) {
         removeStored(THEME_KEY);
       } else {
         writeStored(THEME_KEY, target);
@@ -117,7 +121,10 @@
 
   prefersDark.addEventListener('change', paintTheme);
   window.addEventListener('storage', (ev) => {
-    if (ev.key === THEME_KEY) paintTheme();
+    if (ev.key === THEME_KEY || ev.key === null) {
+      themeOverride = readStored(THEME_KEY, ['light', 'dark']);
+      paintTheme();
+    }
   });
 
   /* ── 0. sticky header height sync for accurate anchor landing ─────────── */
