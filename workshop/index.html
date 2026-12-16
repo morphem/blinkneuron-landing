@@ -108,7 +108,7 @@
     <div>
       <p class="eyebrow" data-pl="Big Pharma MDM na co dzień · 16 projektów po godzinach">Big Pharma MDM by day · 16 projects after hours</p>
       <h1 data-pl="Ta sama dyscyplina inżynierska — w globalnym enterprise i w domowym warsztacie.">The same engineering discipline — in global enterprise production and in the workshop.</h1>
-      <p class="lede" data-pl="Na co dzień jako Tech Lead projektuję i prowadzę otwarte platformy danych, migracje i bezpieczne operacje AI dla globalnego Big Pharma przy Master Data Management (MDM). Po godzinach te same reguły napędzają 16 projektów BlinkNeurona — od mówionej myśli po podpisane paczki w Google Play.">By day as a Tech Lead, I architect and run open-source data platforms, migrations, and safety-gated AI operations in global Big Pharma Master Data Management (MDM). After hours, the exact same rules drive 16 BlinkNeuron projects — from spoken thought to signed Google Play builds.</p>
+      <p class="lede" data-pl="W zespole MDM globalnej firmy farmaceutycznej odpowiadałem za techniczną stronę migracji ETL. Dziś koordynuję wydania i buduję narzędzia AI do diagnozowania problemów. Po godzinach rozwijam 16 projektów BlinkNeurona.">I led the technical side of an ETL migration for the master data management (MDM) team at a global pharmaceutical company. I coordinate releases and build AI tools for troubleshooting. After hours, I work on 16 BlinkNeuron projects.</p>
       <p class="cta-row">
         <a class="btn small" href="#enterprise" data-pl="Enterprise · 6 case'ów">Enterprise · 6 case studies</a>
         <a class="btn small ghost" href="#pipeline" data-pl="Od głosu do Play">Voice to Google Play</a>
@@ -132,8 +132,8 @@
     <div class="dual-bridge">
       <div class="bridge-col is-day">
         <p class="mono c-sky" data-pl="W dzień · globalne Big Pharma (MDM)">By day · global Big Pharma (MDM)</p>
-        <h3 data-pl="Wieloregionowa produkcja, dane i bezpieczne AI Ops">Multi-region production, data platforms &amp; safety-first AI Ops</h3>
-        <p data-pl="Tech Lead i architekt platformy integracyjnej w zespole globalnego hubu MDM (EMEA, AMER, APAC, Global): 120+ przepływów danych, 300+ zaplanowanych DAG-ów Airflow, 36+ krajów i dziesiątki milionów rekordów danych referencyjnych.">Tech Lead and integration platform architect inside a global enterprise MDM hub team (EMEA, AMER, APAC, Global): 120+ data flows, 300+ scheduled Airflow DAGs, 36+ countries, and tens of millions of master-data records.</p>
+        <h3 data-pl="Jak dane trafiają do zespołów sprzedaży">How data reaches sales teams</h3>
+        <p data-pl="Nasza platforma ETL zasila Reltio MDM danymi z wielu systemów na wszystkich obsługiwanych rynkach. Przedstawiciele handlowi w czterech regionach korzystają dzięki temu ze spójnych danych z różnych źródeł.">Our ETL platform brings data from multiple source systems into Reltio MDM across every market we serve. Sales representatives in four regions can work from one consolidated set of records.</p>
       </div>
       <div class="bridge-col is-night">
         <p class="mono c-cyan" data-pl="Po godzinach · BlinkNeuron">After hours · BlinkNeuron</p>
@@ -145,15 +145,15 @@
     <div class="case-grid">
 
       <article class="case-card">
-        <p class="mono case-metric" data-pl="36+ krajów · 120+ przepływów · $0 dodatkowych licencji">36+ countries · 120+ flows · $0 added licensing</p>
+        <p class="mono case-metric" data-pl="279 przepływów na produkcji · 4 regiony">279 production workflows · 4 regions</p>
         <h3 data-pl="Zastąpienie Informatica IICS otwartą platformą ETL (Airflow + dbt + DuckDB)">Replacing Informatica IICS with an open-source ETL platform</h3>
-        <p data-pl="Jako Tech Lead i architekt współprowadziłem zastąpienie zamkniętego cloud iPaaS otwartym stackiem Apache Airflow + dbt + DuckDB na już istniejącej infrastrukturze Kubernetes, S3 i Snowflake — skracając czas przebiegów z godzin do minut.">As Tech Lead and platform architect, led the rollout of a modular Apache Airflow + dbt + DuckDB platform on existing Kubernetes, S3, and Snowflake infrastructure — cutting complex flow runtimes from hours to minutes.</p>
+        <p data-pl="Zaproponowałem migrację na Apache Airflow, dbt i DuckDB. Jako lider techniczny kierowałem pracami nad migracją. Uruchomiliśmy platformę zgodnie z harmonogramem. Nasz zespół MDM przejął rozwój i utrzymanie ETL, a czas przetwarzania złożonych przepływów spadł z godzin do minut.">I proposed the move to Apache Airflow, dbt and DuckDB and led the technical work. We went live on schedule. Our MDM team took over ETL development and production support. Complex workflows now run in minutes instead of hours.</p>
         <details class="case-details">
           <summary class="mono" data-pl="Architektura, narzędzia i ograniczenia">Architecture, tooling &amp; boundaries</summary>
           <div class="case-body">
             <p data-pl="<b>Uproszczenie architektury:</b> wycofanie ciężkiego generatora z arkusza (22 000+ linii wygenerowanego YAML i ok. 45% straconego czasu) na rzecz czystego, czytelnego SQL w dbt oraz wzorca <code>UNION ALL BY NAME ... WHERE FALSE</code> w DuckDB (50+ nowych atrybutów i 0 migracji cache w 23 produkcyjnych przepływach)."><b>Pragmatic simplification:</b> retired a spreadsheet code generator (22,000+ generated YAML lines wasting ~45% of dev effort) in favor of reviewable dbt SQL and a typed DuckDB <code>UNION ALL BY NAME ... WHERE FALSE</code> stub pattern (50+ new attributes with zero cache migrations across 23 live pipelines).</p>
             <p data-pl="<b>Deterministyczne akceleratory (zamiast ślepej konwersji LLM):</b> parser IICS→dbt (390+ testów), streamingowy komparator NDJSON (130+ testów, raporty HTML diff dowodzące identyczności wyników przed cutoverem) oraz automatyczna dokumentacja i OpenLineage pod katalog Collibra."><b>Deterministic accelerators (not blind LLM conversion):</b> IICS-to-dbt parser/generator (390+ tests), streaming NDJSON parity comparator (130+ tests, HTML diff proof before cutover), self-generating SQL lineage docs, and OpenLineage emission prepared for Collibra.</p>
-            <p class="case-limit" data-pl="<b>Uczciwe ograniczenie:</b> pełne oszczędności licencyjne zależą od wygaszenia kontraktu legacy — nie zmyślam kwot ROI; twardym faktem jest $0 kosztów nowej infrastruktury i licencji oraz ~89 000 przebiegów DAG kwartalnie."><b>Honest limitation:</b> total monetary license ROI depends on full legacy contract retirement and is never invented; verified facts are $0 added infra/licensing cost, 300+ scheduled DAGs, and ~89,000 quarterly DAG runs.</p>
+            <p class="case-limit" data-pl="<b>Infrastruktura i koszty.</b> Wykorzystaliśmy istniejącą infrastrukturę (Kubernetes, S3 i Snowflake) bez dodatkowych wydatków na zasoby i licencje. Wyłączenie IICS zaplanowaliśmy na koniec grudnia 2026 r."><b>Infrastructure and costs.</b> We used our existing Kubernetes, S3 and Snowflake infrastructure with no additional infrastructure or licensing costs. We scheduled the IICS shutdown for the end of December 2026.</p>
           </div>
         </details>
       </article>
@@ -244,8 +244,8 @@
       </div>
       <div class="skill-box">
         <p class="mono c-amber" data-pl="Tech Leadership · Komunikacja">Tech Leadership · Clarity</p>
-        <h3 data-pl="Standardy, ADR-y i rozmowa z biznesem">Standards, ADRs &amp; translation</h3>
-        <p data-pl="Zamiana wiedzy plemiennej w żywe runbooki i check-listy, jasne tłumaczenie złożonych problemów technicznych zespołom i kadrze zarządzającej, onboarding i sparing techniczny.">Turning tribal knowledge into living runbooks and enforceable checklists, explaining deep distributed-systems findings cleanly to engineers and executives alike, onboarding, and architecture sparring.</p>
+        <h3 data-pl="Wydania i wsparcie techniczne dla biznesu">Release management and business support</h3>
+        <p data-pl="Koordynuję wydania wszystkich komponentów hubu MDM. Nadzoruję procesy CI/CD i wdrożenia. Przy kilku integracjach byłem główną osobą, do której zespoły biznesowe zgłaszały problemy techniczne.">I coordinate releases across all MDM hub components and oversee CI/CD pipelines and deployments. For several integrations, I served as the single point of contact for business teams seeking technical support.</p>
       </div>
     </div>
   </section>
