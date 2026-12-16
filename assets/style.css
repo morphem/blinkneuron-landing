@@ -1427,6 +1427,7 @@ main > section {
 }
 
 .person-card {
+  container-type: inline-size;
   background: var(--raise);
   border: 1px solid var(--edge);
   border-radius: 22px;
@@ -1609,6 +1610,10 @@ main > section {
   background: var(--sink);
   border: 1px solid var(--edge);
   border-inline-start: 3.5px solid var(--edge-2);
+}
+@container (max-width: 22rem) {
+  .mini-talents li { grid-template-columns: 1.7rem 1fr; }
+  .mini-talents .dom-tag { grid-column: 2; justify-self: start; }
 }
 .mini-talents li.dom-exec { border-inline-start-color: var(--g-exec); }
 .mini-talents li.dom-infl { border-inline-start-color: var(--g-infl); }

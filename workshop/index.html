@@ -123,9 +123,9 @@
   <section class="wrap" id="enterprise">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-pl="Na co dzień · Big Pharma · Master Data Management (NDA-clean)">Day job · Big Pharma · Master Data Management (NDA-clean)</p>
-        <h2 data-pl="Sześć prawdziwych wdrożeń i audytów z produkcji enterprise">Six real production case studies and audits</h2>
-        <p class="lede" data-pl="Wszystkie poniższe liczby pochodzą z realnych systemów, repozytoriów i telemetrii produkcyjnej w regulowanym środowisku globalnym (bez ujawniania nazwy klienta ani danych poufnych). Rozwiń wybraną kartę, żeby zobaczyć architekturę i uczciwe ograniczenia.">Every figure below comes from live regulated multi-region production systems, repositories, and telemetry (strictly NDA-clean: no client names or internal identifiers). Expand any card to inspect the architecture and honest boundaries.</p>
+        <p class="eyebrow" data-pl="Dane i integracje w branży farmaceutycznej">Data integration in the pharmaceutical industry</p>
+        <h2 data-pl="Sześć problemów, nad którymi pracowałem">Six problems I worked on</h2>
+        <p class="lede" data-pl="Od pierwszego prototypu po wsparcie po wdrożeniu. Rozwiń opis, żeby zobaczyć, jak mierzyliśmy wyniki.">From the first prototype to production support. Open each case to see how we checked the results.</p>
       </div>
     </div>
 
@@ -137,31 +137,31 @@
       </div>
       <div class="bridge-col is-night">
         <p class="mono c-cyan" data-pl="Po godzinach · BlinkNeuron">After hours · BlinkNeuron</p>
-        <h3 data-pl="Ta sama inżynieria — otwarta, namacalna, bez kurtyny NDA">The exact same discipline — built in the open, no NDA curtain</h3>
-        <p data-pl="Te same 4 reguły domu: dowód przed opinią, pisane standardy zamiast wiedzy plemiennej, read-only przed zapisem i systemy, które działają dalej, gdy opadną pierwsze emocje.">The same 4 house rules: proof before belief, written standards over tribal knowledge, read-only before write, and systems that keep running long after the initial excitement fades.</p>
+        <h3 data-pl="Narzędzia, których sam używam">Tools I use myself</h3>
+        <p data-pl="Kiedy chcę porównać jakość, koszt i szybkość agentów AI, sięgam po Kvasir. W Ulamie dzieci mogą samodzielnie sprawdzać pomysły matematyczne, nawet bez internetu.">I use Kvasir to compare the quality, cost and speed of AI agents. With Ulam, kids can test their own ideas about maths, even offline.</p>
       </div>
     </div>
 
     <div class="case-grid">
 
       <article class="case-card">
-        <p class="mono case-metric" data-pl="279 przepływów na produkcji · 4 regiony">279 production workflows · 4 regions</p>
-        <h3 data-pl="Zastąpienie Informatica IICS otwartą platformą ETL (Airflow + dbt + DuckDB)">Replacing Informatica IICS with an open-source ETL platform</h3>
-        <p data-pl="Zaproponowałem migrację na Apache Airflow, dbt i DuckDB. Jako lider techniczny kierowałem pracami nad migracją. Uruchomiliśmy platformę zgodnie z harmonogramem. Nasz zespół MDM przejął rozwój i utrzymanie ETL, a czas przetwarzania złożonych przepływów spadł z godzin do minut.">I proposed the move to Apache Airflow, dbt and DuckDB and led the technical work. We went live on schedule. Our MDM team took over ETL development and production support. Complex workflows now run in minutes instead of hours.</p>
+        <p class="mono case-metric" data-pl="200+ przeniesionych zadań ETL · 4 regiony">200+ ETL jobs migrated · 4 regions</p>
+        <h3 data-pl="Od jednego prototypu do własnej platformy ETL">From one prototype to running our own ETL platform</h3>
+        <p data-pl="Zaproponowałem zastąpienie Informatica IICS platformą opartą na Airflow, dbt i DuckDB. Kierowałem pracami technicznymi. Wdrożyliśmy ją w terminie i przejęliśmy od dostawcy rozwój i utrzymanie ETL. Złożone przepływy trwają teraz minuty zamiast godzin.">I proposed replacing Informatica IICS with Airflow, dbt and DuckDB and led the technical work. We went live on schedule. Our MDM team took over development and production support from the provider. Complex workflows now run in minutes instead of hours.</p>
         <details class="case-details">
           <summary class="mono" data-pl="Architektura, narzędzia i ograniczenia">Architecture, tooling &amp; boundaries</summary>
           <div class="case-body">
-            <p data-pl="<b>Uproszczenie architektury:</b> wycofanie ciężkiego generatora z arkusza (22 000+ linii wygenerowanego YAML i ok. 45% straconego czasu) na rzecz czystego, czytelnego SQL w dbt oraz wzorca <code>UNION ALL BY NAME ... WHERE FALSE</code> w DuckDB (50+ nowych atrybutów i 0 migracji cache w 23 produkcyjnych przepływach)."><b>Pragmatic simplification:</b> retired a spreadsheet code generator (22,000+ generated YAML lines wasting ~45% of dev effort) in favor of reviewable dbt SQL and a typed DuckDB <code>UNION ALL BY NAME ... WHERE FALSE</code> stub pattern (50+ new attributes with zero cache migrations across 23 live pipelines).</p>
-            <p data-pl="<b>Deterministyczne akceleratory (zamiast ślepej konwersji LLM):</b> parser IICS→dbt (390+ testów), streamingowy komparator NDJSON (130+ testów, raporty HTML diff dowodzące identyczności wyników przed cutoverem) oraz automatyczna dokumentacja i OpenLineage pod katalog Collibra."><b>Deterministic accelerators (not blind LLM conversion):</b> IICS-to-dbt parser/generator (390+ tests), streaming NDJSON parity comparator (130+ tests, HTML diff proof before cutover), self-generating SQL lineage docs, and OpenLineage emission prepared for Collibra.</p>
+            <p data-pl="<b>Skala w grudniu 2026 r.</b> Konfiguracja obejmuje 133 kraje i terytoria. Na produkcji mamy 325 grafów zadań Airflow (DAG), w tym 40 wyzwalających inne procesy. W chwili pomiaru 224 z nich nie były wstrzymane."><b>December 2026 snapshot.</b> The configuration covers 133 countries and territories. The production inventory contains 325 Airflow DAGs, including 40 triggers. At the time of the count, 224 DAGs were unpaused.</p>
+            <p data-pl="<b>Przed każdym przełączeniem</b> porównywaliśmy wyniki obu systemów pole po polu. Zbudowałem parser procesów IICS i narzędzie do porównywania rekordów. Zespół może teraz dodawać kolejne kraje do istniejących przepływów przez zmianę konfiguracji."><b>Before each cutover</b> we compared the outputs field by field. I built a parser for IICS jobs and a tool to compare records. The team can now add a country to an existing flow by changing its configuration.</p>
             <p class="case-limit" data-pl="<b>Infrastruktura i koszty.</b> Wykorzystaliśmy istniejącą infrastrukturę (Kubernetes, S3 i Snowflake) bez dodatkowych wydatków na zasoby i licencje. Wyłączenie IICS zaplanowaliśmy na koniec grudnia 2026 r."><b>Infrastructure and costs.</b> We used our existing Kubernetes, S3 and Snowflake infrastructure with no additional infrastructure or licensing costs. We scheduled the IICS shutdown for the end of December 2026.</p>
           </div>
         </details>
       </article>
 
       <article class="case-card">
-        <p class="mono case-metric" data-pl="12 803 zgłoszeń · ~8 godzin · 0 różnic po weryfikacji">12,803 issues · ~8 hours · 0 post-repair diffs</p>
-        <h3 data-pl="AI-przyspieszona migracja Jira Data Center → Cloud w 8 godzin">AI-accelerated Jira Data Center → Cloud migration in ~8 hours</h3>
-        <p data-pl="Zamiast jednorazowego importu „na modlitwę” zaprojektowałem wznawialny, wieloetapowy potok z równoległymi workerami i niezależnym weryfikatorem paczek po 100 kluczy — przyspieszając zapis 3,7× w trakcie samego przebiegu.">Instead of a blind one-shot import, designed a resumable multi-stage pipeline with parallel finisher workers and a real-time 100-key verification follower — tuning throughput 3.7× mid-run via a tight human + AI loop.</p>
+        <p class="mono case-metric" data-pl="12 803 zgłoszenia · około 8 godzin">12,803 issues · about 8 hours</p>
+        <h3 data-pl="Migracja z Jira Data Center do chmury">Moving Jira from Data Center to the cloud</h3>
+        <p data-pl="Zaprojektowałem migrację, którą można było wznowić po przerwie. Z pomocą AI przyspieszyłem zapis w trakcie pracy. Osobny program sprawdzał wyniki co 100 zgłoszeń.">I designed the migration so we could restart it from the last successful step. I used AI to tune throughput during the run while a separate program checked the results in batches of 100 issues.</p>
         <details class="case-details">
           <summary class="mono" data-pl="Architektura, wyniki i wnioski">Architecture, outcomes &amp; lessons</summary>
           <div class="case-body">
@@ -173,27 +173,27 @@
       </article>
 
       <article class="case-card">
-        <p class="mono case-metric" data-pl="44 operacje · 160+ sond read-only · poziomy A0–A4">44 manifest ops · 160+ read-only probes · tiers A0–A4</p>
-        <h3 data-pl="Bezpieczne Agentic Ops i Konsola Operatora (manifest YAML)">Safety-first Agentic Operations framework &amp; Operator Console</h3>
-        <p data-pl="Zamiast wybierać między oderwanym czatem a ryzykownym agentem z zapisem na produkcji, stworzyłem katalog 22 przypadków AI Ops, 160+ skryptów diagnostycznych read-only i konsolę z 4-warstwowymi bezpiecznikami.">Instead of choosing between toy chat prompts or unchecked production write agents, built a 22-use-case AI Ops catalog, 160+ read-only diagnostic probes, and a manifest-driven console with 4-layer safety guards.</p>
+        <p class="mono case-metric" data-pl="15 prób · koszt wnioskowania niższy o 33%">15 agent runs · 33% lower inference cost</p>
+        <h3 data-pl="Co asystent AI może odczytać z systemu MDM?">What can an AI assistant read from MDM?</h3>
+        <p data-pl="Zaprojektowałem dostęp do danych przez MCP z listą dozwolonych zapytań tylko do odczytu. W 15 próbach zmiana sposobu doboru modelu obniżyła koszt wnioskowania na pytanie o 33%.">I designed a read-only interface using Model Context Protocol (MCP) to limit which queries an assistant could run. In a benchmark of 15 agent runs, changing how we selected the model cut inference cost per question by 33%.</p>
         <details class="case-details">
-          <summary class="mono" data-pl="Bezpieczniki i drabina dojrzałości">Safety guards &amp; maturity ladder</summary>
+          <summary class="mono" data-pl="Pomiar i narzędzia dla operatorów">Benchmark and operator tools</summary>
           <div class="case-body">
-            <p data-pl="<b>4-warstwowe read-only i bramki zapisu:</b> oddzielne biblioteki read-only, walidacja agregacji, allow-listy komend i strażnik środowiska prod. Zapis wymaga jawnego odblokowania, podglądu dry-run, kontroli negatywnej, ręcznego potwierdzenia i osobnego dziennika audytu (udowodnione m.in. w naprawie 556/556 rekordów)."><b>Defense-in-depth:</b> four-layer read-only enforcement plus isolated write scripts requiring environment-scoped unlock, dry-run preview, negative-control verification, typed confirmation phrase, and append-only audit logs (proven on gated production repairs including a 556/556 batch remediation).</p>
-            <p data-pl="<b>Drabina dojrzałości:</b> model frontier służy do odkrycia wzorca, potem zadanie schodzi w dół — do mniejszego kontrolera → deterministycznego skryptu → natywnego joba platformy, żeby nie przepalać tokenów na rozwiązane problemy."><b>Maturity ladder:</b> frontier models discover patterns, then repetitive work graduates downward — to smaller controllers → deterministic scripts → native platform jobs — so tokens are never burned forever on solved tasks.</p>
+            <p data-pl="<b>Zakres pomiaru.</b> Koszt wnioskowania spadł z 0,269 do 0,179 USD na pytanie. Pomiar nie obejmował utrzymania platformy."><b>Benchmark scope.</b> Inference cost fell from $0.269 to $0.179 per question. The figures exclude the cost of running the platform.</p>
+            <p data-pl="<b>Osobno zbudowałem konsolę dla operatorów.</b> Obejmuje 44 operacje. Ponad 160 testów diagnostycznych działa tylko do odczytu. Przed zapisem operator sprawdza podgląd zmian i zatwierdza operację."><b>I also built an operator console</b> with 44 operations. Engineers can investigate issues with over 160 read-only diagnostic probes. An operator previews and approves changes before they run.</p>
           </div>
         </details>
       </article>
 
       <article class="case-card">
-        <p class="mono case-metric" data-pl="33,4 mln zapisów · 660 tys. tasków · pełne ślady E2E">33.4M writes · 660k task instances · end-to-end traces</p>
-        <h3 data-pl="Forensics systemów rozproszonych i audyty na żywej telemetrii">Distributed-systems forensics &amp; evidence-based audits</h3>
-        <p data-pl="Kiedy dane znikają między Airflow, mikroserwisami, Kafką, MongoDB, Elasticsearch, Cloud MDM, SQS i Snowflake, a dashboardy świecą na zielono — wyciągam twarde liczby z przekrojowych śladów rekordów.">When data silently degrades across Airflow, microservices, Kafka, MongoDB, Elasticsearch, Cloud MDM, SQS, and Snowflake while dashboards stay green, I trace real records end-to-end across every layer.</p>
+        <p class="mono case-metric" data-pl="26 dni · 3,47 mln powiązań">26 days · 3.47 million relationships</p>
+        <h3 data-pl="Brakuje rekordu, choć wszystkie systemy działają">A record goes missing while every dashboard is green</h3>
+        <p data-pl="Gdy handlowiec nie widzi danych, sprawdzam drogę konkretnego rekordu. Porównuję to, co wysłał system źródłowy, z tym, co odebrały kolejne usługi i co ostatecznie trafiło do hurtowni.">When a sales rep reports missing data, I trace a single record. I compare what the source sent with what each service received and what finally reached the warehouse.</p>
         <details class="case-details">
           <summary class="mono" data-pl="Wybrane zmierzone ustalenia">Selected measured findings</summary>
           <div class="case-body">
-            <p data-pl="<b>Ominięcia hubu i pętle:</b> zmierzone <b>33,4 mln</b> bezpośrednich zapisów omijających hub integracyjny (z mapowaniem 100+ kont serwisowych), odkryte <b>123 „duchy” relacji</b> po błędach 404 oraz <b>26-dniowa pętla callbacków</b> mieląca <b>3,4+ mln</b> relacji."><b>Bypass &amp; feedback loops:</b> quantified <b>33.4M</b> direct writes bypassing the integration hub across 100+ service accounts; uncovered <b>123 ghost relations</b> stuck active after upstream 404s and a <b>26-day callback loop</b> churning <b>3.4M+</b> relations.</p>
-            <p data-pl="<b>Wąskie gardła i harmonogramy:</b> analiza 329 tys. wywołań bramki (dowód, że sufit stawiała latencja zewnętrznego API <code>p50 = 3,7 s</code>, nie lokalne workery), 90-dniowy audyt <b>660 000</b> tasków Airflow (311 DAG-ów, 5 391 minut głodu slotów) oraz przegląd gotowości produkcyjnej agenta deduplikacji (8 641 przebiegów, ~$2 320 zużycia)."><b>Bottlenecks &amp; readiness:</b> proved via 329k gateway calls that upstream API latency (<code>p50 = 3.7 s</code>) set an 8-hour batch ceiling; audited <b>660,000</b> Airflow tasks (311 DAGs, 5,391 starved slot-minutes); audited an internal AI deduplication agent (8,641 runs, ~$2,320 spend) flagging 5 launch blockers.</p>
+            <p data-pl="<b>Pętla zdarzeń.</b> Przez 26 dni aktualizacje wyzwalały kolejne aktualizacje. Problem objął 3,47 mln powiązań. Dodaliśmy alert, który wykrywa takie pętle."><b>Feedback loop.</b> For 26 days, updates triggered further updates affecting 3.47 million relationships. We added an alert to detect loops like this.</p>
+            <p data-pl="<b>Inny przypadek.</b> Analiza 329 tys. wywołań wykazała, że czas odpowiedzi zewnętrznego API ograniczał szybkość ośmiogodzinnego przetwarzania wsadowego."><b>Another investigation.</b> I examined 329,000 calls to find out why a batch took eight hours. The limiting factor was the time spent waiting for an upstream API.</p>
           </div>
         </details>
       </article>
@@ -212,14 +212,14 @@
       </article>
 
       <article class="case-card">
-        <p class="mono case-metric" data-pl="$0 nowych licencji · 7 repozytoriów · bramki C1–C15">$0 extra spend · 7 repositories · C1–C15 release gates</p>
-        <h3 data-pl="Governance agentów AI za $0, bramki wydaniowe i transfer wiedzy">Zero-extra-cost AI governance, release gates &amp; KT tooling</h3>
-        <p data-pl="Przygotowałem case bezpieczeństwa dla otwartego klienta kodującego (OpenCode) nad już opłaconym Copilot Enterprise, standardy PR i bramek wydaniowych C1–C15 oraz silnik automatycznych wideo wdrożeniowych.">Authored the security case for an auditable MIT-licensed coding client (OpenCode) over existing Copilot Enterprise, cross-repo PR and C1–C15 release gates, plus an automated onboarding video engine.</p>
+        <p class="mono case-metric" data-pl="20+ wydań produkcyjnych · 15 kontroli">20+ production releases · 15 checks</p>
+        <h3 data-pl="Czy możemy wdrożyć tę wersję?">Is this release ready to ship?</h3>
+        <p data-pl="Odpowiadałem za ponad 20 wydań produkcyjnych. Zautomatyzowałem 15 kontroli, które zajmowały około 6 minut. Teraz po 44 sekundach zespół wie, co wymaga sprawdzenia i co blokuje wdrożenie.">I managed 20+ production releases. I automated 15 checks that used to take about six minutes. In 44 seconds the team can see what passed, what needs investigation and what blocks the release.</p>
         <details class="case-details">
-          <summary class="mono" data-pl="Standardy, wydania i otwarte wtyczki">Standards, release checks &amp; open plugins</summary>
+          <summary class="mono" data-pl="Kontrole i przekazywanie wiedzy">Release checks and handover</summary>
           <div class="case-body">
-            <p data-pl="<b>Governance i wydania:</b> $0 dodatkowych licencji, 0 nowych dostawców AI, uruchamianie lokalne i jawne zatwierdzanie zapisów; 15-punktowe bramki wydaniowe (<code>C1–C15</code> przez Jenkins, Bitbucket, Elasticsearch, Prometheus, Grafana, Jira, Confluence) z werdyktami <code>OK / WATCH / NO-GO</code> i 4-tygodniowym hypercare."><b>Governance &amp; releases:</b> $0 added licenses, 0 new AI vendors, localhost execution with explicit write approvals; <code>C1–C15</code> verification gates across Jenkins, Bitbucket, Elasticsearch, Prometheus, Grafana, Jira, and Confluence producing <code>OK / WATCH / NO-GO</code> verdicts and 4-week hypercare tracking.</p>
-            <p data-pl="<b>Transfer wiedzy i narzędzia:</b> generator filmów KT (scenariusz + lokalny Kokoro TTS + animacje Manim + napisy), otwarte wtyczki telemetrii OpenCode (prompt-cache hit rate i limity) oraz read/draft-only triage poczty (~900 maili/tydz., nigdy bez ręcznej wysyłki)."><b>Knowledge transfer &amp; tooling:</b> automated KT video engine (scripted scenes + local Kokoro TTS + Manim animations + subtitles), open-source OpenCode telemetry plugins, and a read/draft-only mailbox triage prototype (~900 emails/week, never auto-sending).</p>
+            <p data-pl="<b>Przed wydaniem</b> zestawiam wyniki z Jenkinsa z logami i metrykami z Prometheusa. Po wdrożeniu zespół przez cztery tygodnie śledzi powtarzające się błędy."><b>Before a release</b> I compare Jenkins results with logs and Prometheus metrics. After deployment, the team tracks recurring errors for four weeks.</p>
+            <p data-pl="<b>Praca zespołowa.</b> Spisałem zasady przeglądu kodu wspomaganego przez AI dla siedmiu repozytoriów i opracowałem narzędzie do tworzenia filmów szkoleniowych."><b>Sharing the process.</b> I wrote guidelines for AI-assisted code reviews across seven repositories and built a tool that turns onboarding scripts into training videos.</p>
           </div>
         </details>
       </article>
