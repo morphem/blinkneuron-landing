@@ -71,6 +71,16 @@ def check_view(
     page.evaluate("window.scrollTo(0, 0)")
     page.wait_for_timeout(150)
 
+    # Slides outside the carousel viewport load lazily. Load every image before the check.
+    page.evaluate(
+        """() => Promise.race([
+            Promise.all(Array.from(document.images, (img) => {
+                img.loading = 'eager';
+                return img.decode().catch(() => {});
+            })),
+            new Promise((done) => setTimeout(done, 8000)),
+        ])"""
+    )
     broken = page.evaluate(
         """() => Array.from(document.querySelectorAll('img'))
             .filter(img => img.naturalWidth === 0)

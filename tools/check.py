@@ -44,6 +44,12 @@ def check_links() -> None:
                 resolved = resolved / "index.html"
             if not resolved.exists():
                 errors.append(f"{page.relative_to(ROOT)} -> {target} is missing")
+        # app.js swaps -light for -dark in a srcset, so both files must exist.
+        for srcset in re.findall(r'srcset="([^"]+)"', page.read_text(encoding="utf-8")):
+            for target in re.findall(r"(\S+) \d+w", srcset):
+                for name in {target, target.replace("-light", "-dark")}:
+                    if not (page.parent / name).exists():
+                        errors.append(f"{page.relative_to(ROOT)} -> {name} is missing")
 
 
 def check_domain() -> None:

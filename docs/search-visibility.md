@@ -46,7 +46,10 @@ The sitemap submission receipt confirms submission only. Check retrieval and ind
 - Count document requests by day and fixed categories on the three tools. Exclude identified probes and report named crawlers separately.
   The counters do not record IP addresses, raw user agents, URLs, query strings or raw referrers.
 - Keep the data private. GitHub Traffic measures repositories. Automated jobs can clone a repository.
-- Compare 15 December 2026 through 11 January 2027 with 12 January through 8 February 2027.
+- The counters put requests from the home network and the Lab agents in the `own` category since
+  22 December 2026. The proxy compares the address and never stores it. Earlier days mix our own
+  requests with visitors. A phone on mobile data still counts as a visitor.
+- Compare 23 December 2026 through 19 January 2027 with 20 January through 16 February 2027.
   Record when each page enters the index. Separate branded searches from specific engineering questions.
   Track relevant inquiries separately. A citation, a click and an inquiry measure different outcomes.
 
@@ -62,5 +65,5 @@ The sitemap submission receipt confirms submission only. Check retrieval and ind
 Run `uv run --with playwright playwright install chromium` once on the test host.
 Run `uv run --with playwright python3 tools/check_usage.py /tmp/bn-usage-check`
 against the deployed sites. The test marks its requests with the bn-probe user agent.
-It saves screenshots outside the repository. Check the probe category in the private
-report after its next refresh. Do not mix these events with visitor statistics.
+It saves screenshots outside the repository. Check the probe category in the [private
+report](https://lab.prawdzik.eu/dev/homelab/visibility/) after its next refresh. Do not mix these events with visitor statistics.

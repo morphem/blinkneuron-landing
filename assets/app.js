@@ -76,6 +76,8 @@
     themeArtNodes.forEach((img) => {
       const target = theme === 'dark' ? img.dataset.artDark : img.dataset.artLight;
       if (target && img.getAttribute('src') !== target) {
+        // Swap srcset first, or the browser fetches the old picture again.
+        if (img.srcset) img.srcset = img.srcset.replaceAll(theme === 'dark' ? '-light' : '-dark', `-${theme}`);
         img.setAttribute('src', target);
       }
     });
@@ -144,10 +146,9 @@
 
   /* ── 2. bilingual EN / PL engine ─────────────────────────────────────── */
 
-  const DESCRIPTION = {
-    en: 'Hands-on AI engineering, free STEM labs paid forward (Ulam on Google Play), public AI tooling (Kvasir, Bifrost), and automated home-lab workflows from voice prompt to shipped app.',
-    pl: 'Praktyczna inżynieria AI, darmowe laboratoria STEM oddawane dalej (Ulam w Google Play), publiczne narzędzia AI (Kvasir, Bifrost) i domowy pipeline od mówionego promptu do gotowej aplikacji.'
-  };
+  // Each page keeps its own Polish description beside the English one.
+  const descriptionMeta = document.querySelector('meta[name="description"][data-pl-content]');
+  const descriptionEn = descriptionMeta ? descriptionMeta.content : '';
 
   const texts = Array.from(document.querySelectorAll('[data-pl]'));
   texts.forEach((el) => { el.dataset.en = el.innerHTML; });
@@ -164,15 +165,17 @@
   const languageButtons = Array.from(document.querySelectorAll('.lang-btn'));
 
   function applyLanguage(lang) {
+    // The page arrives in English. A rewrite of the same text would only delay the first paint.
+    const changed = document.documentElement.lang !== lang;
     activeLanguage = lang;
     document.documentElement.lang = lang;
 
-    texts.forEach((el) => {
+    if (changed) texts.forEach((el) => {
       const value = el.dataset[lang];
       if (value !== undefined) el.innerHTML = value;
     });
 
-    labels.forEach((el) => {
+    if (changed) labels.forEach((el) => {
       if (el.tagName === 'IMG') {
         const value = lang === 'pl' ? el.dataset.plLabel : el.dataset.enAlt;
         if (value !== undefined) el.setAttribute('alt', value);
@@ -184,8 +187,7 @@
       }
     });
 
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.content = DESCRIPTION[lang];
+    if (descriptionMeta) descriptionMeta.content = lang === 'pl' ? descriptionMeta.dataset.plContent : descriptionEn;
 
     languageButtons.forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
